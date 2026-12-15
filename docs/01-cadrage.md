@@ -22,7 +22,7 @@
 ### Quoi ?
 
 - Une application de commande en ligne accessible par QR code, ouvrant une page web.
-- Réception des commandes en temps réel sur téléphone.
+- Consultation des commandes en temps réel sur téléphone.
 - Gestion des fiches repas : création, modification, prix et disponibilité.
 - Solution **sans abonnement**.
 
@@ -37,7 +37,7 @@
 ### Comment ?
 
 - Le client scanne le QR code, arrive sur une page web, consulte le menu, compose sa commande et valide *(hébergement Cloudflare à confirmer)*.
-- Le gérant reçoit la commande sur son téléphone avec une notification.
+- Le gérant consulte les commandes en temps réel sur son téléphone.
 - Le gérant administre les fiches repas depuis une interface dédiée.
 
 ### Combien ?
@@ -59,13 +59,12 @@
 - Rien à installer pour le client.
 - Sans abonnement, hébergement gratuit possible.
 - Sur mesure : fiches repas gérées directement par le gérant.
-- Commandes reçues en temps réel sur téléphone.
+- Commandes consultables en temps réel sur téléphone.
 
 ### Faiblesses *(interne, négatif)*
 
 - Paiement à la remise uniquement.
 - Limites techniques de l'hébergement gratuit.
-- **iPhone :** application à ajouter à l'écran d'accueil pour recevoir les notifications.
 - Un seul gérant, une seule personne pour la maintenance.
 - Dépend d'internet, pas de livraison.
 
@@ -92,6 +91,6 @@
 > Mesures identifiées pour sécuriser le fonctionnement en production :
 
 - [ ] Mettre en place une limite anti-abus sur les commandes.
-- [ ] Prévoir un mode de secours (alarme sonore ou second appareil).
+- [ ] Prévoir un mode de secours (second appareil pour consulter les commandes).
 - [ ] Acquérir un nom de domaine dédié à terme.
 - [ ] Collecter le minimum de données personnelles (nom, prénom et téléphone uniquement, sans compte, avec purge à `30` jours).

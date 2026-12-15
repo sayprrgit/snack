@@ -35,7 +35,7 @@ Le snack assure environ **200 repas par jour** (`12h - 14h` le midi et `16h - 21
 - Authentification sécurisée.
 - Création, modification et suppression des fiches repas.
 - Mise à jour du stock en un clic *(marquer un plat indisponible immédiatement)*.
-- Page **« Commandes du jour »** en temps réel avec alerte sonore et bouton **« commande prête »**.
+- Page **« Commandes du jour »** en temps réel et bouton **« commande prête »** *(sans système de notifications)*.
 
 ---
 

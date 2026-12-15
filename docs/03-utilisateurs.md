@@ -97,7 +97,7 @@
 | **Ce qu'il pense et ressent** | Pression pendant le rush ; peur d'oublier une commande, de faire une erreur ou de se compliquer la tâche avec un outil trop complexe (et crainte des commandes non retirées). |
 | **Ce qu'il dit et fait** | Cuisine et sert seul ; gère ses `3` caris en semaine et `4` le vendredi (cari poisson), met à jour les fiches/stocks et consulte la page « Commandes du jour » sur son téléphone. |
 | **Freins *(Douleurs)*** | Appels incessants pendant la cuisine, erreurs de prise de commande, commandes non retirées sans prépaiement, coûts d'abonnement ou frais d'hébergement. |
-| **Gains *(Attentes)*** | Recevoir des commandes claires avec alerte sonore sur téléphone (nom, prénom, téléphone), basculer un plat en « épuisé » en un clic, zéro abonnement et prise en main immédiate. |
+| **Gains *(Attentes)*** | Consulter des commandes claires en temps réel sur son téléphone (nom, prénom, téléphone), basculer un plat en « épuisé » en un clic, zéro abonnement et prise en main immédiate. |
 
 ---
 
@@ -108,7 +108,7 @@ flowchart LR
     A["1. Ouvrir via QR code / lien"] --> B["2. Consulter le menu"]
     B --> C["3. Composer sa commande"]
     C --> D["4. Valider (9h-11h / 16h-19h)"]
-    D --> E["5. Être prévenu"]
+    D --> E["5. Suivre sa commande"]
     E --> F["6. Récupérer et payer"]
 ```
 
@@ -120,7 +120,7 @@ flowchart LR
 | **2. Consulter le menu** | Envie, besoin de choisir vite | Plat déjà épuisé, allergènes introuvables |
 | **3. Composer sa commande** | Maîtrise, confiance | Panier peu clair, trop d'étapes |
 | **4. Valider** *(midi `9h - 11h` / soir `16h - 19h`)* | Incertitude (*« est-ce bien reçu ? »*) | Saisie nom/prénom/téléphone, commande hors créneau |
-| **5. Être prévenu** | Impatience | Pas de nouvelles, notification non reçue |
+| **5. Suivre sa commande** | Attente, vérification | Devoir actualiser la page ou douter que la commande soit prête |
 | **6. Récupérer et payer** | Soulagement ou agacement selon l'attente | Paiement en espèces uniquement au retrait, manque de monnaie |
 
 ---

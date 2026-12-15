@@ -33,7 +33,7 @@
 - **Fiches repas :** chaque plat comporte un nom, une photo, un prix, une courte description et la liste des allergènes *(modifiables directement par le gérant)*.
 - **Gestion du stock :** gestion simple permettant au gérant d'indiquer lui-même en un geste qu'un plat n'est plus disponible.
 - **Informations client :** pour chaque commande, le gérant souhaite voir le **nom**, le **prénom** et le **numéro de téléphone** du client.
-- **Réception des commandes :** en temps réel sur le téléphone du gérant *(notification / alerte sonore à valider)*.
+- **Réception des commandes :** consultation en temps réel sur le téléphone du gérant *(aucun système de notifications requis)*.
 
 ### Contraintes
 
@@ -61,7 +61,7 @@
 | Sujet | Question | Proposition à faire au client | Statut |
 | :--- | :--- | :--- | :---: |
 | **Emplacement du QR code** | Comptoir, tables, vitrine ? | Comptoir et vitrine, plus le lien sur Facebook et Instagram | ⏳ À confirmer |
-| **Prévenir le gérant** | Notification, son, liste à consulter ? | Page « Commandes du jour » ouverte sur son téléphone avec un son à chaque nouvelle commande | ⏳ À confirmer |
+| **Suivi côté gérant** | Comment M. Payet consulte-t-il les arrivées de commandes ? | Page « Commandes du jour » ouverte sur son téléphone, mise à jour en temps réel (sans notification) | ⏳ À confirmer |
 | **Service du soir** | Commandes du soir ou uniquement les invendus ? | Commandes du soir (`16h - 19h`) incluses dans le MVP, à confirmer | ⏳ À confirmer |
 | **Commandes non retirées** | Que faire sans paiement à l'avance ? | Le gérant marque « non retirée » ; plus tard, pouvoir bloquer un numéro qui ne vient jamais | ⏳ À confirmer |
 | **Données des clients (RGPD)** | Combien de temps les garder ? | Supprimer les commandes de plus de `30` jours et afficher une mention d'information sur le formulaire | ⏳ À confirmer |

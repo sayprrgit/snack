@@ -27,4 +27,4 @@ Format obligatoire : `[TAG] - Description concise` (ou `[TAG1,TAG2] - Descriptio
 - **Accès client sans compte :** uniquement `nom`, `prénom` et `téléphone` lors de la commande.
 - **Paiement :** en espèces uniquement au retrait *(aucun paiement en ligne)*.
 - **Coût :** solution sans abonnement et sans frais récurrents.
-- **Notifications :** réception temps réel sur le téléphone du gérant via l'application web *(ne pas utiliser WhatsApp)*.
+- **Suivi des commandes :** consultation en temps réel sur la page « Commandes du jour » de l'application web *(aucun système de notifications ni WhatsApp)*.
