@@ -9,6 +9,7 @@
 - [2. Points à confirmer](#2-points-à-confirmer)
 - [3. Parcours client](#3-parcours-client)
 - [4. Personas](#4-personas)
+- [5. Benchmark](#5-benchmark)
 
 ---
 
@@ -43,7 +44,7 @@ Chaque plat comporte :
 
 ### Réception des commandes
 
-- Réception via **WhatsApp** envisagée, à valider avec la personne concernée *(nom non précisé dans les notes)*.
+- Réception en temps réel sur le téléphone du gérant (avec notification), personne référente à confirmer *(nom non précisé dans les notes)*.
 
 ### Coût
 
@@ -58,7 +59,7 @@ Chaque plat comporte :
 
 - [ ] **Emplacement du QR code :** tables, comptoir ou les deux ?
 - [ ] **Signification des horaires :** « 6h cuisine » correspond-il au début de la préparation ? « 18h-21h » au service du soir ?
-- [ ] **Réception des commandes :** valider l'utilisation de WhatsApp et identifier la personne référente.
+- [ ] **Réception des commandes :** valider le mode de notification sur le téléphone du gérant et identifier la personne référente.
 - [ ] **Offre du vendredi :** le 4e cari est-il confirmé ou seulement envisagé ?
 
 ---
@@ -98,7 +99,7 @@ flowchart LR
 - **Contexte :** Réserve entre `9h` et `11h` depuis son téléphone au bureau, puis passe récupérer son repas à la pause de midi.
 - **Objectifs :** Être servi vite, être sûr qu'il reste du cari, ne pas faire la queue.
 - **Frustrations :** La ligne du snack est occupée quand il appelle ; il ne sait pas si sa commande est bien prise en compte.
-- **Rapport au numérique :** À l'aise, utilise son smartphone au quotidien et WhatsApp en permanence.
+- **Rapport au numérique :** À l'aise, utilise son smartphone au quotidien pour consulter des pages web et commander rapidement.
 
 > « Je commande avant 11h et je passe récupérer, sans attendre au téléphone. »
 
@@ -134,6 +135,55 @@ flowchart LR
 - **Contexte :** Reçoit les commandes sur son téléphone pendant le service de midi, met à jour les plats et le stock en dehors des heures de rush.
 - **Objectifs :** Ne plus perdre de temps au téléphone, ne rater aucune commande, marquer un plat indisponible en quelques secondes.
 - **Frustrations :** Le téléphone sonne sans arrêt le midi, erreurs de prise de commande, impossibilité de tout gérer en même temps.
-- **Rapport au numérique :** Utilise surtout son téléphone et WhatsApp ; a besoin d'un outil très simple, sans formation.
+- **Rapport au numérique :** Utilise surtout son téléphone au quotidien ; a besoin d'un outil très simple, sans formation.
 
 > « Je veux que la commande arrive sur mon téléphone, sans que je lâche mes casseroles. »
+
+---
+
+## 5. Benchmark
+
+> [!NOTE]
+> Comparaison de **3 solutions existantes à La Réunion** sur des critères utiles au projet (**accès sans installation**, **coût sans abonnement**, **clarté des fiches repas / allergènes**, **gestion du stock** et **paiement en espèces sur place**).
+
+### Vue d'ensemble comparative
+
+| Critère | BarkètPlace | ZotSnack | Zot Livraison |
+| :--- | :---: | :---: | :---: |
+| **Adaptée aux snacks / caris péi** | ✅ Oui | ✅ Oui | ⚠️ Généraliste (multi-restos) |
+| **Sans application / sans compte** | ⚠️ Appli mobile + site | ✅ Web | ❌ Appli + compte |
+| **Sans abonnement / frais tiers** | ⚠️ Plateforme tierce | ⚠️ Frais bancaires (Stripe/SumUp) | ❌ Commissions / frais |
+| **Stock & plats du jour en direct** | ✅ Oui | ✅ Oui | ⚠️ Catalogue fixe |
+| **Paiement en espèces sur place** | ⚠️ Info affichée (selon snack) | ❌ Paiement en ligne | ⚠️ Selon commande / livraison |
+
+---
+
+### 1. BarkètPlace *(La Réunion — recherche et commande de barquettes / snacks)*
+
+- **Ce qu'on garde :**
+  - Positionnement 100 % adapté aux snacks réunionnais et aux plats du jour (cari, rougail, barquettes).
+  - Suivi des stocks restants en temps réel pour éviter au client de se déplacer pour rien.
+  - Affichage clair des horaires d'ouverture et des moyens de paiement acceptés.
+- **Ce qu'on évite :**
+  - Logique d'annuaire multi-établissements où le client est exposé aux snacks concurrents.
+  - Passage par une application mobile externe plutôt qu'un accès direct par QR code sur place.
+
+### 2. ZotSnack *(La Réunion — prise de commande à l'avance pour snacks péi)*
+
+- **Ce qu'on garde :**
+  - Commande à l'avance pensée pour fluidifier le rush du midi et limiter l'attente au comptoir.
+  - Gestion simple des menus, prix, descriptions et disponibilités en temps réel par le gérant.
+  - Réception de tickets de commande clairs et lisibles pour la cuisine, sans commission sur les articles.
+- **Ce qu'on évite :**
+  - Paiement en ligne via prestataires externes (Stripe, SumUp), inadapté au paiement en espèces uniquement.
+  - Dépendance à une plateforme tierce plutôt qu'à un outil autonome appartenant au snack.
+
+### 3. Zot Livraison *(La Réunion — commande et livraison de repas)*
+
+- **Ce qu'on garde :**
+  - Fiches repas structurées (photo, description, prix) et suivi clair du statut de la commande.
+  - Possibilité de paiement à la remise sur certaines commandes.
+- **Ce qu'on évite :**
+  - Modèle centré sur la livraison avec commissions et frais de service.
+  - Obligation d'utiliser une application tierce et un compte client pour passer commande.
+  - Interface dense conçue pour de nombreux restaurants plutôt qu'une carte courte du jour (3 à 4 caris).
