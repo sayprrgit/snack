@@ -1,63 +1,82 @@
-# Compte rendu de réunion — Ti Payet Food
+# Compte rendu de réunion — Snack Ti Payet (Ti Payet Food)
 
-- **Projet :** Application de commande par QR code pour le snack traiteur
-- **Date et participants :** *À compléter*
+- **Projet :** Application de commande par QR code et lien web pour le snack traiteur
+- **Date :** 14 décembre 2026
+- **Participants :** M. Payet, gérant (client) ; l'équipe projet
 
 ## Sommaire
 
 - [1. Synthèse de la réunion](#1-synthèse-de-la-réunion)
-- [2. Points à confirmer](#2-points-à-confirmer)
+- [2. Décisions prises](#2-décisions-prises)
+- [3. Points à éclaircir](#3-points-à-éclaircir)
+- [4. Plan d'actions](#4-plan-dactions)
 
 ---
 
 ## 1. Synthèse de la réunion
 
-### Fonctionnement
+### Le snack aujourd'hui
 
-- **QR code :** emplacement à décider (option envisagée : sur les tables).
-- **Offre du jour :** environ 3 caris, possibilité d'un 4e le vendredi.
-- **Horaires notés :** cuisine à `6h`, service `18h - 21h` *(à clarifier)*.
-- **Réservations :** possibles de `9h` à `11h`.
-- **Paiement :** en espèces uniquement.
+- **Horaires d'ouverture :** `12h - 14h` le midi, puis `16h - 21h` le soir *(où les invendus du midi sont également vendus)*.
+- **Volume d'activité :** environ **200 repas par jour**.
+- **Offre du jour :** `3` caris en semaine, `4` le vendredi avec un **cari poisson** *(les plats changent peu)*.
+- **Organisation :** M. Payet travaille seul et souhaite le rester ; il commence la cuisine vers `6h`.
 
-### Fiches repas
+### Problème identifié
 
-Chaque plat comporte :
-- La liste des allergènes
-- Le prix
-- La photo
-- La description
+- Le gérant ne veut plus recevoir d'appels téléphoniques pour les commandes : il cuisine en même temps.
 
-> Les fiches doivent être modifiables par le gérant.
+### Fonctionnement attendu
 
-### Gestion du stock
+- **Canaux d'accès :** par **QR code** (emplacement à valider : comptoir, tables, vitrine) et par **lien partagé sur Facebook et Instagram**.
+- **Créneaux de commande :** `9h - 11h` pour le service du midi, et `16h - 19h` pour le service du soir.
+- **Fiches repas :** chaque plat comporte un nom, une photo, un prix, une courte description et la liste des allergènes *(modifiables directement par le gérant)*.
+- **Gestion du stock :** gestion simple permettant au gérant d'indiquer lui-même en un geste qu'un plat n'est plus disponible.
+- **Informations client :** pour chaque commande, le gérant souhaite voir le **nom**, le **prénom** et le **numéro de téléphone** du client.
+- **Réception des commandes :** en temps réel sur le téléphone du gérant *(notification / alerte sonore à valider)*.
 
-- Gestion du stock simple.
-- Le gérant doit pouvoir indiquer facilement quand un plat est indisponible.
+### Contraintes
 
-### Informations client
-
-- Recueillir le numéro de téléphone du client, si possible.
-
-### Réception des commandes
-
-- Réception en temps réel sur le téléphone du gérant (avec notification), personne référente à confirmer *(nom non précisé dans les notes)*.
-
-### Coût
-
-- **400 €**, en paiement unique.
+- **Paiement :** en espèces uniquement au retrait — **pas de paiement en ligne**.
+- **Budget :** **400 €** en paiement unique ; si possible, **aucun frais d'hébergement**.
+- **Délai :** mise en service le plus vite possible.
 
 ---
 
-## 2. Points à confirmer
+## 2. Décisions prises
+
+- **Pas de paiement en ligne** (espèces uniquement au retrait).
+- **Pas de compte client :** le **nom**, le **prénom** et le **téléphone** suffisent pour commander.
+- **Gestion autonome :** le gérant gère seul les fiches repas et les disponibilités.
+- **Double accès :** via **QR code** sur place et via **lien sur les réseaux sociaux** (Facebook et Instagram).
+- **Offre du vendredi :** `4e` cari confirmé avec le **cari poisson**.
+
+---
+
+## 3. Points à éclaircir
 
 > [!WARNING]
-> Éléments restant à clarifier avec le client avant la phase de conception :
+> Éléments à valider avec M. Payet avant la phase de développement :
 
-- [ ] **Emplacement du QR code :** tables, comptoir ou les deux ?
-- [ ] **Signification des horaires :** « 6h cuisine » correspond-il au début de la préparation ? « 18h-21h » au service du soir ?
-- [ ] **Réception des commandes :** valider le mode de notification sur le téléphone du gérant et identifier la personne référente.
-- [ ] **Offre du vendredi :** le 4e cari est-il confirmé ou seulement envisagé ?
+| Sujet | Question | Proposition à faire au client | Statut |
+| :--- | :--- | :--- | :---: |
+| **Emplacement du QR code** | Comptoir, tables, vitrine ? | Comptoir et vitrine, plus le lien sur Facebook et Instagram | ⏳ À confirmer |
+| **Prévenir le gérant** | Notification, son, liste à consulter ? | Page « Commandes du jour » ouverte sur son téléphone avec un son à chaque nouvelle commande | ⏳ À confirmer |
+| **Service du soir** | Commandes du soir ou uniquement les invendus ? | Commandes du soir (`16h - 19h`) incluses dans le MVP, à confirmer | ⏳ À confirmer |
+| **Commandes non retirées** | Que faire sans paiement à l'avance ? | Le gérant marque « non retirée » ; plus tard, pouvoir bloquer un numéro qui ne vient jamais | ⏳ À confirmer |
+| **Données des clients (RGPD)** | Combien de temps les garder ? | Supprimer les commandes de plus de `30` jours et afficher une mention d'information sur le formulaire | ⏳ À confirmer |
+| **Allergènes** | Qui fournit la liste ? | Le client envoie la composition de chaque plat | ⏳ À confirmer |
+
+---
+
+## 4. Plan d'actions
+
+| Acteur | Action | Échéance | Moyen |
+| :--- | :--- | :--- | :--- |
+| **Équipe** | Envoyer ce compte rendu au client | Sous 24 h | E-mail |
+| **Client** | Valider ou corriger le compte rendu | Avant la séquence 3 | Réponse à l'e-mail |
+| **Client** | Envoyer la liste des plats avec photos et allergènes | Avant la séquence 3 | E-mail |
+| **Équipe** | Proposer le périmètre du MVP | Réunion de validation | Présentation au client |
 
 ---
 

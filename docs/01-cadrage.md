@@ -94,4 +94,4 @@
 - [ ] Mettre en place une limite anti-abus sur les commandes.
 - [ ] Prévoir un mode de secours (alarme sonore ou second appareil).
 - [ ] Acquérir un nom de domaine dédié à terme.
-- [ ] Collecter le minimum de données personnelles (uniquement un prénom).
+- [ ] Collecter le minimum de données personnelles (nom, prénom et téléphone uniquement, sans compte, avec purge à `30` jours).
