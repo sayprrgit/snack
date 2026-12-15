@@ -16,7 +16,21 @@
 
 ## 1. Diagramme de cas d'utilisation
 
-![Diagramme de cas d'utilisation — Ti Payet Food](./assets/diagramme-cas-utilisation.png)
+```mermaid
+flowchart LR
+    Client["Client sans compte"] --> Menu["Consulter le menu du jour"]
+    Client --> Commander["Passer une commande"]
+    Client --> Suivi["Suivre l'état de sa commande"]
+    Menu --> Fiches["Consulter les fiches et allergènes"]
+
+    Gerant["Gérant authentifié"] --> Connexion["Se connecter"]
+    Connexion --> Plats["Gérer les fiches repas"]
+    Connexion --> Stock["Gérer la disponibilité"]
+    Connexion --> Commandes["Consulter les commandes du jour"]
+    Connexion --> Pret["Signaler « commande prête »"]
+    Commander --> Commandes
+    Pret --> Suivi
+```
 
 ### Acteurs du système
 
@@ -24,7 +38,6 @@
 | :--- | :--- | :--- |
 | **Client** | Principal | Scanne le QR code, consulte le menu du jour, passe commande et suit son avancement sans créer de compte. |
 | **Gérant** | Principal | Gère les fiches repas, met à jour les stocks en temps réel, consulte les commandes et signale lorsqu'elles sont prêtes. |
-| **Service de notifications** | Secondaire | Transmet les alertes en temps réel (nouvelle commande au gérant, commande prête au client). |
 
 ---
 
@@ -39,13 +52,12 @@ Chaque cas d'utilisation du diagramme est décliné en **user stories** :
 | **US-03** | Consulter fiches et allergènes | En tant que **client attentif aux allergènes**, je veux afficher la photo, la description, le prix et la liste des allergènes d'un plat afin de commander en toute sécurité. |
 | **US-04** | Passer une commande | En tant que **client**, je veux composer mon panier et valider ma commande sur les créneaux autorisés (`9h - 11h` le midi, `16h - 19h` le soir) afin de réserver mon repas sans appeler le snack. |
 | **US-05** | Passer une commande | En tant que **client**, je veux saisir mon nom, mon prénom et mon numéro de téléphone puis obtenir une confirmation claire à l'écran afin d'être certain que ma commande a bien été transmise. |
-| **US-06** | Recevoir une notification | En tant que **client**, je veux pouvoir recevoir une alerte *(V2)* lorsque ma commande est prête afin de venir la récupérer au comptoir sans attendre. |
-| **US-07** | Suivre l'état de sa commande | En tant que **client**, je veux consulter l'avancement de ma commande (*reçue*, *en préparation*, *prête*) afin de venir récupérer et payer mon repas en espèces au bon moment. |
-| **US-08** | Se connecter | En tant que **gérant**, je veux m'authentifier sur l'interface d'administration afin de sécuriser l'accès à la gestion des plats et des commandes. |
-| **US-09** | Gérer les fiches repas | En tant que **gérant**, je veux gérer un catalogue de fiches repas réutilisables (nom, photo, description, prix, allergènes) et choisir celles actives au menu du jour (dont le 4e cari quand souhaité). |
-| **US-10** | Gérer la disponibilité (stock) | En tant que **gérant**, je veux activer/désactiver les plats du menu du jour et marquer un plat comme épuisé en un clic depuis mon téléphone afin qu'aucun client ne commande un plat indisponible. |
-| **US-11** | Consulter les commandes | En tant que **gérant**, je veux recevoir les nouvelles commandes en temps réel avec une notification sonore/visuelle afin de ne manquer aucune commande pendant la préparation en cuisine. |
-| **US-12** | Signaler « commande prête » | En tant que **gérant**, je veux signaler en un clic qu'une commande est prête afin de mettre à jour le suivi client en ligne *(et prévenir via alerte en V2)* sans répondre au téléphone. |
+| **US-06** | Suivre l'état de sa commande | En tant que **client**, je veux consulter l'avancement de ma commande sur une page dédiée afin de venir la récupérer au bon moment et payer en espèces. |
+| **US-07** | Se connecter | En tant que **gérant**, je veux m'authentifier sur l'interface d'administration afin de sécuriser l'accès à la gestion des plats et des commandes. |
+| **US-08** | Gérer les fiches repas | En tant que **gérant**, je veux gérer un catalogue de fiches repas réutilisables (nom, photo, description, prix, allergènes) et choisir celles actives au menu du jour (dont le 4e cari quand souhaité). |
+| **US-09** | Gérer la disponibilité (stock) | En tant que **gérant**, je veux activer/désactiver les plats du menu du jour et marquer un plat comme épuisé en un clic depuis mon téléphone afin qu'aucun client ne commande un plat indisponible. |
+| **US-10** | Consulter les commandes | En tant que **gérant**, je veux consulter la page « Commandes du jour » sur mon téléphone et la voir se mettre à jour en temps réel afin de ne manquer aucune commande pendant la préparation en cuisine. |
+| **US-11** | Signaler « commande prête » | En tant que **gérant**, je veux signaler en un clic qu'une commande est prête afin de mettre à jour le suivi client en ligne sans répondre au téléphone. |
 
 ---
 
@@ -95,14 +107,7 @@ Quand il saisit son nom, son prénom et son numéro de téléphone puis clique s
 Alors un récapitulatif s'affiche avec un numéro de commande, le montant à régler en espèces au retrait et une mention d'information RGPD
 ```
 
-**US-06 — Notification lorsque la commande est prête** *(Version 2 — Should)*
-```gherkin
-Étant donné un client ayant validé sa commande et activé les notifications
-Quand le gérant signale la commande comme « Prête »
-Alors une notification est envoyée au client pour l'informer qu'il peut venir la retirer
-```
-
-**US-07 — Suivi de l'état de la commande**
+**US-06 — Suivi de l'état de la commande**
 ```gherkin
 Étant donné un client dont la commande vient d'être passée
 Quand le gérant modifie le statut de la commande vers « Prête »
@@ -111,39 +116,39 @@ Alors le statut affiché sur la page de suivi du client passe à « Prête » sa
 
 ### Parcours Gérant
 
-**US-08 — Authentification administrateur**
+**US-07 — Authentification administrateur**
 ```gherkin
 Étant donné un utilisateur accédant à l'interface d'administration
 Quand il saisit des identifiants invalides
 Alors l'accès aux fiches repas, au stock et aux commandes reste bloqué et un message d'erreur s'affiche
 ```
 
-**US-09 — Gestion du catalogue de fiches repas et du menu du jour**
+**US-08 — Gestion du catalogue de fiches repas et du menu du jour**
 ```gherkin
 Étant donné le gérant connecté à son interface d'administration
 Quand il crée ou modifie une fiche repas du catalogue (nom, prix, description, photo, allergènes) puis l'active pour le menu du jour
 Alors le plat apparaît sur le menu public consulté par les clients
 ```
 
-**US-10 — Bascule rapide de disponibilité (stock)**
+**US-09 — Bascule rapide de disponibilité (stock)**
 ```gherkin
 Étant donné le gérant connecté depuis son téléphone pendant le service
 Quand il désactive la disponibilité d'un cari actif au menu du jour
 Alors le plat devient instantanément indisponible côté client en moins de 5 secondes
 ```
 
-**US-11 — Réception en temps réel des commandes**
+**US-10 — Consultation des commandes en temps réel**
 ```gherkin
-Étant donné le gérant sur sa page « Commandes du jour » ouverte sur son téléphone
+Étant donné la page « Commandes du jour » ouverte sur le téléphone du gérant
 Quand un client valide une nouvelle commande
-Alors la commande apparaît immédiatement en haut de la liste avec les plats, le nom, le prénom, le téléphone et un signal sonore
+Alors la commande apparaît dans la page en moins de 5 secondes avec les plats, le nom, le prénom et le téléphone, sans alerte sonore ni notification
 ```
 
-**US-12 — Signalement « commande prête »**
+**US-11 — Signalement « commande prête »**
 ```gherkin
 Étant donné une commande au statut « En préparation » dans l'interface gérant
 Quand le gérant clique sur « Commande prête »
-Alors son statut passe immédiatement à « Prête » sur le suivi client en ligne (US-07)
+Alors son statut passe immédiatement à « Prête » sur le suivi client en ligne (US-06)
 ```
 
 ---
@@ -165,9 +170,9 @@ Alors son statut passe immédiatement à « Prête » sur le suivi client en lig
 
 | Périmètre | 1. Découvrir le menu | 2. Commander | 3. Suivre & Récupérer | 4. Administrer *(Gérant)* |
 | :--- | :--- | :--- | :--- | :--- |
-| **MVP (Must)** | **US-01** Menu du jour via QR code & lien réseaux sociaux<br>**US-02** Statut disponible / épuisé<br>**US-03** Fiche plat (nom, photo, description, prix, allergènes) | **US-04** Panier & restriction aux créneaux (`9h-11h` / `16h-19h`)<br>**US-05** Nom, prénom, téléphone & confirmation | **US-07** Suivi du statut en ligne | **US-08** Connexion admin<br>**US-09** Catalogue & activation menu du jour<br>**US-10** Stock en 1 clic<br>**US-11** Page « Commandes du jour » + son<br>**US-12** Bouton « commande prête » |
+| **MVP (Must)** | **US-01** Menu du jour via QR code & lien réseaux sociaux<br>**US-02** Statut disponible / épuisé<br>**US-03** Fiche plat (nom, photo, description, prix, allergènes) | **US-04** Panier & restriction aux créneaux (`9h-11h` / `16h-19h`)<br>**US-05** Nom, prénom, téléphone & confirmation | **US-06** Suivi du statut en ligne | **US-07** Connexion admin<br>**US-08** Catalogue & activation menu du jour<br>**US-09** Stock en 1 clic<br>**US-10** Page « Commandes du jour » (consultation en temps réel)<br>**US-11** Bouton « commande prête » |
 | *— Coupe MVP —* | *—————————————————* | *—————————————————* | *—————————————————* | *—————————————————* |
-| **Version 2 (Should)** | — | Mention RGPD & purge auto `30` jours | **US-06** Notification push / alerte client (dont mode iPhone écran d'accueil) | Marquer « non retirée » |
+| **Version 2 (Should)** | — | Mention RGPD & purge auto `30` jours | — | Marquer « non retirée » |
 | **Bonus (Could)** | Badge / mise en avant du 4e cari poisson | Blocage d'un numéro en cas de non-retraits répétés | Historique de la commande du jour | Statistiques des ventes / plats populaires |
 | **Écarté (Won't)** | Compte client obligatoire | Paiement en ligne (CB / Stripe) | Suivi de livraison à domicile | Gestion multi-établissements |
 
@@ -179,20 +184,19 @@ Alors son statut passe immédiatement à « Prête » sur le suivi client en lig
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | US-01 | Afficher le menu du jour via QR code et lien Facebook/Instagram (sans compte) | **Must** | Prêt |
 | **2** | US-03 | Afficher les fiches repas complètes (nom, photo, description, prix, allergènes) | **Must** | Prêt |
-| **3** | US-02 / US-10 | Gérer la disponibilité (stock) en temps réel en 1 clic | **Must** | Prêt |
+| **3** | US-02 / US-09 | Gérer la disponibilité (stock) en temps réel en 1 clic | **Must** | Prêt |
 | **4** | US-04 / US-05 | Composer le panier, saisir nom/prénom/téléphone et valider | **Must** | Prêt |
 | **5** | US-04 | Restreindre automatiquement les commandes aux créneaux `9h - 11h` et `16h - 19h` | **Must** | Prêt |
-| **6** | US-08 | Authentifier le gérant sur l'interface d'administration | **Must** | Prêt |
-| **7** | US-09 | Gérer le catalogue de fiches repas et activer les plats au menu du jour (dont 4e cari) | **Must** | Prêt |
-| **8** | US-11 | Afficher la page « Commandes du jour » en temps réel avec alerte sonore | **Must** | Prêt |
-| **9** | US-07 / US-12 | Signaler « commande prête » et mettre à jour le suivi client en ligne | **Must** | Prêt |
-| **10** | US-06 | Envoyer une notification « commande prête » au client (push / iPhone écran d'accueil) | **Should** | À détailler |
-| **11** | — | Permettre au gérant de marquer une commande « non retirée » | **Should** | À détailler |
-| **12** | — | Supprimer automatiquement les commandes de plus de `30` jours (RGPD) | **Should** | À détailler |
-| **13** | — | Bloquer un numéro en cas de commandes non retirées répétées | **Could** | Idée |
-| **14** | — | Ajouter un tableau de statistiques des plats les plus commandés | **Could** | Idée |
-| **15** | — | Intégrer le paiement en ligne par carte bancaire | **Won't** | Écarté |
-| **16** | — | Gérer la livraison à domicile | **Won't** | Écarté |
+| **6** | US-07 | Authentifier le gérant sur l'interface d'administration | **Must** | Prêt |
+| **7** | US-08 | Gérer le catalogue de fiches repas et activer les plats au menu du jour (dont 4e cari) | **Must** | Prêt |
+| **8** | US-10 | Afficher la page « Commandes du jour » en temps réel sans notification | **Must** | Prêt |
+| **9** | US-06 / US-11 | Signaler « commande prête » et mettre à jour le suivi client en ligne | **Must** | Prêt |
+| **10** | — | Permettre au gérant de marquer une commande « non retirée » | **Should** | À détailler |
+| **11** | — | Supprimer automatiquement les commandes de plus de `30` jours (RGPD) | **Should** | À détailler |
+| **12** | — | Bloquer un numéro en cas de commandes non retirées répétées | **Could** | Idée |
+| **13** | — | Ajouter un tableau de statistiques des plats les plus commandés | **Could** | Idée |
+| **14** | — | Intégrer le paiement en ligne par carte bancaire | **Won't** | Écarté |
+| **15** | — | Gérer la livraison à domicile | **Won't** | Écarté |
 
 ---
 

@@ -60,4 +60,6 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 | [02-compte-rendu.md](./docs/02-compte-rendu.md) | Compte rendu de la réunion client du 14 décembre 2026, décisions et plan d'actions |
 | [03-utilisateurs.md](./docs/03-utilisateurs.md) | Rôles, personas, carte d'empathie, parcours client et benchmark (La Réunion) |
 | [04-specs-fonctionnelles.md](./docs/04-specs-fonctionnelles.md) | Diagramme de cas d'utilisation, user stories, critères d'acceptation, story map, backlog MoSCoW et règles de gestion |
+| [05-specs-techniques.md](./docs/05-specs-techniques.md) | Technologies cibles, hébergement, modèle de données, sécurité et schéma d'architecture |
+| [06-maquette.md](./docs/06-maquette.md) | Parcours et écrans du MVP, lien vers l'espace Figma de l'équipe et schéma de navigation |
 | [AGENTS.md](./AGENTS.md) | Règles du dépôt et convention de commits |
