@@ -1,140 +1,97 @@
-Qui ?
+# Cadrage du projet — Snack traiteur
 
+> [!NOTE]
+> Document de cadrage initial présentant l'analyse **QQOQCCP**, la matrice **SWOT** et les **points de vigilance** du projet de commande par QR code.
 
+## Sommaire
 
-Le snack traiteur
+- [1. Méthode QQOQCCP](#1-méthode-qqoqccp)
+- [2. Analyse SWOT](#2-analyse-swot)
+- [3. Points à prévoir](#3-points-à-prévoir)
 
-Les clients du midi commandent en scannant le QR code.
+---
 
-Une seule personne reçois la commande.
+## 1. Méthode QQOQCCP
 
+### Qui ?
 
+- Le snack traiteur.
+- Les clients du midi commandent en scannant le QR code.
+- Une seule personne reçoit les commandes.
 
-Quoi ?
+### Quoi ?
 
+- Une application de commande en ligne accessible par QR code, ouvrant une page web.
+- Réception des commandes en temps réel sur téléphone.
+- Gestion des fiches repas : création, modification, prix et disponibilité.
+- Solution **sans abonnement**.
 
+### Où ?
 
-Une application de commande en ligne accessible par QR code qui ouvre une page web
+- Sur place, via le QR code disposé sur les tables.
 
-Réception des commandes en temps réel sur téléphone.
+### Quand ?
 
-Gestion des fiches repas : création, modification, prix, disponibilité.
+- Surtout le midi.
 
-Sans abonnement.
+### Comment ?
 
+- Le client scanne le QR code, arrive sur une page web, consulte le menu, compose sa commande et valide *(hébergement Cloudflare à confirmer)*.
+- Le gérant reçoit la commande sur son téléphone avec une notification.
+- Le gérant administre les fiches repas depuis une interface dédiée.
 
+### Combien ?
 
-Où ?
+- Contrainte de coût : **pas d'abonnement**.
 
+### Pourquoi ?
 
+- Les clients appellent en masse le midi, ce qui surcharge le snack et fait perdre du temps.
+- **Objectif :** réduire les erreurs de prise de commande et gagner du temps pendant le service.
 
-Sur place le QR code sur les tables.
+---
 
+## 2. Analyse SWOT
 
+### Forces *(interne, positif)*
 
-Quand ?
+- Résout un vrai problème : téléphone saturé le midi et perte de temps.
+- Rien à installer pour le client.
+- Sans abonnement, hébergement gratuit possible.
+- Sur mesure : fiches repas gérées directement par le gérant.
+- Commandes reçues en temps réel sur téléphone.
 
+### Faiblesses *(interne, négatif)*
 
+- Paiement à la remise uniquement.
+- Limites techniques de l'hébergement gratuit.
+- **iPhone :** application à ajouter à l'écran d'accueil pour recevoir les notifications.
+- Un seul gérant, une seule personne pour la maintenance.
+- Dépend d'internet, pas de livraison.
 
-Surtout le midi.
+### Opportunités *(externe, positif)*
 
+- Le QR code est devenu un geste courant pour les clients.
+- Évolutions possibles : paiement en ligne, plat du jour, commande à l'avance, statistiques.
+- Solution réutilisable pour d'autres commerces.
+- Réalisation concrète pour le portfolio **CDA**.
 
+### Menaces *(externe, négatif)*
 
-Comment ?
+- Plateformes de commande (avec commission) et menus QR déjà existants.
+- Conditions des offres d'hébergement gratuit susceptibles d'évoluer.
+- Commandes fantaisistes ou pannes en plein service.
+- Clients habitués à passer commande par téléphone.
+- Contraintes **RGPD** en cas de conservation des noms ou numéros de téléphone.
 
+---
 
+## 3. Points à prévoir
 
-Le client scanne le QR code, arrive sur une page web, consulte le menu, compose sa commande et valide. cloudflare?
+> [!IMPORTANT]
+> Mesures identifiées pour sécuriser le fonctionnement en production :
 
-Le gérant reçoit la commande sur son téléphone, avec une notification.
-
-Le gérant gère les fiches repas depuis une interface d'administration.
-
-
-
-Combien ?
-
-
-
-Contrainte de coût : pas d'abonnement.
-
-
-
-Pourquoi ?
-
-
-
-Les clients appellent en masse le midi, ce qui surcharge le snack et fait perdre du temps.
-
-L'objectif : Réduire les erreurs de prise de commande et gagner du temps en service.
-
-
-
-SWOT - Commande par QR code (snack traiteur)
-
-
-
-FORCES (interne, positif)
-
-\- Résout un vrai problème : téléphone saturé le midi et perte de temps
-
-\- Rien à installer pour le client
-
-\- Sans abonnement, hébergement gratuit possible
-
-\- Sur mesure : Fiches repas gérées par le gérant
-
-\- Commandes en temps réel sur téléphone
-
-
-
-FAIBLESSES (interne, négatif)
-
-\- Paiement à la remise uniquement
-
-\- Limites de l'hébergement gratuit
-
-\- iPhone : appli à ajouter à l'écran d'accueil pour les notifications
-
-\- Un seul gérant, une seule personne pour la maintenance
-
-\- Dépend d'internet, pas de livraison
-
-
-
-OPPORTUNITÉS (externe, positif)
-
-\- Le QR code est devenu un geste courant
-
-\- Évolutions : paiement en ligne, plat du jour, commande à l'avance, statistiques
-
-\- Réutilisable pour d'autres commerces
-
-\- Réalisation concrète pour le portfolio CDA
-
-
-
-MENACES (externe, négatif)
-
-\- Plateformes de commande (avec commission) et menus QR déjà existants
-
-\- Conditions de l'offre gratuite qui peuvent changer
-
-\- Commandes fantaisistes, pannes en plein service
-
-\- Clients habitués à appeler
-
-\- RGPD si on garde noms ou numéros de téléphone
-
-
-
-À PRÉVOIR
-
-\- Limite anti-abus sur les commandes
-
-\- Mode de secours (alarme sonore ou second appareil)
-
-\- Nom de domaine à soi, à terme
-
-\- Minimum de données personnelles (un prénom)
-
+- [ ] Mettre en place une limite anti-abus sur les commandes.
+- [ ] Prévoir un mode de secours (alarme sonore ou second appareil).
+- [ ] Acquérir un nom de domaine dédié à terme.
+- [ ] Collecter le minimum de données personnelles (uniquement un prénom).
