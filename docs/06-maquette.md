@@ -15,10 +15,8 @@
 
 ## 1. Espace Figma
 
-[Ouvrir l'espace de fichiers Figma de l'équipe](https://www.figma.com/files/team/1714601651003924547/recents-and-sharing/recently-viewed)
+[Ouvrir la maquette Figma Snack Ti Payet](https://www.figma.com/design/2PbM3Vio9Dy2e9dpgvZXi4/Snack-Ti-Payet-%E2%80%94-Maquettes-design?node-id=0-1&t=xGFg9Yl90yrLnQqD-1)
 
-> [!IMPORTANT]
-> Ce lien ouvre l'espace de fichiers de l'équipe, pas un fichier de maquette précis. Remplacer ce lien par l'URL de partage du fichier Figma dès que l'équipe aura créé ou choisi ce fichier.
 
 ## 2. Parcours des écrans
 
