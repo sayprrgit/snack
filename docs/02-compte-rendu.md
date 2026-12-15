@@ -66,6 +66,9 @@
 | **Commandes non retirées** | Que faire sans paiement à l'avance ? | Le gérant marque « non retirée » ; plus tard, pouvoir bloquer un numéro qui ne vient jamais | ⏳ À confirmer |
 | **Données des clients (RGPD)** | Combien de temps les garder ? | Supprimer les commandes de plus de `30` jours et afficher une mention d'information sur le formulaire | ⏳ À confirmer |
 | **Allergènes** | Qui fournit la liste ? | Le client envoie la composition de chaque plat | ⏳ À confirmer |
+| **Heure de retrait** | Le client choisit-il un créneau précis ou vient-il librement sur les horaires d'ouverture ? | Retrait libre sur les créneaux d'ouverture (`12h - 14h` / `16h - 21h`) dans le MVP, à confirmer | ⏳ À confirmer |
+| **Plafond de commandes** | Faut-il fixer une limite de commandes ou de barquettes par service ? | Bascule manuelle des stocks par plat, ou plafond par service paramétrable côté gérant, à confirmer | ⏳ À confirmer |
+| **Fermeture exceptionnelle** | Comment bloquer les commandes lors d'un congé ou d'un imprévu ? | Bouton « Fermer les commandes » dans l'interface gérant avec message affiché aux clients | ⏳ À confirmer |
 
 ---
 
