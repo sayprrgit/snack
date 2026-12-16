@@ -54,7 +54,7 @@ La police Nunito variable est embarquée localement dans [`prototype/assets/creo
 
 ## 5. Déclinaisons responsive
 
-- **Téléphone :** aperçu `390 × 844`, cartes repas horizontales et actions accessibles au bas de l’écran.
+- **Téléphone :** aperçu `375 × 844`, comme les écrans Figma, cartes repas horizontales et actions accessibles au bas de l’écran.
 - **Bureau :** aperçu au ratio `16:9`, trois cartes de plats équivalentes visibles côte à côte.
 - **Écrans de détail :** composition verticale sur téléphone et deux colonnes lorsque la largeur le permet.
 - **Gérant :** commandes sous forme de cartes sur téléphone et grille sur bureau ; catalogue adaptable à trois colonnes.
@@ -63,6 +63,6 @@ La police Nunito variable est embarquée localement dans [`prototype/assets/creo
 
 - La commande client demande uniquement le prénom, le nom et le téléphone ; aucun compte client n’est créé.
 - Le paiement est indiqué en espèces au retrait ; aucun paiement en ligne n’est présenté.
-- Le suivi reste sur les pages web. Les mentions SMS et les icônes de cloche du visuel source ne sont pas reprises : aucune notification ni WhatsApp.
+- Les statuts de préparation restent réservés à l'écran gérant « Commandes du jour ». Le client voit une confirmation simple, sans page ni code de suivi ; aucune notification, SMS ou WhatsApp n'est prévu.
 - Les identités, commandes, prix et allergènes affichés sont des données de démonstration ; le snack doit les valider avant la mise en production.
 - La maquette fonctionne localement et simule les interactions en mémoire, sans API ni stockage durable.

@@ -17,7 +17,7 @@
 
 | Rôle | Description | Accès |
 | :--- | :--- | :--- |
-| **Client** | Scanne le QR code, consulte le menu du jour, passe commande et suit son statut | Page web publique (sans compte) |
+| **Client** | Scanne le QR code, consulte le menu du jour, passe commande et reçoit une confirmation | Page web publique (sans compte) |
 | **Gérant** | Gère les fiches repas, met à jour les stocks et reçoit/traite les commandes en temps réel | Interface d'administration sécurisée |
 
 ---
@@ -108,8 +108,8 @@ flowchart LR
     A["1. Ouvrir via QR code / lien"] --> B["2. Consulter le menu"]
     B --> C["3. Composer sa commande"]
     C --> D["4. Valider (9h-11h / 16h-19h)"]
-    D --> E["5. Suivre sa commande"]
-    E --> F["6. Récupérer et payer"]
+    D --> E["5. Recevoir la confirmation"]
+    E --> F["6. Récupérer et payer au retrait"]
 ```
 
 *Pour chaque étape : ce que le client ressent et ce qui peut bloquer.*
@@ -120,8 +120,8 @@ flowchart LR
 | **2. Consulter le menu** | Envie, besoin de choisir vite | Plat déjà épuisé, allergènes introuvables |
 | **3. Composer sa commande** | Maîtrise, confiance | Panier peu clair, trop d'étapes |
 | **4. Valider** *(midi `9h - 11h` / soir `16h - 19h`)* | Incertitude (*« est-ce bien reçu ? »*) | Saisie nom/prénom/téléphone, commande hors créneau |
-| **5. Suivre sa commande** | Attente, vérification | Devoir actualiser la page ou douter que la commande soit prête |
-| **6. Récupérer et payer** | Soulagement ou agacement selon l'attente | Paiement en espèces uniquement au retrait, manque de monnaie |
+| **5. Recevoir la confirmation** | Rassurance sur la transmission | Confirmation absente ou récapitulatif peu clair |
+| **6. Récupérer et payer** | Retrait au créneau indiqué | Paiement en espèces uniquement au retrait, manque de monnaie |
 
 ---
 
@@ -165,7 +165,7 @@ flowchart LR
 ### 3. Zot Livraison *(La Réunion — commande et livraison de repas)*
 
 - **Ce qu'on garde :**
-  - Fiches repas structurées (photo, description, prix) et suivi clair du statut de la commande.
+  - Fiches repas structurées (photo, description, prix) et commande à emporter.
   - Possibilité de paiement à la remise sur certaines commandes.
 - **Ce qu'on évite :**
   - Modèle centré sur la livraison avec commissions et frais de service.

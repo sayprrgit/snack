@@ -53,7 +53,7 @@
       .device-switch button, .route-switch button { min-height: 34px; padding: 6px 11px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; font-size: 11px; font-weight: 900; }
       .device-switch button[aria-pressed="true"], .route-switch button[aria-pressed="true"] { background: var(--ink); color: white; }
       .frame { width: min(1440px, calc(100vw - 36px), calc((100vh - 105px) * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto; overflow: hidden; border: 1px solid #cbbba9; border-radius: 7px; background: var(--cream); box-shadow: 0 14px 36px rgb(43 29 22 / 12%); container-type: inline-size; container-name: app-preview; }
-      .frame[data-preview="mobile"] { width: min(390px, calc(100vw - 36px)); max-height: none; aspect-ratio: 390 / 844; border: 8px solid #2b1d16; border-radius: 34px; background: var(--ink); }
+      .frame[data-preview="mobile"] { width: min(375px, calc(100vw - 36px)); max-height: none; aspect-ratio: 375 / 844; border: 8px solid #2b1d16; border-radius: 34px; background: var(--ink); }
       .app-shell { display: flex; width: 100%; height: 100%; min-height: 0; flex-direction: column; overflow: hidden; background: var(--cream); }
       .app-header { position: relative; z-index: 2; display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; min-height: 78px; padding: 14px 28px; border-bottom: 1px solid #efe6dc; background: #fff; }
       .top-pattern { height: 6px; flex: 0 0 6px; background: repeating-linear-gradient(45deg, #ead1b9 0 1px, #f8efe5 1px 10px); }
@@ -174,31 +174,11 @@
       .success-icon { display: grid; width: 78px; height: 78px; place-items: center; margin-bottom: 12px; border-radius: 50%; background: var(--honey); }
       .success-card h1 { margin: 0; font-size: 28px; font-weight: 1000; }
       .success-card p { margin: 4px 0 0; font-size: 14px; font-weight: 800; }
-      .tracking-code { display: grid; justify-items: center; gap: 8px; padding: 18px; border-radius: 20px; background: var(--surface); text-align: center; }
-      .tracking-code small { color: var(--muted); font-size: 11px; font-weight: 800; }
-      .tracking-code strong { padding: 7px 17px; border: 2px dashed #b6d7d3; border-radius: 14px; color: var(--teal); font-size: 31px; font-weight: 1000; letter-spacing: .12em; }
       .pickup-summary { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 13px; border: 1px solid #bdd4cb; border-radius: 17px; background: #e5e7db; }
       .pickup-summary strong { display: block; color: var(--teal); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
       .pickup-summary span { display: block; margin-top: 2px; font-weight: 1000; }
       .summary-panel h2 { margin: 0; font-size: 14px; font-weight: 1000; letter-spacing: .04em; text-transform: uppercase; }
       .summary-item { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px dashed #e6c6aa; font-size: 13px; font-weight: 900; }
-      .tracking-hero { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 30px; background: var(--terracotta); color: white; box-shadow: 0 12px 20px rgb(196 87 46 / 18%); }
-      .tracking-hero .heading-icon { width: 64px; height: 64px; border-radius: 17px; background: white; }
-      .tracking-hero h2 { margin: 0; font-size: 20px; font-weight: 1000; }
-      .tracking-hero p { margin: 2px 0 0; font-size: 12px; }
-      .timeline { display: grid; gap: 0; margin: 16px 0; padding: 18px 22px; list-style: none; }
-      .timeline li { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 10px; min-height: 54px; }
-      .timeline li:not(:last-child)::after { position: absolute; top: 27px; bottom: -1px; left: 12px; width: 1px; background: #c9ded8; content: ""; }
-      .timeline-mark { position: relative; z-index: 1; display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: #e7e2dc; color: white; }
-      .timeline li.done .timeline-mark { background: var(--teal); }
-      .timeline li.current .timeline-mark { background: var(--terracotta); }
-      .timeline strong { display: block; font-size: 13px; font-weight: 1000; }
-      .timeline small { color: var(--muted); font-size: 10px; }
-      .code-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 14px; border-left: 3px solid var(--honey); border-radius: 15px; background: var(--surface); }
-      .code-row small { display: block; color: #9a8f85; font-size: 9px; font-weight: 1000; letter-spacing: .12em; text-transform: uppercase; }
-      .code-row strong { font-size: 20px; font-weight: 1000; }
-      .copy-button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 0; border-radius: 9px; background: #fff1db; color: var(--terracotta); cursor: pointer; font-size: 10px; font-weight: 1000; text-transform: uppercase; }
-      .info-copy { display: flex; align-items: start; gap: 9px; max-width: 500px; margin: 14px auto; color: var(--muted); font-size: 11px; line-height: 1.5; text-align: center; }
       .closed-wrap { width: min(850px, 100%); margin: 0 auto; padding: 26px 26px 30px; text-align: center; }
       .round-logo { display: grid; width: 72px; height: 72px; place-items: center; margin: 0 auto 8px; overflow: hidden; border: 5px solid white; border-radius: 50%; background: white; box-shadow: 0 8px 16px rgb(43 29 22 / 10%); }
       .round-logo img { width: 100%; height: 100%; object-fit: cover; }
@@ -336,12 +316,6 @@
         .success-card { min-height: 220px; align-content: center; padding: 20px; }
         .success-icon { width: 80px; height: 80px; }
         .success-card h1 { font-size: 27px; }
-        .tracking-code { padding: 19px; }
-        .tracking-code strong { font-size: 31px; }
-        .tracking-hero { padding: 17px; }
-        .tracking-hero h2 { font-size: 18px; }
-        .timeline { padding: 18px 21px; }
-        .info-copy { margin-bottom: 0; }
         .closed-wrap { padding: 18px 20px 24px; }
         .closed-brand { margin-bottom: 22px; }
         .closed-wrap h1 { font-size: 28px; }
@@ -383,7 +357,7 @@
         .device-switch, .route-switch { flex: 1; }
         .device-switch button, .route-switch button { flex: 1; }
         .frame { width: min(100%, 1440px); max-height: none; }
-        .frame[data-preview="mobile"] { width: min(390px, 100%); }
+        .frame[data-preview="mobile"] { width: min(375px, 100%); }
       }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     </style>
@@ -421,9 +395,8 @@
         minus: "f4660034f50c00d8.svg", plusCircle: "ec658991772b8f83.svg", cart: "df2664b59a67d81c.svg",
         user: "de803590fd61eba7.svg", phone: "debc297ce5c71215.svg", receipt: "286fee8f711e4230.svg",
         shop: "e3a67708343832c6.svg", leaf: "26e2f274acfd1b91.svg", arrow: "cb250605cc83788a.svg",
-        check: "e35868a37d12c0bb.svg", hour: "bf08d33a206e3101.svg", package: "ad3994b096c6f93c.svg",
-        tealCheck: "c3fc4213db24e2f6.svg", status: "ec68118c2dc25ca3.svg", copy: "7fa7a5190002f42e.svg",
-        info: "7f620eaa423af8f5.svg", closed: "02cb6f1dc01c05d9.svg", calendar: "1ec8048892b955bf.svg",
+        check: "e35868a37d12c0bb.svg", hour: "bf08d33a206e3101.svg",
+        status: "ec68118c2dc25ca3.svg", closed: "02cb6f1dc01c05d9.svg", calendar: "1ec8048892b955bf.svg",
         send: "5cb590b6aaaceb70.svg", key: "718c27a1a67f09dd.svg", login: "bf56c036fbc39cf2.svg",
         email: "9d002a80a74e359c.svg", reset: "d62b6091630be2bd.svg", submit: "835c7fa5251db032.svg",
         edit: "254e89ee0918f79c.svg", orderIcon: "c8a1cb41fa7bd97b.svg", stockIcon: "97936a1fc6d73104.svg",
@@ -512,7 +485,7 @@
             <section><div class="panel"><h2 class="panel-heading"><span class="heading-icon" style="background:#fae8df;color:var(--terracotta)">${icon(A.receipt, 14)}</span>Récapitulatif</h2>
               ${entries.map(([id, quantity]) => { const dish=getDish(id); return `<div class="order-line"><span class="order-thumb">${image(dish.image,dish.name)}</span><div><strong>${quantity} × ${escapeHtml(dish.name)}</strong><small>Plat du jour</small><span class="quantity-inline"><button type="button" data-action="quantity-cart" data-id="${id}" data-delta="-1" aria-label="Retirer un ${escapeHtml(dish.name)}">−</button>${quantity}<button type="button" data-action="quantity-cart" data-id="${id}" data-delta="1" aria-label="Ajouter un ${escapeHtml(dish.name)}">+</button><button type="button" class="text-button" data-action="remove" data-id="${id}">Supprimer</button></span></div><span class="line-total">${money(dish.price * quantity)}</span></div>`; }).join("")}
               <div class="total-row"><span>Total</span><strong>${money(cartTotal())}</strong></div></div>
-              <div class="pickup-callout"><span class="heading-icon">${icon(A.shop, 16)}</span><p><strong>Retrait au snack</strong>Espèces uniquement. Consultez le suivi de commande sur cette page après validation ; aucun SMS ne sera envoyé.</p></div>
+              <div class="pickup-callout"><span class="heading-icon">${icon(A.shop, 16)}</span><p><strong>Retrait au snack</strong>Votre commande sera transmise au snack. Règlement en espèces au retrait.</p></div>
               <span class="badge">${icon(A.leaf, 12)} Péi &amp; responsable</span></section>
           </form></div></main>`;
       }
@@ -520,23 +493,10 @@
         const order=state.currentOrder;
         if (!order) return `<main class="screen"><div class="content"><section class="empty-state"><h1>Aucune commande à confirmer</h1><button class="button primary" type="button" data-action="route" data-value="menu">Revenir au menu</button></section></div></main>`;
         return `<div class="confirmation-brand"><span class="brand-mark">${icon(A.utensil, 19)}</span><strong>Ti Payet Food</strong></div><main class="screen"><div class="content"><div class="confirmation-layout">
-          <div><section class="success-card"><span class="success-icon">${icon(A.check, 30)}</span><h1>Merci, ${escapeHtml(order.firstName)} !</h1><p>Votre commande est bien enregistrée.</p></section>
-            <section class="tracking-code" style="margin-top:14px"><span class="eyebrow" style="color:#9a8f85">Numéro de commande</span><strong>${escapeHtml(order.id)}</strong><small>Gardez ce code pour le retrait.</small></section>
-            <div class="pickup-summary"><span class="heading-icon">${icon(A.hour, 20)}</span><div><strong>Retrait au snack</strong><span>12 h 15 – 14 h · espèces uniquement</span></div></div></div>
+          <div><section class="success-card"><span class="success-icon">${icon(A.check, 30)}</span><h1>Merci, ${escapeHtml(order.firstName)} !</h1><p>Votre commande a bien été transmise au snack.</p></section>
+            <div class="pickup-summary"><span class="heading-icon">${icon(A.hour, 20)}</span><div><strong>Retrait au snack</strong><span>12 h – 14 h · espèces uniquement</span></div></div></div>
           <div><section class="panel summary-panel"><h2>Votre commande</h2>${order.items.map((item)=>`<div class="summary-item"><span>${item.quantity} × ${escapeHtml(item.name)}</span><span>${money(item.price*item.quantity)}</span></div>`).join("")}<div class="total-row"><span>Total à régler</span><strong>${money(orderTotal(order))}</strong></div></section><span class="badge">☼ &nbsp;Bon appétit avec Ti Payet !</span></div>
         </div></div></main>`;
-      }
-      function trackingScreen() {
-        const order=state.currentOrder ?? state.orders[0];
-        const stages=["received","preparing","ready","retired"];
-        const current=stages.indexOf(order.status);
-        const message=order.status === "ready" ? "Votre commande est prête !" : order.status === "retired" ? "Votre commande a été retirée" : "Votre commande avance en cuisine";
-        return `<header class="compact-header"><button class="round-button" type="button" data-action="back" aria-label="Revenir au menu">${icon(A.back,16)}</button><strong>Suivi de commande</strong><span class="round-button" aria-hidden="true"></span></header><main class="screen"><div class="content">
-          <div class="flow-heading"><h1>Suivi en direct</h1><p>Le statut s’actualise sur cette page.</p></div><section class="tracking-hero"><span class="heading-icon">${icon(A.package,26)}</span><div><h2>${message}</h2><p>${order.status === "ready" ? "Venez la récupérer au snack." : "Retrait au snack · paiement en espèces."}</p></div></section>
-          <ol class="panel timeline">${stages.map((stage,index)=>`<li class="${index<current?"done":""} ${index===current?"current":""}"><span class="timeline-mark">${index<current?icon(A.tealCheck,10):index===current?"●":""}</span><div><strong>${stage === "ready" ? "Prête pour le retrait" : `Commande ${statusText[stage].toLowerCase()}`}</strong><small>${index<=current ? ["12 h 05","12 h 12","12 h 28","À venir"][index] : "À venir"}</small></div></li>`).join("")}</ol>
-          <div class="code-row"><div><small>Référence de suivi</small><strong>${escapeHtml(order.id)}</strong></div><button class="copy-button" type="button" data-action="copy">${icon(A.copy,12)} Copier</button></div>
-          <p class="info-copy">${icon(A.info,14)}<span>Présentez votre numéro de commande au comptoir pour récupérer vos petits plats créoles.</span></p>
-        </div></main>`;
       }
       function closedScreen() {
         return `<main class="screen"><div class="closed-wrap"><div class="round-logo">${image("67b4f0106da9fbe9.png","Logo Ti Payet Food")}</div><p class="closed-brand">Ti Payet Food</p><span class="closed-symbol">${icon(A.closed,24)}</span><h1>Commandes fermées</h1><p>Les commandes ouvrent à <strong>9 h</strong> pour le service du midi.</p>
@@ -595,23 +555,22 @@
         if(state.page==="menu") return `<footer class="bottom-bar"><button class="button primary" type="button" data-action="cart" ${cartCount()?"":"disabled"}>${icon(A.basket,16)} <span>Voir le panier · ${cartCount()} plat${cartCount()===1?"":"s"}</span><strong class="cart-total">${money(cartTotal())}</strong> →</button></footer>`;
         if(state.page==="detail") { const dish=getDish(state.selectedDish)??dishes[0]; return `<footer class="sticky-action"><button class="button primary full" type="button" data-action="add-detail" data-id="${dish.id}" ${dish.available?"":"disabled"}>${icon(A.cart,18)} Ajouter au panier · ${money(dish.price*state.quantity)}</button></footer>`; }
         if(state.page==="cart") return `<footer class="sticky-action"><button class="button primary full" type="submit" form="checkout-form">Valider la commande →</button></footer>`;
-        if(state.page==="confirmation") return `<footer class="sticky-action"><button class="button primary full" type="button" data-action="track">Suivre ma commande ${icon(A.info,14)}</button></footer>`;
-        if(state.page==="tracking") return `<footer class="sticky-action"><button class="button dark full" type="button" data-action="route" data-value="menu">← &nbsp; Revenir au menu</button></footer>`;
+        if(state.page==="confirmation") return `<footer class="sticky-action"><button class="button primary full" type="button" data-action="route" data-value="menu">Revenir au menu ${icon(A.arrow,14)}</button></footer>`;
         if(state.page==="closed") return `<footer class="sticky-action"><button class="button primary full" type="button" data-action="route" data-value="menu">${icon(A.utensil,14)} Revenir au menu</button></footer>`;
         return "";
       }
       function render() {
-        const screens={menu:menuScreen,detail:detailScreen,cart:cartScreen,confirmation:confirmationScreen,tracking:trackingScreen,closed:closedScreen,adminLogin:loginScreen,adminCode:codeScreen,orders:ordersScreen,catalogue:catalogueScreen,editDish:editDishScreen};
+        const screens={menu:menuScreen,detail:detailScreen,cart:cartScreen,confirmation:confirmationScreen,closed:closedScreen,adminLogin:loginScreen,adminCode:codeScreen,orders:ordersScreen,catalogue:catalogueScreen,editDish:editDishScreen};
         let header="";
         if(state.page==="menu") header=clientHeader();
-        else if(["detail","cart","tracking","editDish"].includes(state.page)) header="";
+        else if(["detail","cart","editDish"].includes(state.page)) header="";
         else if(state.page==="confirmation") header="";
         else if(["adminLogin","adminCode","orders","catalogue"].includes(state.page)) header="";
         app.innerHTML=`${header}${(screens[state.page]??menuScreen)()}${footer()}`;
-        document.querySelectorAll(".route-switch button").forEach(button=>button.setAttribute("aria-pressed",String((button.dataset.value==="adminLogin"&&["adminLogin","adminCode","orders","catalogue","editDish"].includes(state.page))||button.dataset.value===state.page||button.dataset.value==="menu"&&["detail","cart","confirmation","tracking"].includes(state.page))));
+        document.querySelectorAll(".route-switch button").forEach(button=>button.setAttribute("aria-pressed",String((button.dataset.value==="adminLogin"&&["adminLogin","adminCode","orders","catalogue","editDish"].includes(state.page))||button.dataset.value===state.page||button.dataset.value==="menu"&&["detail","cart","confirmation"].includes(state.page))));
       }
       function setPage(page) { state.page=page; if(page==="orders") state.filter="all"; render(); }
-      document.addEventListener("click", async (event) => {
+      document.addEventListener("click", (event) => {
         const button=event.target.closest("[data-action]");
         if(!button||button.disabled) return;
         const {action,id,value}=button.dataset;
@@ -627,7 +586,6 @@
         if(action==="quantity") { state.quantity=Math.max(1,state.quantity+Number(value||button.dataset.delta)); render(); return; }
         if(action==="quantity-cart") { state.cart[id]=Math.max(0,(state.cart[id]??0)+Number(button.dataset.delta)); if(!state.cart[id]) delete state.cart[id]; render(); return; }
         if(action==="remove") { delete state.cart[id]; render(); return; }
-        if(action==="track") { setPage("tracking"); return; }
         if(action==="filter") { state.filter=value; render(); return; }
         if(action==="order-status") { const order=state.orders.find(row=>row.id===id); if(order) order.status=value; render(); return; }
         if(action==="orders") { setPage("orders"); return; }
@@ -637,7 +595,6 @@
         if(action==="delete-dish") { const index=dishes.findIndex(d=>d.id===state.editingDish); if(index>=0) dishes.splice(index,1); state.page="catalogue"; render(); return; }
         if(action==="change-email") { state.adminStep="email"; setPage("adminLogin"); return; }
         if(action==="resend") { button.textContent="Code renvoyé (simulation)"; return; }
-        if(action==="copy") { const order=state.currentOrder??state.orders[0]; try { await navigator.clipboard.writeText(order.id); button.textContent="Copié"; } catch { button.textContent=order.id; } }
       });
       document.addEventListener("change", (event) => {
         const input=event.target;

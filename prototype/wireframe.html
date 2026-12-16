@@ -62,8 +62,8 @@
         container-type: inline-size; container-name: app-frame;
       }
       .frame[data-preview="mobile"] {
-        width: min(390px, calc(100vw - 40px));
-        aspect-ratio: 390 / 844;
+        width: min(375px, calc(100vw - 40px));
+        aspect-ratio: 375 / 844;
         border: 8px solid #3d3d3d; border-radius: 28px;
         background: #3d3d3d; box-shadow: 0 12px 32px rgb(0 0 0 / 16%);
       }
@@ -158,8 +158,6 @@
       .confirmation-banner { margin: -22px -22px 18px; padding: 18px 22px; border-bottom: 1px solid var(--line); background: var(--block); }
       .confirmation-banner h1 { margin: 5px 0; font-size: 27px; }
       .confirmation-banner p { margin: 0; font-size: 12px; }
-      .tracking-code { margin: 12px 0; padding: 14px; border: 1px dashed #888; background: var(--wash); }
-      .tracking-code strong { display: block; margin-top: 4px; font-size: 23px; letter-spacing: .08em; }
       .login-wrap { display: grid; min-height: 100%; place-items: center; padding: 22px; }
       .login-card { width: min(440px, 100%); padding: 24px; border: 1px solid var(--line); background: var(--surface); }
       .login-card h1 { margin: 5px 0 8px; font-size: 27px; }
@@ -196,7 +194,7 @@
         .device-switch { width: 100%; }
         .device-switch button { flex: 1; }
         .frame { width: 100%; max-height: none; height: calc(100dvh - 112px); min-height: 580px; aspect-ratio: auto; }
-        .frame[data-preview="mobile"] { width: min(390px, 100%); height: min(844px, calc(100dvh - 112px)); margin: 0 auto; }
+        .frame[data-preview="mobile"] { width: min(375px, 100%); height: min(844px, calc(100dvh - 112px)); margin: 0 auto; }
       }
       @container app-frame (max-width: 600px) {
         .app-header { min-height: 54px; padding: 8px 11px; }
@@ -255,7 +253,7 @@
           <small>Structure et parcours avant l’habillage graphique final.</small>
         </div>
         <div class="device-switch" role="group" aria-label="Format de prévisualisation">
-          <button type="button" data-action="preview" data-value="mobile" aria-pressed="false">Téléphone · 390 × 844</button>
+          <button type="button" data-action="preview" data-value="mobile" aria-pressed="false">Téléphone · 375 × 844</button>
           <button type="button" data-action="preview" data-value="desktop" aria-pressed="true">Bureau · 16:9</button>
         </div>
       </header>
@@ -382,21 +380,10 @@
         if (!order) return `<main class="screen"><div class="content"><div class="empty-state"><h1>Aucune commande à confirmer</h1><button class="button primary" type="button" data-action="menu">Revenir au menu</button></div></div></main>`;
         return `<main class="screen"><div class="content"><section class="confirmation-card">
           <div class="confirmation-banner"><p class="eyebrow">Commande reçue</p><h1>Merci, ${escapeHtml(order.firstName)} !</h1><p>Votre commande a bien été transmise au snack.</p></div>
-          <div class="tracking-code"><span class="eyebrow">Code de suivi</span><strong>${escapeHtml(order.id)}</strong><small>Gardez ce code pour retrouver votre commande.</small></div>
           <div class="panel"><h2>Votre commande</h2>${order.items.map((item) => `<div class="cart-line"><strong>${item.quantity} × ${escapeHtml(item.name)}</strong><span class="line-total">${money(item.price * item.quantity)}</span></div>`).join("")}<div class="total-row"><span>Total à régler</span><span>${money(order.items.reduce((sum, item) => sum + item.price * item.quantity, 0))}</span></div></div>
           <div class="info-box">Espèces uniquement au retrait · Service ${escapeHtml(order.service)}.</div>
-          <button class="button primary full" type="button" data-action="track">Suivre ma commande</button>
+          <p class="form-note">Votre commande a bien été transmise au snack. Vous pouvez venir la retirer au créneau indiqué.</p>
         </section></div></main>`;
-      }
-
-      function trackingScreen() {
-        const order = state.currentOrder ?? state.orders[0];
-        const stages = ["recue", "preparation", "prete", "retiree"];
-        const currentIndex = stages.indexOf(order.status);
-        return `<main class="screen"><div class="content"><div class="flow-head"><button class="back" type="button" data-action="menu">‹ Le menu</button><div><p class="eyebrow">Commande ${escapeHtml(order.id)}</p><h1>Suivi en direct</h1><p>Cette page affiche l’état de la commande.</p></div></div>
-          <div class="cart-layout"><section class="panel"><h2>Statut actuel</h2><div class="info-box"><strong>Votre commande ${escapeHtml(statusLabels[order.status].toLowerCase())}.</strong><br />Présentez votre code au retrait.</div><ol class="steps">${stages.map((stage, index) => `<li class="step ${index === currentIndex ? "current" : ""} ${index < currentIndex ? "done" : ""}"><span class="step-index">${index + 1}</span><span>${statusLabels[stage]}</span></li>`).join("")}</ol></section>
-          <section class="panel"><h2>Récapitulatif</h2><p><strong>${escapeHtml(order.firstName)} ${escapeHtml(order.lastName)}</strong></p>${order.items.map((item) => `<div class="cart-line"><strong>${item.quantity} × ${escapeHtml(item.name)}</strong><span class="line-total">${money(item.price * item.quantity)}</span></div>`).join("")}<div class="info-box">Aucune notification : revenez sur cette page pour consulter l’avancement.</div></section></div>
-        </div></main>`;
       }
 
       function adminLoginScreen() {
@@ -441,12 +428,12 @@
       function footer() {
         if (state.page === "menu") return `<footer class="bottom-bar"><p><strong>${cartCount()} plat${cartCount() === 1 ? "" : "s"}</strong> · ${money(cartTotal())}</p><button class="button primary" type="button" data-action="cart" ${cartCount() ? "" : "disabled"}>Voir le panier ›</button></footer>`;
         if (state.page === "detail") { const dish = getDish(state.selectedDish); return `<footer class="bottom-bar"><p><strong>${money(dish.price)}</strong></p><button class="button primary" type="button" data-action="add" data-id="${dish.id}" ${dish.available ? "" : "disabled"}>${dish.available ? "Ajouter au panier" : "Plat épuisé"}</button></footer>`; }
-        if (["confirmation", "tracking"].includes(state.page)) return `<footer class="bottom-bar"><p>Espèces uniquement au retrait</p><button class="button secondary" type="button" data-action="menu">Revenir au menu</button></footer>`;
+        if (state.page === "confirmation") return `<footer class="bottom-bar"><p>Espèces uniquement au retrait</p><button class="button secondary" type="button" data-action="menu">Revenir au menu</button></footer>`;
         return `<div class="footer-note">Wireframe de démonstration · données fictives · aucune commande n’est envoyée.</div>`;
       }
 
       function render() {
-        const screens = { menu: menuScreen, detail: detailScreen, cart: cartScreen, confirmation: confirmationScreen, tracking: trackingScreen, adminLogin: adminLoginScreen, orders: ordersScreen, catalogue: catalogueScreen, editDish: editDishScreen };
+        const screens = { menu: menuScreen, detail: detailScreen, cart: cartScreen, confirmation: confirmationScreen, adminLogin: adminLoginScreen, orders: ordersScreen, catalogue: catalogueScreen, editDish: editDishScreen };
         app.innerHTML = `${header()}${(screens[state.page] ?? menuScreen)()}${footer()}`;
       }
 
@@ -467,7 +454,6 @@
         if (action === "cart") state.page = "cart";
         if (action === "quantity") { state.cart[id] = Math.max(0, (state.cart[id] ?? 0) + Number(button.dataset.delta)); if (!state.cart[id]) delete state.cart[id]; }
         if (action === "remove") delete state.cart[id];
-        if (action === "track") state.page = "tracking";
         if (action === "orders") { state.page = "orders"; state.filter = "toutes"; }
         if (action === "catalogue") state.page = "catalogue";
         if (action === "filter") state.filter = value;

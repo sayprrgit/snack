@@ -29,7 +29,7 @@ Le snack assure environ **200 repas par jour** (`12h - 14h` le midi et `16h - 21
 - Consultation des fiches repas complètes : **nom, photo, description, prix et allergènes**.
 - Visibilité en direct des plats disponibles et épuisés.
 - Composition du panier et validation sur les créneaux dédiés (`9h - 11h` le midi, `16h - 19h` le soir) avec **nom, prénom et téléphone**.
-- Suivi de l'état de la commande jusqu'au retrait.
+- Confirmation à l'écran et indication du créneau de retrait ; aucun suivi de commande côté client.
 
 ### Côté Gérant *(interface d'administration mobile)*
 
@@ -72,4 +72,4 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 - [Wireframe interactif](./prototype/wireframe.html) — structure fonctionnelle en niveaux de gris.
 - [Captures du nouveau design](./docs/assets/design-final/) — 11 écrans graphiques et 11 wireframes exportés de Figma.
 
-Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise.
+Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'architecture cible (React/Vite/TypeScript, Cloudflare Workers et D1) est documentée, mais aucun déploiement n'est configuré.
