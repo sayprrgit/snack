@@ -1,7 +1,7 @@
 # Déploiement — Snack Ti Payet
 
 > [!NOTE]
-> Ce guide prépare un hébergement gratuit sur Cloudflare. Aucun compte distant, base de production, règle Access ou déploiement n'a été créé depuis ce dépôt.
+> Le compte Cloudflare est connecté, D1 est créée en juridiction UE et son schéma est appliqué. Le Worker est déployé sur [`snack-ti-payet.snack-ti-payet.workers.dev`](https://snack-ti-payet.snack-ti-payet.workers.dev). Il reste à protéger l'administration par Cloudflare Access et à configurer l'e-mail du gérant ; l'API admin répond 503 tant que ces valeurs sont absentes.
 
 ## Sommaire
 
@@ -39,19 +39,19 @@ Commandes utiles :
 ## 2. Créer la base Cloudflare
 
 1. Se connecter au compte avec `npx wrangler login`.
-2. Créer D1 en région UE :
+2. La base `ti-payet-db` de ce compte existe déjà. Pour la recréer dans un autre compte, créer D1 en juridiction UE :
 
    ```powershell
    npm run db:create
    ```
 
-3. Copier l'identifiant affiché dans les deux fichiers :
+3. Après la création dans un autre compte, copier l'identifiant affiché dans les deux fichiers :
    - `cloudflare.config.ts` : remplacer l'`id` de `bindings.d1`.
-   - `wrangler.jsonc` : remplacer `database_id`.
+   - `deployment/wrangler.jsonc` : remplacer `database_id`.
 
-   Ces deux valeurs doivent être identiques. `cloudflare.config.ts` sert au Worker ; `wrangler.jsonc` fournit à Wrangler le chemin des migrations.
+   Ces deux valeurs doivent être identiques. `cloudflare.config.ts` sert au build Vite ; `deployment/wrangler.jsonc` fournit à Wrangler le bundle, les assets et le chemin des migrations.
 
-4. Appliquer le schéma vide à la base distante :
+4. Appliquer le schéma vide à la base distante (déjà fait pour la base de ce compte) :
 
    ```powershell
    npm run db:remote
@@ -61,14 +61,14 @@ Ne pas exécuter `npm run db:seed:local` contre la base distante. Les plats d'ex
 
 ## 3. Protéger l'espace gérant
 
-Dans Cloudflare Zero Trust, créer une application Access auto-hébergée pour l'hôte `workers.dev` du projet et une politique autorisant uniquement l'adresse e-mail du gérant. Protéger ces chemins :
+Dans Cloudflare Zero Trust, créer une application Access auto-hébergée pour l'hôte `snack-ti-payet.snack-ti-payet.workers.dev` et une politique autorisant uniquement l'adresse e-mail du gérant. Protéger ces chemins :
 
 | Chemin | Accès |
 | :--- | :--- |
 | `/admin*` | Gérant autorisé uniquement |
 | `/api/admin/*` | Gérant autorisé uniquement |
 
-Utiliser l'authentification OTP par e-mail si aucun fournisseur d'identité n'est déjà configuré. Puis compléter `cloudflare.config.ts` :
+Utiliser l'authentification OTP par e-mail si aucun fournisseur d'identité n'est déjà configuré. Enregistrer les valeurs comme secrets du Worker pour ne pas versionner l'adresse du gérant :
 
 | Variable | Valeur |
 | :--- | :--- |
@@ -76,17 +76,24 @@ Utiliser l'authentification OTP par e-mail si aucun fournisseur d'identité n'es
 | `ACCESS_AUD` | Audience de l'application Access. |
 | `ADMIN_EMAIL` | Adresse e-mail exacte autorisée pour le gérant. |
 
+```powershell
+npx wrangler secret put ACCESS_TEAM_DOMAIN
+npx wrangler secret put ACCESS_AUD
+npx wrangler secret put ADMIN_EMAIL
+```
+
+Chaque commande demande la valeur dans le terminal. Les secrets sont conservés sur Cloudflare et ne sont pas ajoutés à Git.
+
 Le Worker vérifie la signature et les claims du JWT Access en plus de la règle de chemin. Ne rendez jamais les API `/api/admin/*` accessibles sans cette protection.
 
 ## 4. Déployer manuellement
 
-1. Dans les réglages Workers & Pages du compte, activer `workers.dev` pour le sous-domaine gratuit.
-2. Revoir l'identifiant D1 dans les deux configurations et les trois valeurs Access.
-3. Lancer `npm run build`, puis `npm run deploy` depuis la branche voulue.
-4. Ouvrir l'URL `https://snack-ti-payet.<sous-domaine>.workers.dev` et vérifier menu, commande, refus hors horaires et accès gérant.
-5. Ajouter les vraies fiches depuis `/admin/menu`, puis contrôler le flux sur `/admin`.
+1. Revoir l'identifiant D1 dans les deux configurations et les valeurs Access.
+2. Lancer `npm run deploy` depuis la branche voulue ; le script construit puis déploie le bundle Wrangler.
+3. Ouvrir l'URL `https://snack-ti-payet.snack-ti-payet.workers.dev` et vérifier menu, commande, refus hors horaires et accès gérant.
+4. Ajouter les vraies fiches depuis `/admin/menu`, puis contrôler le flux sur `/admin`.
 
-Le dépôt ne configure pas de déploiement automatique GitHub. Un push Git ne publie donc pas le site ; le déploiement est une commande manuelle. Le sous-domaine `workers.dev` ne nécessite pas d'achat de domaine.
+Le dépôt ne configure pas de déploiement automatique GitHub. Un push Git ne republie donc pas le site ; le déploiement est une commande manuelle. Le sous-domaine `workers.dev` ne nécessite pas d'achat de domaine.
 
 ## 5. Contrôles avant ouverture
 

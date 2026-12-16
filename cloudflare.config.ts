@@ -13,12 +13,9 @@ export default defineConfig({
     env: {
       DB: bindings.d1({
         name: "ti-payet-db",
-        id: "00000000-0000-0000-0000-000000000000",
+        id: "1660bc37-a0e3-45c7-9dcf-6dee3e4f94dc",
         jurisdiction: "eu",
       }),
-      ACCESS_TEAM_DOMAIN: bindings.text(""),
-      ACCESS_AUD: bindings.text(""),
-      ADMIN_EMAIL: bindings.text(""),
     },
   },
 });

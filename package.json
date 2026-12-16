@@ -7,11 +7,11 @@
     "dev": "cf dev",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && cf deploy --prebuilt",
-    "db:create": "wrangler d1 create ti-payet-db --jurisdiction=eu",
-    "db:local": "wrangler d1 migrations apply ti-payet-db --local --persist-to .cloudflare/state",
-    "db:seed:local": "wrangler d1 execute ti-payet-db --local --persist-to .cloudflare/state --file=db/seed.sql",
-    "db:remote": "wrangler d1 migrations apply ti-payet-db --remote"
+    "deploy": "npm run build && wrangler deploy --config deployment/wrangler.jsonc --no-bundle",
+    "db:create": "wrangler d1 create ti-payet-db --jurisdiction=eu --config deployment/wrangler.jsonc",
+    "db:local": "wrangler d1 migrations apply ti-payet-db --local --persist-to .cloudflare/state --config deployment/wrangler.jsonc",
+    "db:seed:local": "wrangler d1 execute ti-payet-db --local --persist-to .cloudflare/state --file=db/seed.sql --config deployment/wrangler.jsonc",
+    "db:remote": "wrangler d1 migrations apply ti-payet-db --remote --config deployment/wrangler.jsonc"
   },
   "dependencies": {
     "jose": "6.3.1",

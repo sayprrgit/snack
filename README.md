@@ -74,7 +74,9 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 - [Wireframe interactif](./prototype/wireframe.html) — structure fonctionnelle en niveaux de gris.
 - [Captures du nouveau design](./docs/assets/design-final/) — 11 écrans graphiques et 11 wireframes exportés de Figma.
 
-Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'application React/TypeScript s'appuie sur Cloudflare Workers et D1. Elle est préparée pour un déploiement manuel, mais aucune base distante ni configuration Cloudflare n'est activée.
+Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'application React/TypeScript s'appuie sur Cloudflare Workers et D1. Le Worker est en ligne ; l'administration et le menu réel restent à configurer.
+
+**Application en ligne :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Le menu distant est vide et l'administration reste bloquée jusqu'à la configuration Cloudflare Access ; ne pas communiquer ce lien aux clients avant la mise en service.
 
 ## 6. Démarrage local
 

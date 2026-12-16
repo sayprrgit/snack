@@ -1,7 +1,7 @@
 # Spécifications techniques — Snack Ti Payet
 
 > [!NOTE]
-> L'application React et son API Cloudflare sont codées dans ce dépôt. La base distante, la protection Cloudflare Access et le déploiement restent à configurer ; aucune publication n'a été effectuée.
+> Le Worker est en ligne sur le sous-domaine gratuit Cloudflare. D1 est créée en juridiction UE et son schéma est appliqué. Cloudflare Access et l'adresse autorisée du gérant restent à configurer ; l'API d'administration reste bloquée jusque-là.
 
 ## Sommaire
 
@@ -31,9 +31,10 @@ Le gérant consulte et met à jour les commandes du jour dans une interface prot
 | Photos | **BLOB dans D1**, JPG/PNG/WebP jusqu'à 1,5 Mo | Évite un service de stockage distinct pour le petit MVP. |
 | Authentification gérant | **Cloudflare Access + vérification JWT dans le Worker** | Restreint l'espace gérant à l'adresse autorisée et protège aussi les API. |
 | Mise à jour des commandes | **Polling HTTPS toutes les 5 secondes**, uniquement côté gérant | Aucun flux temps réel ni consultation client. |
-| Déploiement | **`cf` CLI** ; Wrangler sert aux migrations D1 | Développement, build et déploiement manuel ; aucun déploiement automatique configuré. |
+| Développement / build | **Cloudflare Vite plugin + `cf` CLI** | Lance localement le Worker et construit l'application. |
+| Déploiement / migrations | **Wrangler** | Déploie le bundle Vite préconstruit et applique les migrations D1 avec la session Cloudflare déjà utilisée. |
 
-Cloudflare Vite plugin v2 utilise `cf` et `cloudflare.config.ts` pour le développement et le déploiement. Le fichier `wrangler.jsonc` reste présent pour les migrations D1 car il déclare leur dossier. Les identifiants D1 doivent correspondre dans les deux configurations. [Guide Cloudflare React/Vite](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/) · [Migration Wrangler vers `cf`](https://developers.cloudflare.com/cf/wrangler/migrate/).
+Le plugin Cloudflare pour Vite s'appuie sur `cf` pour le développement local et le build. Le déploiement passe par Wrangler (`wrangler deploy --no-bundle`) afin d'utiliser la session OAuth déjà autorisée pour la base D1, sans enregistrer un second jeton. [`deployment/wrangler.jsonc`](../deployment/wrangler.jsonc) indique le bundle et les assets générés par Vite, ainsi que la base et son dossier de migrations. L'identifiant D1 doit correspondre à celui de `cloudflare.config.ts`. [Guide Cloudflare React/Vite](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/) · [CLI D1](https://developers.cloudflare.com/d1/cli-commands/).
 
 ## 3. Architecture
 
@@ -79,11 +80,9 @@ Cette solution n'ajoute pas d'abonnement ni de service de paiement ou de stockag
 
 ## 7. Configuration restante
 
-- Créer le compte Cloudflare du projet et activer le sous-domaine `workers.dev`.
-- Créer la base D1 en juridiction UE, puis reporter son identifiant dans `cloudflare.config.ts` et `wrangler.jsonc`.
 - Créer l'application Cloudflare Access et protéger `/admin*` ainsi que `/api/admin/*` par une règle qui autorise uniquement l'e-mail du gérant.
-- Renseigner le domaine de l'équipe Access, l'audience de l'application et l'adresse gérant dans `cloudflare.config.ts`.
-- Appliquer la migration distante, préparer les vraies fiches et contrôler la configuration avant de lancer `npm run deploy`.
+- Enregistrer le domaine de l'équipe Access, l'audience et l'e-mail du gérant comme secrets Worker (`wrangler secret put`).
+- Ajouter les vraies fiches et contrôler l'application avant d'accepter des commandes réelles.
 - Décider de la durée RGPD et mettre en place une mesure anti-abus avant d'ouvrir la prise de commande.
 
 La procédure complète et les commandes sont dans [08-déploiement.md](./08-deploiement.md).
