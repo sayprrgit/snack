@@ -1,7 +1,7 @@
 # Maquette — Snack Ti Payet
 
 > [!NOTE]
-> Ce livrable rassemble le wireframe et la maquette interactive du MVP, déclinés en téléphone et en bureau 16:9 selon le Design B. Le schéma d'architecture technique est dans [05-specs-techniques.md](./05-specs-techniques.md#3-schéma-darchitecture).
+> Ce livrable rassemble le nouveau design Créole, son wireframe et la maquette interactive en téléphone et en bureau 16:9. Le schéma d'architecture technique est dans [05-specs-techniques.md](./05-specs-techniques.md#3-schéma-darchitecture).
 
 ## Sommaire
 
@@ -30,7 +30,7 @@
 
 | Écran | Contenu et actions principales |
 | :--- | :--- |
-| **Menu du jour** | Nom du snack, service midi/soir, grille de plats de même importance, disponibilité, photo, description, prix et allergènes ; ajout au panier. Aucun plat n'est mis en avant comme produit principal. |
+| **Menu du jour** | En-tête Ti Payet Food, service du midi, trois cartes de plats équivalentes avec photo, description, prix, disponibilité et ajout au panier. |
 | **Panier et validation** | Plats et quantités, total, créneau ouvert, champs nom/prénom/téléphone, rappel « paiement en espèces au retrait ». Aucun compte client. |
 | **Confirmation** | Numéro de commande et code/lien de suivi, récapitulatif et montant à payer au retrait. |
 | **Suivi client** | État « reçue », « en préparation », « prête » ou « retirée », actualisé automatiquement. |
@@ -97,11 +97,11 @@ flowchart LR
 ## 5. Règles d'interface
 
 - Conception mobile en priorité, lisible pendant le service et utilisable sans installer d'application.
-- Présenter les plats dans une grille de cartes équivalentes : 3 colonnes sur bureau, 2 sur téléphone, sans visuel de plat en vedette. La grille se replie sur une colonne sur les très petits écrans.
+- Présenter tous les plats à égalité : cartes horizontales sur téléphone, trois cartes de même taille sur bureau 16:9, sans plat vedette.
 - Afficher clairement les allergènes, le prix et la disponibilité avant l'ajout au panier.
 - Montrer le paiement en espèces au retrait avant la confirmation.
 - Rafraîchir les pages de suivi périodiquement ; ne pas prévoir de notification, d'alerte sonore ni de WhatsApp.
-- Reprendre les couleurs et typographies de la [charte graphique Design B](./07-charte-graphique.md) et la planche de référence [`design-b-comptoir-electrique.png`](./assets/design-b-comptoir-electrique.png).
+- Reprendre la palette, les typographies et les composants de la [charte graphique du nouveau design](./07-charte-graphique.md). Les captures d'écran et wireframes fournis sont dans [`assets/design-final/`](./assets/design-final/).
 - Le schéma technique complet figure dans [05-specs-techniques.md, section 3](./05-specs-techniques.md#3-schéma-darchitecture).
 
 ## 6. Fichiers de maquette
@@ -110,7 +110,10 @@ flowchart LR
 | :--- | :--- | :--- |
 | Maquette finale interactive | [`prototype/index.html`](../prototype/index.html) | Parcours client et gérant ; bascule téléphone `390 × 844` / bureau `16:9`. |
 | Wireframe interactif | [`prototype/wireframe.html`](../prototype/wireframe.html) | Structure et interactions en niveaux de gris, avant habillage graphique. |
-| Référence visuelle | [`assets/design-b-comptoir-electrique.png`](./assets/design-b-comptoir-electrique.png) | Planche Design B fournie. |
-| Charte graphique | [`07-charte-graphique.md`](./07-charte-graphique.md) | Tokens de couleur, typographies, composants et responsive. |
+| Captures finales Figma | [`assets/design-final/`](./assets/design-final/) | 11 écrans graphiques mobiles et leurs 11 wireframes. |
+| Charte graphique | [`07-charte-graphique.md`](./07-charte-graphique.md) | Palette crème/terracotta/turquoise, Nunito et composants responsive. |
 
-Les fichiers HTML s'ouvrent directement dans un navigateur. Les actions simulent les écrans en mémoire : le prototype n'envoie pas de commande, de courriel ni de notification et n'enregistre pas de données.
+Le bureau est prévisualisé au ratio `16:9` ; la bascule téléphone garde un cadre de `390 × 844`. Les fichiers HTML s'ouvrent directement dans un navigateur. Les actions simulent les écrans en mémoire : aucune commande n'est transmise ni enregistrée.
+
+> [!NOTE]
+> Le visuel source mentionne une confirmation par SMS et montre une cloche de notification. Ces fonctions ont été retirées de la maquette pour respecter les règles métier : suivi sur la page « Commandes du jour », sans notification ni WhatsApp.

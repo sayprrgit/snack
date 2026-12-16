@@ -63,13 +63,13 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 | [04-specs-fonctionnelles.md](./docs/04-specs-fonctionnelles.md) | Diagramme de cas d'utilisation, user stories, critères d'acceptation, story map, backlog MoSCoW et règles de gestion |
 | [05-specs-techniques.md](./docs/05-specs-techniques.md) | Technologies cibles, hébergement, modèle de données, sécurité et schéma d'architecture |
 | [06-maquette.md](./docs/06-maquette.md) | Parcours et écrans du MVP, lien vers l'espace Figma de l'équipe et schéma de navigation |
-| [07-charte-graphique.md](./docs/07-charte-graphique.md) | Couleurs, typographies, composants et règles responsive du Design B |
+| [07-charte-graphique.md](./docs/07-charte-graphique.md) | Palette crème, terracotta et turquoise, Nunito et composants du nouveau design |
 | [AGENTS.md](./AGENTS.md) | Règles du dépôt et convention de commits |
 
 ## 5. Maquettes
 
-- [Maquette finale interactive](./prototype/index.html) — aperçu téléphone ou bureau 16:9, parcours client et gérant.
+- [Maquette finale interactive](./prototype/index.html) — aperçu téléphone ou bureau 16:9, parcours client et gérant, style Créole.
 - [Wireframe interactif](./prototype/wireframe.html) — structure fonctionnelle en niveaux de gris.
-- [Planche de référence Design B](./docs/assets/design-b-comptoir-electrique.png) — source graphique fournie pour la maquette.
+- [Captures du nouveau design](./docs/assets/design-final/) — 11 écrans graphiques et 11 wireframes exportés de Figma.
 
 Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise.

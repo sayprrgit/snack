@@ -1,68 +1,68 @@
 # Charte graphique — Ti Payet Food
 
 > [!NOTE]
-> Cette charte reprend le Design B « Comptoir électrique » fourni pour la maquette. La planche de référence est conservée dans [`assets/design-b-comptoir-electrique.png`](./assets/design-b-comptoir-electrique.png).
+> Cette version reprend le nouveau design « Créole » fourni en captures Figma. Les 11 écrans graphiques et 11 wireframes sources sont conservés dans [`assets/design-final/`](./assets/design-final/).
 
 ## Sommaire
 
-- [1. Intention](#1-intention)
+- [1. Direction visuelle](#1-direction-visuelle)
 - [2. Palette de couleurs](#2-palette-de-couleurs)
 - [3. Typographies](#3-typographies)
-- [4. Composants et états](#4-composants-et-états)
-- [5. Mise en page responsive](#5-mise-en-page-responsive)
-- [6. Règles métier visibles](#6-règles-métier-visibles)
+- [4. Composants](#4-composants)
+- [5. Déclinaisons responsive](#5-déclinaisons-responsive)
+- [6. Règles métier](#6-règles-métier)
 
 ---
 
-## 1. Intention
+## 1. Direction visuelle
 
-Le Design B associe un fond clair et des surfaces blanches à une encre violette profonde. Le citron porte les actions principales et les bandeaux du menu ; menthe, abricot et lilas différencient les disponibilités, la préparation et l'information.
+Le nouveau design évoque la cuisine réunionnaise avec des fonds crème, des cartes chaleureuses, des photos de plats, des accents terracotta et turquoise, des boutons arrondis et des ombres douces. Les écrans client et gérant partagent la même palette.
 
 ## 2. Palette de couleurs
 
 | Couleur | Valeur | Usage |
 | :--- | :--- | :--- |
-| Encre | `#281934` | Texte fort, barre d'en-tête gérant, actions secondaires principales. |
-| Citron | `#E6F583` | Action principale, sélection active, bandeau du menu. |
-| Brume | `#F7F4FA` | Fond de page. |
-| Abricot | `#FFDFB4` | Statut « En préparation ». |
-| Menthe | `#D8F2E6` | Statut disponible, commande prête, information de retrait. |
-| Lilas | `#E9DEF6` | Informations secondaires et repères complémentaires. |
-| Blanc | `#FFFFFF` | Cartes, champs et surfaces principales. |
+| Crème | `#F6EBDD` | Fond principal de l’application. |
+| Surface ivoire | `#FFF9F2` | Cartes, formulaires et surfaces de contenu. |
+| Encre chaude | `#2B1D16` | Titres, texte principal et navigation gérant. |
+| Terracotta | `#C4572E` | Actions principales, marque et statut « prête ». |
+| Terracotta foncé | `#A34320` | Bord inférieur et profondeur des boutons principaux. |
+| Turquoise | `#1D7C7A` | Disponibilité, informations et actions secondaires. |
+| Miel | `#E9A93B` | Prix, accents et statuts intermédiaires. |
+| Texte secondaire | `#81766D` | Descriptions et métadonnées. |
 
-Les mêmes valeurs sont définies comme variables CSS dans la maquette finale [`prototype/index.html`](../prototype/index.html).
+Ces valeurs sont définies comme variables CSS dans [`prototype/index.html`](../prototype/index.html).
 
 ## 3. Typographies
 
 | Rôle | Police | Traitement |
 | :--- | :--- | :--- |
-| Titres et nom de marque | Manrope | Gras, resserré, signature visuelle. |
-| Texte, prix, champs et commandes | Inter | Régulier ou semi-gras, lisible à petite taille. |
+| Titres, marque et actions | Nunito | Extra-gras à noir, formes rondes et lisibles. |
+| Texte, formulaires et détails | Nunito | Régulier à gras. |
 
-La maquette utilise les polices si elles sont disponibles sur le poste, puis une police sans empattement système en remplacement.
+La police Nunito variable est embarquée localement dans [`prototype/assets/creole/`](../prototype/assets/creole/) pour que l’aperçu conserve la même typographie hors ligne.
 
-## 4. Composants et états
+## 4. Composants
 
-- **Action principale :** fond citron, bordure encre, libellé encre.
-- **Action secondaire :** fond encre et texte blanc, ou surface lilas selon le contexte.
-- **Cartes repas :** fond blanc, bordure lilas très claire, photo en tête, nom, prix, description courte, disponibilité et action.
-- **Disponibilité :** menthe pour « Disponible », gris doux pour « Épuisé ».
-- **Commande :** lilas pour « Reçue », abricot pour « En préparation », menthe pour « Prête ».
-- **Rayons :** angles légèrement arrondis ; bordures fines ; ombres discrètes dans la prévisualisation.
-- **États clavier :** contour visible sur les commandes interactives ; lien d'accès direct au contenu.
+- **Cartes repas :** surface ivoire, rayon généreux, photo réelle, nom, prix, courte description, statut et action d’ajout.
+- **Action principale :** bouton terracotta, texte blanc, forme pilule et bord inférieur foncé.
+- **Disponibilité :** libellé et point turquoise pour « Disponible » ; atténuation et libellé « Épuisé » pour un plat indisponible.
+- **Informations de retrait :** panneau turquoise clair avec l’indication « espèces uniquement au retrait ».
+- **Formulaires :** champs blancs arrondis, labels en capitales espacées et bordures discrètes.
+- **Navigation gérant :** barre encre chaude ; accès aux commandes, au menu et retour au menu public. Aucun contrôle de notification.
+- **Imagerie :** photos et pictogrammes locaux issus du contexte Figma ; aucun lien temporaire Figma n’est utilisé au runtime.
 
-## 5. Mise en page responsive
+## 5. Déclinaisons responsive
 
-- **Bureau :** aperçu au format `16:9`, grille de trois colonnes pour les plats.
-- **Téléphone :** cadre `390 × 844`, grille de deux colonnes ; les plats ont la même importance visuelle.
-- **Écran très étroit :** la grille passe à une colonne pour garder les libellés lisibles.
-- **Parcours client :** menu, détail, panier, confirmation et suivi.
-- **Parcours gérant :** accès simulé, commandes du jour, catalogue et édition de fiche.
+- **Téléphone :** aperçu `390 × 844`, cartes repas horizontales et actions accessibles au bas de l’écran.
+- **Bureau :** aperçu au ratio `16:9`, trois cartes de plats équivalentes visibles côte à côte.
+- **Écrans de détail :** composition verticale sur téléphone et deux colonnes lorsque la largeur le permet.
+- **Gérant :** commandes sous forme de cartes sur téléphone et grille sur bureau ; catalogue adaptable à trois colonnes.
 
-## 6. Règles métier visibles
+## 6. Règles métier
 
-- La commande client ne demande que le nom, le prénom et le téléphone ; aucun compte n'est créé.
-- Le paiement est indiqué en espèces au retrait ; aucun paiement en ligne n'est proposé.
-- Le suivi se consulte sur la page de commande ; aucune notification, aucun son et aucun WhatsApp.
-- Les prix et plats de démonstration sont fictifs ; le snack doit confirmer prix, allergènes et photographies avant la mise en production.
-- Le prototype est une page autonome : il simule les interactions dans le navigateur, sans stockage durable ni connexion à un serveur.
+- La commande client demande uniquement le prénom, le nom et le téléphone ; aucun compte client n’est créé.
+- Le paiement est indiqué en espèces au retrait ; aucun paiement en ligne n’est présenté.
+- Le suivi reste sur les pages web. Les mentions SMS et les icônes de cloche du visuel source ne sont pas reprises : aucune notification ni WhatsApp.
+- Les identités, commandes, prix et allergènes affichés sont des données de démonstration ; le snack doit les valider avant la mise en production.
+- La maquette fonctionne localement et simule les interactions en mémoire, sans API ni stockage durable.
