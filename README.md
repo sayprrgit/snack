@@ -9,6 +9,7 @@
 - [2. Périmètre fonctionnel (MVP)](#2-périmètre-fonctionnel-mvp)
 - [3. Contraintes du projet](#3-contraintes-du-projet)
 - [4. Documentation](#4-documentation)
+- [5. Maquettes](#5-maquettes)
 
 ---
 
@@ -35,7 +36,7 @@ Le snack assure environ **200 repas par jour** (`12h - 14h` le midi et `16h - 21
 - Authentification sécurisée.
 - Création, modification et suppression des fiches repas.
 - Mise à jour du stock en un clic *(marquer un plat indisponible immédiatement)*.
-- Page **« Commandes du jour »** en temps réel et bouton **« commande prête »** *(sans système de notifications)*.
+- Page **« Commandes du jour »** pour suivre les commandes et bouton **« commande prête »** *(sans notifications, son ou WhatsApp)*.
 
 ---
 
@@ -62,4 +63,13 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 | [04-specs-fonctionnelles.md](./docs/04-specs-fonctionnelles.md) | Diagramme de cas d'utilisation, user stories, critères d'acceptation, story map, backlog MoSCoW et règles de gestion |
 | [05-specs-techniques.md](./docs/05-specs-techniques.md) | Technologies cibles, hébergement, modèle de données, sécurité et schéma d'architecture |
 | [06-maquette.md](./docs/06-maquette.md) | Parcours et écrans du MVP, lien vers l'espace Figma de l'équipe et schéma de navigation |
+| [07-charte-graphique.md](./docs/07-charte-graphique.md) | Couleurs, typographies, composants et règles responsive du Design B |
 | [AGENTS.md](./AGENTS.md) | Règles du dépôt et convention de commits |
+
+## 5. Maquettes
+
+- [Maquette finale interactive](./prototype/index.html) — aperçu téléphone ou bureau 16:9, parcours client et gérant.
+- [Wireframe interactif](./prototype/wireframe.html) — structure fonctionnelle en niveaux de gris.
+- [Planche de référence Design B](./docs/assets/design-b-comptoir-electrique.png) — source graphique fournie pour la maquette.
+
+Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise.

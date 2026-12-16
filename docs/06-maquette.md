@@ -1,7 +1,7 @@
 # Maquette — Snack Ti Payet
 
 > [!NOTE]
-> Ce livrable décrit les écrans et le parcours de la maquette mobile du MVP. Le schéma d'architecture technique est dans [05-specs-techniques.md](./05-specs-techniques.md#3-schéma-darchitecture).
+> Ce livrable rassemble le wireframe et la maquette interactive du MVP, déclinés en téléphone et en bureau 16:9 selon le Design B. Le schéma d'architecture technique est dans [05-specs-techniques.md](./05-specs-techniques.md#3-schéma-darchitecture).
 
 ## Sommaire
 
@@ -10,6 +10,7 @@
 - [3. Écrans à maqueter](#3-écrans-à-maqueter)
 - [4. Schéma de navigation](#4-schéma-de-navigation)
 - [5. Règles d'interface](#5-règles-dinterface)
+- [6. Fichiers de maquette](#6-fichiers-de-maquette)
 
 ---
 
@@ -29,7 +30,7 @@
 
 | Écran | Contenu et actions principales |
 | :--- | :--- |
-| **Menu du jour** | Nom du snack, service midi/soir, plats disponibles ou épuisés, photo, description, prix et allergènes ; ajout au panier. |
+| **Menu du jour** | Nom du snack, service midi/soir, grille de plats de même importance, disponibilité, photo, description, prix et allergènes ; ajout au panier. Aucun plat n'est mis en avant comme produit principal. |
 | **Panier et validation** | Plats et quantités, total, créneau ouvert, champs nom/prénom/téléphone, rappel « paiement en espèces au retrait ». Aucun compte client. |
 | **Confirmation** | Numéro de commande et code/lien de suivi, récapitulatif et montant à payer au retrait. |
 | **Suivi client** | État « reçue », « en préparation », « prête » ou « retirée », actualisé automatiquement. |
@@ -37,25 +38,27 @@
 | **Commandes du jour** | Liste lisible sur téléphone : statut, heure, plats, nom, prénom et téléphone ; actions « En préparation » et « Commande prête ». |
 | **Gestion du menu** | Catalogue des plats, modification d'une fiche, ajout de photo et bascule disponible/épuisé. |
 
-### Esquisse basse fidélité — Client
+### Esquisse basse fidélité — Menu client
 
 ```text
 ┌──────────────────────────────┐
-│ Snack Ti Payet                │
-│ Menu du jour · Service midi   │
+│ Ti Payet Food       Menu      │
+│ Les caris du jour · Midi      │
 ├──────────────────────────────┤
-│ [Photo] Cari du jour          │
-│ Description · Allergènes      │
-│ Prix                          │
-│ [ Ajouter au panier ]         │
+│ [Plat 1]  [Plat 2]            │
+│ Nom · prix  Nom · prix        │
+│ Dispo.    Dispo.              │
+│ [Ajouter] [Ajouter]           │
+│                              │
+│ [Plat 3]  [Plat 4*]           │
+│ Nom · prix  Nom · prix        │
+│ Épuisé    Dispo.              │
+│ [Détails] [Ajouter]           │
 ├──────────────────────────────┤
 │ [Voir mon panier · quantité]  │
 └──────────────────────────────┘
 
-Validation
-Nom · Prénom · Téléphone
-Total à régler en espèces au retrait
-[Confirmer la commande]
+* Exemple du vendredi ; le nombre de plats varie selon le menu du jour.
 ```
 
 ### Esquisse basse fidélité — Gérant
@@ -94,7 +97,20 @@ flowchart LR
 ## 5. Règles d'interface
 
 - Conception mobile en priorité, lisible pendant le service et utilisable sans installer d'application.
+- Présenter les plats dans une grille de cartes équivalentes : 3 colonnes sur bureau, 2 sur téléphone, sans visuel de plat en vedette. La grille se replie sur une colonne sur les très petits écrans.
 - Afficher clairement les allergènes, le prix et la disponibilité avant l'ajout au panier.
 - Montrer le paiement en espèces au retrait avant la confirmation.
 - Rafraîchir les pages de suivi périodiquement ; ne pas prévoir de notification, d'alerte sonore ni de WhatsApp.
+- Reprendre les couleurs et typographies de la [charte graphique Design B](./07-charte-graphique.md) et la planche de référence [`design-b-comptoir-electrique.png`](./assets/design-b-comptoir-electrique.png).
 - Le schéma technique complet figure dans [05-specs-techniques.md, section 3](./05-specs-techniques.md#3-schéma-darchitecture).
+
+## 6. Fichiers de maquette
+
+| Livrable | Fichier | Utilisation |
+| :--- | :--- | :--- |
+| Maquette finale interactive | [`prototype/index.html`](../prototype/index.html) | Parcours client et gérant ; bascule téléphone `390 × 844` / bureau `16:9`. |
+| Wireframe interactif | [`prototype/wireframe.html`](../prototype/wireframe.html) | Structure et interactions en niveaux de gris, avant habillage graphique. |
+| Référence visuelle | [`assets/design-b-comptoir-electrique.png`](./assets/design-b-comptoir-electrique.png) | Planche Design B fournie. |
+| Charte graphique | [`07-charte-graphique.md`](./07-charte-graphique.md) | Tokens de couleur, typographies, composants et responsive. |
+
+Les fichiers HTML s'ouvrent directement dans un navigateur. Les actions simulent les écrans en mémoire : le prototype n'envoie pas de commande, de courriel ni de notification et n'enregistre pas de données.

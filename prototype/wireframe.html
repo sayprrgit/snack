@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eeeeee" />
+    <title>Wireframe interactif — Ti Payet Food</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: #292929;
+        background: #ededed;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --ink: #292929;
+        --muted: #656565;
+        --line: #b7b7b7;
+        --soft-line: #d3d3d3;
+        --surface: #ffffff;
+        --wash: #f5f5f5;
+        --block: #e5e5e5;
+        --deep-block: #d6d6d6;
+        --radius: 5px;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: #ededed; }
+      button, input, textarea { font: inherit; }
+      button { color: inherit; }
+      button:focus-visible, input:focus-visible, textarea:focus-visible {
+        outline: 3px solid #292929;
+        outline-offset: 2px;
+      }
+      button:disabled { cursor: not-allowed; opacity: .55; }
+      .skip-link {
+        position: absolute; left: 1rem; top: -4rem; z-index: 20;
+        padding: .6rem .8rem; color: white; background: var(--ink);
+      }
+      .skip-link:focus { top: 1rem; }
+      .viewer { min-height: 100vh; padding: 18px 20px 24px; }
+      .viewer-toolbar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; max-width: 1440px; margin: 0 auto 14px;
+      }
+      .viewer-title { display: grid; gap: 3px; }
+      .viewer-title strong { font-size: 15px; }
+      .viewer-title small, .viewer-title .kicker { color: var(--muted); }
+      .viewer-title .kicker { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      .device-switch { display: flex; gap: 6px; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+      .device-switch button {
+        min-height: 34px; padding: 6px 10px; border: 1px solid transparent;
+        border-radius: 4px; background: transparent; cursor: pointer; font-size: 12px; font-weight: 700;
+      }
+      .device-switch button[aria-pressed="true"] { border-color: var(--ink); background: var(--block); }
+      .frame {
+        width: min(1440px, calc(100vw - 40px));
+        max-height: calc(100vh - 88px);
+        aspect-ratio: 16 / 9;
+        margin: 0 auto; overflow: hidden; border: 1px solid #999;
+        background: var(--wash); box-shadow: 0 8px 26px rgb(0 0 0 / 8%);
+        container-type: inline-size; container-name: app-frame;
+      }
+      .frame[data-preview="mobile"] {
+        width: min(390px, calc(100vw - 40px));
+        aspect-ratio: 390 / 844;
+        border: 8px solid #3d3d3d; border-radius: 28px;
+        background: #3d3d3d; box-shadow: 0 12px 32px rgb(0 0 0 / 16%);
+      }
+      .app-shell { display: flex; flex-direction: column; width: 100%; height: 100%; background: var(--wash); }
+      .app-header {
+        display: flex; flex: 0 0 auto; align-items: center; gap: 10px;
+        min-height: 62px; padding: 10px 22px; border-bottom: 1px solid var(--line); background: var(--surface);
+      }
+      .brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; color: var(--ink); text-decoration: none; }
+      .brand-mark {
+        display: grid; width: 34px; height: 34px; place-items: center;
+        border: 1px solid var(--ink); border-radius: 4px; background: var(--block); font-size: 11px; font-weight: 900;
+      }
+      .brand-name { font-size: 15px; font-weight: 800; white-space: nowrap; }
+      .role-chip { margin-left: 8px; padding: 4px 7px; border: 1px solid var(--line); border-radius: 3px; background: var(--block); font-size: 9px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
+      .header-spacer { flex: 1; }
+      .header-link { border: 0; padding: 7px 8px; background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; }
+      .screen { flex: 1 1 auto; min-height: 0; overflow: auto; }
+      .content { width: min(1120px, 100%); margin: 0 auto; padding: 24px 28px 30px; }
+      .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+      .page-heading h1 { margin: 5px 0 4px; font-size: clamp(24px, 3vw, 36px); line-height: 1.08; letter-spacing: -.04em; }
+      .page-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+      .eyebrow { margin: 0; color: #515151; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      .service-switch { display: inline-flex; flex: 0 0 auto; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+      .service-switch button { min-height: 34px; padding: 6px 11px; border: 1px solid transparent; border-radius: 3px; background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; }
+      .service-switch button[aria-pressed="true"] { border-color: var(--ink); background: var(--block); }
+      .menu-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--line); background: var(--block); font-size: 12px; }
+      .menu-note strong { font-size: 12px; }
+      .meal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .meal-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+      .wire-image { display: grid; min-height: 118px; place-items: center; border-bottom: 1px dashed #8d8d8d; background: repeating-linear-gradient(135deg, #e8e8e8 0 10px, #f1f1f1 10px 20px); color: #575757; font-size: 11px; font-weight: 700; }
+      .meal-body { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 12px; }
+      .meal-title-row { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+      .meal-title-row h2 { margin: 0; font-size: 16px; line-height: 1.2; }
+      .price { flex: 0 0 auto; font-size: 14px; font-weight: 800; white-space: nowrap; }
+      .meal-description { min-height: 30px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+      .meal-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; font-size: 10px; }
+      .status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 3px; background: var(--block); font-size: 10px; font-weight: 700; }
+      .status::before { width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; content: ""; }
+      .status.unavailable { background: #e2e2e2; color: #555; }
+      .meal-actions { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+      .meal-actions .secondary { flex: 1; }
+      .button {
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        min-height: 38px; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 4px;
+        background: var(--surface); cursor: pointer; font-size: 12px; font-weight: 800; text-align: center;
+      }
+      .button.primary { background: var(--deep-block); }
+      .button.secondary { border-color: var(--soft-line); }
+      .button.full { width: 100%; }
+      .bottom-bar {
+        display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px;
+        min-height: 62px; padding: 10px 22px; border-top: 1px solid var(--line); background: var(--surface);
+      }
+      .bottom-bar p { margin: 0; font-size: 12px; }
+      .bottom-bar strong { font-weight: 800; }
+      .bottom-bar .button { min-width: 170px; }
+      .flow-head { display: flex; align-items: start; gap: 12px; margin-bottom: 20px; }
+      .flow-head .back { border: 0; padding: 4px 0; background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; }
+      .flow-head h1 { margin: 3px 0 4px; font-size: 28px; letter-spacing: -.03em; }
+      .flow-head p { margin: 0; color: var(--muted); font-size: 12px; }
+      .detail-layout { display: grid; grid-template-columns: minmax(260px, 1.2fr) minmax(280px, 1fr); gap: 18px; }
+      .detail-layout .wire-image { min-height: 310px; border: 1px dashed #8d8d8d; }
+      .detail-panel, .panel { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+      .detail-panel h2 { margin: 7px 0; font-size: 25px; }
+      .detail-panel p { color: var(--muted); font-size: 13px; line-height: 1.55; }
+      .detail-panel .price { display: block; margin: 12px 0; font-size: 20px; }
+      .info-box { margin: 13px 0; padding: 12px; border: 1px dashed #888; background: var(--wash); font-size: 12px; line-height: 1.5; }
+      .cart-layout { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(300px, .9fr); gap: 16px; align-items: start; }
+      .panel h2 { margin: 0 0 13px; font-size: 17px; }
+      .cart-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; border-top: 1px solid var(--soft-line); }
+      .cart-line:first-of-type { border-top: 0; }
+      .cart-line strong { display: block; font-size: 13px; }
+      .cart-line small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+      .quantity { display: inline-flex; align-items: center; gap: 8px; }
+      .quantity button { width: 29px; height: 29px; border: 1px solid var(--line); border-radius: 3px; background: var(--wash); cursor: pointer; font-weight: 800; }
+      .line-total { align-self: center; font-size: 12px; font-weight: 800; }
+      .total-row { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 800; }
+      .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .field { display: grid; gap: 5px; }
+      .field.full-row { grid-column: 1 / -1; }
+      .field label { font-size: 11px; font-weight: 800; }
+      .field input, .field textarea { width: 100%; min-height: 40px; padding: 9px 10px; border: 1px solid #999; border-radius: 3px; background: var(--surface); }
+      .field textarea { min-height: 74px; resize: vertical; }
+      .form-note { margin: 12px 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+      .steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .step { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--soft-line); background: var(--surface); font-size: 12px; }
+      .step-index { display: grid; width: 24px; height: 24px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--wash); font-size: 10px; font-weight: 800; }
+      .step.current { border-color: var(--ink); background: var(--block); font-weight: 800; }
+      .step.done .step-index { background: var(--deep-block); }
+      .confirmation-card { max-width: 720px; margin: 0 auto; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+      .confirmation-banner { margin: -22px -22px 18px; padding: 18px 22px; border-bottom: 1px solid var(--line); background: var(--block); }
+      .confirmation-banner h1 { margin: 5px 0; font-size: 27px; }
+      .confirmation-banner p { margin: 0; font-size: 12px; }
+      .tracking-code { margin: 12px 0; padding: 14px; border: 1px dashed #888; background: var(--wash); }
+      .tracking-code strong { display: block; margin-top: 4px; font-size: 23px; letter-spacing: .08em; }
+      .login-wrap { display: grid; min-height: 100%; place-items: center; padding: 22px; }
+      .login-card { width: min(440px, 100%); padding: 24px; border: 1px solid var(--line); background: var(--surface); }
+      .login-card h1 { margin: 5px 0 8px; font-size: 27px; }
+      .login-card p { color: var(--muted); font-size: 12px; line-height: 1.5; }
+      .admin-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+      .filter-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0; }
+      .filter-tabs button { min-height: 32px; padding: 6px 9px; border: 1px solid var(--soft-line); border-radius: 3px; background: var(--surface); cursor: pointer; font-size: 11px; font-weight: 700; }
+      .filter-tabs button[aria-pressed="true"] { border-color: var(--ink); background: var(--block); }
+      .orders-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .order-card { display: grid; gap: 9px; padding: 13px; border: 1px solid var(--line); background: var(--surface); }
+      .order-top { display: flex; justify-content: space-between; gap: 10px; }
+      .order-top strong { font-size: 15px; }
+      .order-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+      .order-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+      .catalogue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .catalogue-card { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 13px; border: 1px solid var(--line); background: var(--surface); }
+      .catalogue-card h2 { margin: 0 0 4px; font-size: 14px; }
+      .catalogue-card p { margin: 0; color: var(--muted); font-size: 11px; }
+      .catalogue-controls { display: flex; flex-direction: column; align-items: end; gap: 7px; }
+      .toggle-row { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; }
+      .toggle-row input { width: 16px; height: 16px; margin: 0; accent-color: #444; }
+      .edit-layout { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(300px, 1.2fr); gap: 14px; align-items: start; }
+      .edit-layout .wire-image { min-height: 230px; border: 1px dashed #888; }
+      .footer-note { padding: 8px 12px; border-top: 1px solid var(--soft-line); background: var(--surface); color: var(--muted); font-size: 10px; text-align: center; }
+      details.form-note summary { cursor: pointer; font-weight: 700; }
+      details.form-note p { margin: 7px 0 0; }
+      .empty-state { padding: 24px; border: 1px dashed #999; background: var(--surface); text-align: center; }
+      .empty-state p { margin: 5px 0 12px; color: var(--muted); font-size: 12px; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+      @media (max-width: 760px) {
+        .viewer { padding: 10px 10px 16px; }
+        .viewer-toolbar { align-items: start; flex-direction: column; margin-bottom: 10px; }
+        .device-switch { width: 100%; }
+        .device-switch button { flex: 1; }
+        .frame { width: 100%; max-height: none; height: calc(100dvh - 112px); min-height: 580px; aspect-ratio: auto; }
+        .frame[data-preview="mobile"] { width: min(390px, 100%); height: min(844px, calc(100dvh - 112px)); margin: 0 auto; }
+      }
+      @container app-frame (max-width: 600px) {
+        .app-header { min-height: 54px; padding: 8px 11px; }
+        .brand-name { font-size: 13px; }
+        .brand-mark { width: 30px; height: 30px; }
+        .role-chip { margin-left: 0; }
+        .header-link { padding: 6px 4px; font-size: 10px; }
+        .content { padding: 15px 12px 18px; }
+        .page-heading { align-items: start; flex-direction: column; gap: 10px; margin-bottom: 11px; }
+        .page-heading h1 { font-size: 25px; }
+        .page-heading p { font-size: 11px; }
+        .meal-grid, .frame[data-preview="mobile"] .meal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .wire-image { min-height: 76px; font-size: 9px; }
+        .meal-body { gap: 5px; padding: 8px; }
+        .meal-title-row { flex-direction: column; gap: 2px; }
+        .meal-title-row h2 { font-size: 13px; }
+        .price { font-size: 12px; }
+        .meal-description { min-height: 28px; font-size: 9px; }
+        .meal-meta { align-items: start; flex-direction: column; gap: 4px; font-size: 9px; }
+        .status { font-size: 9px; }
+        .meal-actions { align-items: stretch; flex-direction: column; gap: 5px; }
+        .meal-actions .button { min-height: 31px; padding: 5px 6px; font-size: 10px; }
+        .menu-note { align-items: start; flex-direction: column; gap: 5px; margin-bottom: 9px; padding: 8px; font-size: 10px; }
+        .bottom-bar { min-height: 55px; padding: 7px 10px; }
+        .bottom-bar p { font-size: 10px; }
+        .bottom-bar .button { min-width: 145px; min-height: 36px; padding: 7px; font-size: 10px; }
+        .detail-layout, .cart-layout, .edit-layout { grid-template-columns: 1fr; }
+        .detail-layout .wire-image { min-height: 170px; }
+        .flow-head h1 { font-size: 23px; }
+        .detail-panel, .panel { padding: 12px; }
+        .orders-grid, .catalogue { grid-template-columns: 1fr; }
+        .fields { gap: 9px; }
+        .login-wrap { padding: 12px; }
+        .login-card { padding: 17px; }
+      }
+      @container app-frame (max-width: 370px) {
+        .meal-grid, .frame[data-preview="mobile"] .meal-grid { grid-template-columns: 1fr; }
+        .meal-card { display: grid; grid-template-columns: 82px minmax(0, 1fr); }
+        .meal-card .wire-image { min-height: 100%; border-right: 1px dashed #8d8d8d; border-bottom: 0; }
+      }
+      @media (min-width: 761px) and (max-height: 760px) {
+        .content { padding-top: 14px; padding-bottom: 14px; }
+        .wire-image { min-height: 90px; }
+        .meal-body { gap: 5px; padding: 9px; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Aller au prototype</a>
+    <div class="viewer">
+      <header class="viewer-toolbar">
+        <div class="viewer-title">
+          <span class="kicker">Étape 1 · wireframe interactif</span>
+          <strong>Ti Payet Food</strong>
+          <small>Structure et parcours avant l’habillage graphique final.</small>
+        </div>
+        <div class="device-switch" role="group" aria-label="Format de prévisualisation">
+          <button type="button" data-action="preview" data-value="mobile" aria-pressed="false">Téléphone · 390 × 844</button>
+          <button type="button" data-action="preview" data-value="desktop" aria-pressed="true">Bureau · 16:9</button>
+        </div>
+      </header>
+
+      <div id="frame" class="frame" data-preview="desktop">
+        <div id="app" class="app-shell"></div>
+      </div>
+    </div>
+
+    <script>
+      const dishes = [
+        { id: "poulet", name: "Cari poulet", price: 850, description: "Poulet mijoté au curcuma, riz et grains.", allergens: "Moutarde — composition à confirmer avec le snack.", inMenu: true, available: true },
+        { id: "saucisse", name: "Rougail saucisse", price: 900, description: "Tomates, saucisses et riz.", allergens: "Composition à confirmer avec le snack.", inMenu: true, available: true },
+        { id: "cabri", name: "Cari cabri", price: 1000, description: "Cabri mijoté, riz et grains.", allergens: "Composition à confirmer avec le snack.", inMenu: true, available: false },
+        { id: "poisson", name: "Cari poisson", price: 1050, description: "Cari poisson du vendredi, riz et grains.", allergens: "Poisson. Composition à confirmer avec le snack.", inMenu: false, available: true }
+      ];
+      const statusLabels = { recue: "Reçue", preparation: "En préparation", prete: "Prête", retiree: "Retirée" };
+      const state = {
+        page: "menu",
+        service: "midi",
+        cart: {},
+        selectedDish: "poulet",
+        currentOrder: null,
+        orders: [
+          { id: "TP-7K4M", firstName: "Léa", lastName: "Martin", phone: "0692 XX XX XX", service: "midi", status: "preparation", time: "10 h 23", items: [{ id: "poulet", name: "Cari poulet", quantity: 1, price: 850 }] },
+          { id: "TP-9Q2F", firstName: "Noah", lastName: "Rivière", phone: "0692 XX XX XX", service: "midi", status: "recue", time: "10 h 26", items: [{ id: "saucisse", name: "Rougail saucisse", quantity: 2, price: 900 }] }
+        ],
+        filter: "toutes",
+        adminStep: "email",
+        adminEmail: "",
+        editingDish: "poulet"
+      };
+      const app = document.querySelector("#app");
+      const frame = document.querySelector("#frame");
+      const money = (cents) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(cents / 100);
+      const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+      const getDish = (id) => dishes.find((dish) => dish.id === id);
+      const cartCount = () => Object.values(state.cart).reduce((sum, quantity) => sum + quantity, 0);
+      const cartTotal = () => Object.entries(state.cart).reduce((sum, [id, quantity]) => sum + (getDish(id)?.price ?? 0) * quantity, 0);
+      const serviceLabel = () => state.service === "midi" ? "midi" : "soir";
+      const orderWindow = () => state.service === "midi" ? "Commandes 9 h–11 h · Retrait 12 h–14 h" : "Commandes 16 h–19 h · Retrait 16 h–21 h";
+      const isAdmin = () => ["adminLogin", "orders", "catalogue", "editDish"].includes(state.page);
+
+      function header() {
+        return `<header class="app-header">
+          <button class="brand" type="button" data-action="menu" aria-label="Revenir au menu Ti Payet Food">
+            <span class="brand-mark" aria-hidden="true">TP</span><span class="brand-name">Ti Payet Food</span>
+          </button>
+          <span class="role-chip">${isAdmin() ? "GÉRANT" : "SNACK PÉI"}</span>
+          <span class="header-spacer"></span>
+          ${isAdmin() ? `<button class="header-link" type="button" data-action="menu">‹ Le menu</button>` : `<button class="header-link" type="button" data-action="open-admin">Espace gérant</button>`}
+        </header>`;
+      }
+
+      function menuScreen() {
+        const visibleDishes = dishes.filter((dish) => dish.inMenu);
+        return `<main class="screen"><div class="content">
+          <div class="page-heading">
+            <div><p class="eyebrow">Menu du jour / ${serviceLabel()}</p><h1>Les caris du jour</h1><p>${orderWindow()}</p></div>
+            <div class="service-switch" role="group" aria-label="Choisir le service">
+              <button type="button" data-action="service" data-value="midi" aria-pressed="${state.service === "midi"}">Midi</button>
+              <button type="button" data-action="service" data-value="soir" aria-pressed="${state.service === "soir"}">Soir</button>
+            </div>
+          </div>
+          <div class="menu-note"><strong>${visibleDishes.length} plats au menu</strong><span>Choisissez directement parmi les plats disponibles.</span></div>
+          <section class="meal-grid" aria-label="Plats du menu">
+            ${visibleDishes.map((dish) => `<article class="meal-card">
+              <div class="wire-image" role="img" aria-label="Emplacement photo pour ${escapeHtml(dish.name)}">Photo du plat</div>
+              <div class="meal-body">
+                <div class="meal-title-row"><h2>${escapeHtml(dish.name)}</h2><span class="price">${money(dish.price)}</span></div>
+                <p class="meal-description">${escapeHtml(dish.description)}</p>
+                <div class="meal-meta"><span class="status ${dish.available ? "" : "unavailable"}">${dish.available ? "Disponible" : "Épuisé"}</span><button class="header-link" type="button" data-action="details" data-id="${dish.id}">Détails & allergènes</button></div>
+                <div class="meal-actions"><button class="button primary full" type="button" data-action="add" data-id="${dish.id}" ${dish.available ? "" : "disabled"}>${dish.available ? "Ajouter au panier  +" : "Épuisé"}</button></div>
+              </div>
+            </article>`).join("")}
+          </section>
+        </div></main>`;
+      }
+
+      function detailScreen() {
+        const dish = getDish(state.selectedDish) ?? dishes[0];
+        return `<main class="screen"><div class="content">
+          <div class="flow-head"><button class="back" type="button" data-action="menu">‹ Le menu</button></div>
+          <div class="detail-layout">
+            <div class="wire-image" role="img" aria-label="Emplacement photo pour ${escapeHtml(dish.name)}">Photo du plat</div>
+            <section class="detail-panel">
+              <p class="eyebrow">Fiche repas</p><h2>${escapeHtml(dish.name)}</h2>
+              <span class="status ${dish.available ? "" : "unavailable"}">${dish.available ? "Disponible" : "Épuisé"}</span>
+              <p>${escapeHtml(dish.description)}</p>
+              <div class="info-box"><strong>Allergènes</strong><br />${escapeHtml(dish.allergens)}</div>
+              <span class="price">${money(dish.price)}</span>
+              <button class="button primary full" type="button" data-action="add" data-id="${dish.id}" ${dish.available ? "" : "disabled"}>${dish.available ? "Ajouter au panier" : "Plat épuisé"}</button>
+            </section>
+          </div>
+        </div></main>`;
+      }
+
+      function cartScreen() {
+        const entries = Object.entries(state.cart).filter(([, quantity]) => quantity > 0);
+        if (!entries.length) return `<main class="screen"><div class="content"><div class="flow-head"><button class="back" type="button" data-action="menu">‹ Le menu</button></div><div class="empty-state"><h1>Votre panier est vide</h1><p>Choisissez un plat pour commencer.</p><button class="button primary" type="button" data-action="menu">Voir le menu</button></div></div></main>`;
+        return `<main class="screen"><div class="content">
+          <div class="flow-head"><button class="back" type="button" data-action="menu">‹ Le menu</button><div><p class="eyebrow">Service ${serviceLabel()}</p><h1>Votre panier</h1><p>Commandes ouvertes sur le créneau sélectionné.</p></div></div>
+          <form id="checkout-form" class="cart-layout">
+            <section class="panel"><h2>Récapitulatif</h2>
+              ${entries.map(([id, quantity]) => { const dish = getDish(id); return `<div class="cart-line"><div><strong>${quantity} × ${escapeHtml(dish.name)}</strong><small>${money(dish.price)} l’unité</small><div class="quantity" aria-label="Quantité de ${escapeHtml(dish.name)}"><button type="button" data-action="quantity" data-id="${id}" data-delta="-1" aria-label="Retirer un ${escapeHtml(dish.name)}">−</button><span>${quantity}</span><button type="button" data-action="quantity" data-id="${id}" data-delta="1" aria-label="Ajouter un ${escapeHtml(dish.name)}">+</button><button class="header-link" type="button" data-action="remove" data-id="${id}">Supprimer</button></div></div><span class="line-total">${money(dish.price * quantity)}</span></div>`; }).join("")}
+              <div class="total-row"><span>Total à régler</span><span>${money(cartTotal())}</span></div>
+              <div class="info-box"><strong>Espèces uniquement au retrait</strong><br />Retrait du service ${serviceLabel()}.</div>
+            </section>
+            <section class="panel"><h2>Vos coordonnées</h2><p class="form-note">Aucun compte à créer. Tous les champs sont requis.</p>
+              <div class="fields">
+                <div class="field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" autocomplete="given-name" required /></div>
+                <div class="field"><label for="lastName">Nom</label><input id="lastName" name="lastName" autocomplete="family-name" required /></div>
+                <div class="field full-row"><label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0692 XX XX XX" required /></div>
+              </div>
+              <details class="form-note"><summary>Informations sur vos données</summary><p>Le nom, le prénom et le téléphone servent au traitement de cette commande. La durée de conservation reste à confirmer avec le snack.</p></details>
+              <button class="button primary full" type="submit">Confirmer la commande</button>
+            </section>
+          </form>
+        </div></main>`;
+      }
+
+      function confirmationScreen() {
+        const order = state.currentOrder;
+        if (!order) return `<main class="screen"><div class="content"><div class="empty-state"><h1>Aucune commande à confirmer</h1><button class="button primary" type="button" data-action="menu">Revenir au menu</button></div></div></main>`;
+        return `<main class="screen"><div class="content"><section class="confirmation-card">
+          <div class="confirmation-banner"><p class="eyebrow">Commande reçue</p><h1>Merci, ${escapeHtml(order.firstName)} !</h1><p>Votre commande a bien été transmise au snack.</p></div>
+          <div class="tracking-code"><span class="eyebrow">Code de suivi</span><strong>${escapeHtml(order.id)}</strong><small>Gardez ce code pour retrouver votre commande.</small></div>
+          <div class="panel"><h2>Votre commande</h2>${order.items.map((item) => `<div class="cart-line"><strong>${item.quantity} × ${escapeHtml(item.name)}</strong><span class="line-total">${money(item.price * item.quantity)}</span></div>`).join("")}<div class="total-row"><span>Total à régler</span><span>${money(order.items.reduce((sum, item) => sum + item.price * item.quantity, 0))}</span></div></div>
+          <div class="info-box">Espèces uniquement au retrait · Service ${escapeHtml(order.service)}.</div>
+          <button class="button primary full" type="button" data-action="track">Suivre ma commande</button>
+        </section></div></main>`;
+      }
+
+      function trackingScreen() {
+        const order = state.currentOrder ?? state.orders[0];
+        const stages = ["recue", "preparation", "prete", "retiree"];
+        const currentIndex = stages.indexOf(order.status);
+        return `<main class="screen"><div class="content"><div class="flow-head"><button class="back" type="button" data-action="menu">‹ Le menu</button><div><p class="eyebrow">Commande ${escapeHtml(order.id)}</p><h1>Suivi en direct</h1><p>Cette page affiche l’état de la commande.</p></div></div>
+          <div class="cart-layout"><section class="panel"><h2>Statut actuel</h2><div class="info-box"><strong>Votre commande ${escapeHtml(statusLabels[order.status].toLowerCase())}.</strong><br />Présentez votre code au retrait.</div><ol class="steps">${stages.map((stage, index) => `<li class="step ${index === currentIndex ? "current" : ""} ${index < currentIndex ? "done" : ""}"><span class="step-index">${index + 1}</span><span>${statusLabels[stage]}</span></li>`).join("")}</ol></section>
+          <section class="panel"><h2>Récapitulatif</h2><p><strong>${escapeHtml(order.firstName)} ${escapeHtml(order.lastName)}</strong></p>${order.items.map((item) => `<div class="cart-line"><strong>${item.quantity} × ${escapeHtml(item.name)}</strong><span class="line-total">${money(item.price * item.quantity)}</span></div>`).join("")}<div class="info-box">Aucune notification : revenez sur cette page pour consulter l’avancement.</div></section></div>
+        </div></main>`;
+      }
+
+      function adminLoginScreen() {
+        return `<main class="screen"><div class="login-wrap"><section class="login-card">
+          <p class="eyebrow">Espace privé</p>
+          ${state.adminStep === "email" ? `<h1>Connexion gérant</h1><p>Saisissez l’adresse e-mail autorisée pour simuler l’accès à l’administration.</p><form id="admin-email-form"><div class="field"><label for="adminEmail">Adresse e-mail</label><input id="adminEmail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required value="${escapeHtml(state.adminEmail)}" /></div><button class="button primary full" type="submit">Continuer</button></form>` : `<h1>Vérifiez vos e-mails</h1><p>Prototype local : aucun e-mail n’est envoyé. Le code est simulé pour permettre de parcourir les écrans.</p><form id="admin-code-form"><div class="field"><label for="code">Code à usage unique</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Saisir le code reçu" required /></div><button class="button primary full" type="submit">Se connecter</button></form>`}
+          <p class="form-note">Le menu client reste accessible sans compte.</p><button class="button secondary full" type="button" data-action="menu">Revenir au menu public</button>
+        </section></div></main>`;
+      }
+
+      function orderCard(order) {
+        const next = { recue: ["preparation", "En préparation"], preparation: ["prete", "Commande prête"], prete: ["retiree", "Marquer retirée"] }[order.status];
+        return `<article class="order-card"><div class="order-top"><strong>${escapeHtml(order.id)}</strong><span class="status">${statusLabels[order.status]}</span></div><p>${escapeHtml(order.firstName)} ${escapeHtml(order.lastName)} · ${escapeHtml(order.time)}</p><p>${escapeHtml(order.phone)} · ${order.items.map((item) => `${item.quantity} × ${escapeHtml(item.name)}`).join(", ")}</p>${next ? `<div class="order-actions"><button class="button primary" type="button" data-action="order-status" data-id="${escapeHtml(order.id)}" data-value="${next[0]}">${next[1]}</button></div>` : `<p>Commande retirée.</p>`}</article>`;
+      }
+
+      function ordersScreen() {
+        const filters = [["toutes", "Toutes"], ["recue", "Reçues"], ["preparation", "En préparation"], ["prete", "Prêtes"]];
+        const visibleOrders = state.orders.filter((order) => state.filter === "toutes" || order.status === state.filter);
+        return `<main class="screen"><div class="content"><div class="page-heading"><div><p class="eyebrow">Espace privé</p><h1>Commandes du jour</h1><p>Mise à jour automatique · sans notification</p></div></div>
+          <div class="admin-tools"><button class="button secondary" type="button" data-action="catalogue">Gérer le menu</button><button class="button secondary" type="button" data-action="menu">Revenir au menu client</button></div>
+          <div class="filter-tabs" role="group" aria-label="Filtrer les commandes">${filters.map(([id, label]) => `<button type="button" data-action="filter" data-value="${id}" aria-pressed="${state.filter === id}">${label}</button>`).join("")}</div>
+          ${visibleOrders.length ? `<section class="orders-grid" aria-label="Liste des commandes">${visibleOrders.map(orderCard).join("")}</section>` : `<div class="empty-state"><h2>Aucune commande dans ce statut</h2><p>Les commandes apparaîtront ici dans cette maquette.</p></div>`}
+        </div></main>`;
+      }
+
+      function catalogueScreen() {
+        return `<main class="screen"><div class="content"><div class="page-heading"><div><p class="eyebrow">Catalogue</p><h1>Gestion du menu</h1><p>Activez les fiches du jour et ajustez le stock.</p></div></div>
+          <div class="admin-tools"><button class="button primary" type="button" data-action="new-dish">Ajouter un plat +</button><button class="button secondary" type="button" data-action="orders">Voir les commandes du jour</button></div>
+          <section class="catalogue" aria-label="Catalogue des plats">${dishes.map((dish) => `<article class="catalogue-card"><div><h2>${escapeHtml(dish.name)} <span class="price">${money(dish.price)}</span></h2><p>${dish.inMenu ? "Au menu" : "Hors menu"} · ${dish.available ? "Disponible" : "Épuisé"}</p><button class="header-link" type="button" data-action="edit-dish" data-id="${dish.id}">Modifier la fiche ›</button></div><div class="catalogue-controls"><label class="toggle-row"><input type="checkbox" data-action="toggle-menu" data-id="${dish.id}" ${dish.inMenu ? "checked" : ""} />Au menu</label><label class="toggle-row"><input type="checkbox" data-action="toggle-stock" data-id="${dish.id}" ${dish.available ? "checked" : ""} />Disponible</label></div></article>`).join("")}</section>
+        </div></main>`;
+      }
+
+      function editDishScreen() {
+        const dish = getDish(state.editingDish) ?? dishes[0];
+        return `<main class="screen"><div class="content"><div class="flow-head"><button class="back" type="button" data-action="catalogue">‹ Catalogue</button><div><p class="eyebrow">Fiche repas</p><h1>Modifier un plat</h1><p>Les informations publiées sont visibles sur le menu client.</p></div></div>
+          <form id="dish-form" class="edit-layout"><div class="panel"><div class="wire-image" role="img" aria-label="Emplacement photo du plat">Photo du plat</div><p class="form-note">Emplacement réservé à la photo.</p><label class="toggle-row"><input type="checkbox" name="inMenu" ${dish.inMenu ? "checked" : ""} />Visible au menu du jour</label><label class="toggle-row"><input type="checkbox" name="available" ${dish.available ? "checked" : ""} />Disponible à la commande</label></div>
+            <section class="panel"><div class="fields"><div class="field"><label for="dishName">Nom du plat</label><input id="dishName" name="name" required value="${escapeHtml(dish.name)}" /></div><div class="field"><label for="dishPrice">Prix (€)</label><input id="dishPrice" name="price" type="number" min="0" step="0.01" required value="${(dish.price / 100).toFixed(2)}" /></div><div class="field full-row"><label for="dishDescription">Description</label><textarea id="dishDescription" name="description">${escapeHtml(dish.description)}</textarea></div><div class="field full-row"><label for="dishAllergens">Allergènes</label><textarea id="dishAllergens" name="allergens">${escapeHtml(dish.allergens)}</textarea></div></div><button class="button primary full" type="submit">Enregistrer la fiche</button></section>
+          </form>
+        </div></main>`;
+      }
+
+      function footer() {
+        if (state.page === "menu") return `<footer class="bottom-bar"><p><strong>${cartCount()} plat${cartCount() === 1 ? "" : "s"}</strong> · ${money(cartTotal())}</p><button class="button primary" type="button" data-action="cart" ${cartCount() ? "" : "disabled"}>Voir le panier ›</button></footer>`;
+        if (state.page === "detail") { const dish = getDish(state.selectedDish); return `<footer class="bottom-bar"><p><strong>${money(dish.price)}</strong></p><button class="button primary" type="button" data-action="add" data-id="${dish.id}" ${dish.available ? "" : "disabled"}>${dish.available ? "Ajouter au panier" : "Plat épuisé"}</button></footer>`; }
+        if (["confirmation", "tracking"].includes(state.page)) return `<footer class="bottom-bar"><p>Espèces uniquement au retrait</p><button class="button secondary" type="button" data-action="menu">Revenir au menu</button></footer>`;
+        return `<div class="footer-note">Wireframe de démonstration · données fictives · aucune commande n’est envoyée.</div>`;
+      }
+
+      function render() {
+        const screens = { menu: menuScreen, detail: detailScreen, cart: cartScreen, confirmation: confirmationScreen, tracking: trackingScreen, adminLogin: adminLoginScreen, orders: ordersScreen, catalogue: catalogueScreen, editDish: editDishScreen };
+        app.innerHTML = `${header()}${(screens[state.page] ?? menuScreen)()}${footer()}`;
+      }
+
+      document.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-action]");
+        if (!button || button.disabled) return;
+        const { action, id, value } = button.dataset;
+        if (action === "preview") {
+          frame.dataset.preview = value;
+          document.querySelectorAll(".device-switch button").forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.value === value)));
+          return;
+        }
+        if (action === "menu") state.page = "menu";
+        if (action === "open-admin") { state.page = "adminLogin"; state.adminStep = "email"; }
+        if (action === "service") state.service = value;
+        if (action === "details") { state.selectedDish = id; state.page = "detail"; }
+        if (action === "add") { state.cart[id] = (state.cart[id] ?? 0) + 1; if (state.page === "detail") state.page = "menu"; }
+        if (action === "cart") state.page = "cart";
+        if (action === "quantity") { state.cart[id] = Math.max(0, (state.cart[id] ?? 0) + Number(button.dataset.delta)); if (!state.cart[id]) delete state.cart[id]; }
+        if (action === "remove") delete state.cart[id];
+        if (action === "track") state.page = "tracking";
+        if (action === "orders") { state.page = "orders"; state.filter = "toutes"; }
+        if (action === "catalogue") state.page = "catalogue";
+        if (action === "filter") state.filter = value;
+        if (action === "order-status") { const order = state.orders.find((item) => item.id === id); if (order) order.status = value; }
+        if (action === "edit-dish") { state.editingDish = id; state.page = "editDish"; }
+        if (action === "new-dish") { const dish = { id: `plat-${Date.now()}`, name: "Nouveau plat", price: 0, description: "", allergens: "À renseigner.", inMenu: false, available: true }; dishes.push(dish); state.editingDish = dish.id; state.page = "editDish"; }
+        render();
+      });
+
+      document.addEventListener("change", (event) => {
+        const input = event.target;
+        if (!input.matches('input[data-action="toggle-menu"], input[data-action="toggle-stock"]')) return;
+        const dish = getDish(input.dataset.id);
+        if (dish) dish[input.dataset.action === "toggle-menu" ? "inMenu" : "available"] = input.checked;
+        render();
+      });
+
+      document.addEventListener("submit", (event) => {
+        const form = event.target;
+        if (form.id === "checkout-form") {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          const fields = new FormData(form);
+          const items = Object.entries(state.cart).map(([id, quantity]) => { const dish = getDish(id); return { id, name: dish.name, quantity, price: dish.price }; });
+          const order = { id: `TP-${Math.random().toString(36).slice(2, 6).toUpperCase()}`, firstName: fields.get("firstName"), lastName: fields.get("lastName"), phone: fields.get("phone"), service: state.service, status: "recue", time: "À l’instant", items };
+          state.currentOrder = order;
+          state.orders.unshift(order);
+          state.cart = {};
+          state.page = "confirmation";
+        } else if (form.id === "admin-email-form") {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          state.adminEmail = new FormData(form).get("email");
+          state.adminStep = "code";
+        } else if (form.id === "admin-code-form") {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          state.page = "orders";
+          state.filter = "toutes";
+        } else if (form.id === "dish-form") {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          const fields = new FormData(form);
+          const dish = getDish(state.editingDish);
+          dish.name = fields.get("name");
+          dish.price = Math.round(Number(fields.get("price")) * 100);
+          dish.description = fields.get("description");
+          dish.allergens = fields.get("allergens");
+          dish.inMenu = fields.has("inMenu");
+          dish.available = fields.has("available");
+          state.page = "catalogue";
+        }
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
