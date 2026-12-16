@@ -1,0 +1,98 @@
+# Déploiement — Snack Ti Payet
+
+> [!NOTE]
+> Ce guide prépare un hébergement gratuit sur Cloudflare. Aucun compte distant, base de production, règle Access ou déploiement n'a été créé depuis ce dépôt.
+
+## Sommaire
+
+- [1. Préparer en local](#1-préparer-en-local)
+- [2. Créer la base Cloudflare](#2-créer-la-base-cloudflare)
+- [3. Protéger l'espace gérant](#3-protéger-lespace-gérant)
+- [4. Déployer manuellement](#4-déployer-manuellement)
+- [5. Contrôles avant ouverture](#5-contrôles-avant-ouverture)
+
+---
+
+## 1. Préparer en local
+
+Prérequis : Node.js récent, npm, Git et un compte Cloudflare gratuit.
+
+```powershell
+npm install
+npm run db:local
+npm run db:seed:local
+npm run dev
+```
+
+Le seed contient trois exemples fictifs ; il est uniquement local. L'espace gérant local contourne Access pour faciliter le développement. Il ne faut jamais activer ce contournement dans un build de production : Vite retire cette branche du build.
+
+Commandes utiles :
+
+| Commande | Effet |
+| :--- | :--- |
+| `npm run build` | Vérifie les types et construit le Worker et les fichiers statiques. |
+| `npm run db:local` | Applique les migrations à la base locale persistée dans `.cloudflare/state`. |
+| `npm run db:seed:local` | Insère les plats de démonstration dans la base locale. |
+| `npm run db:remote` | Applique les migrations à la base distante ; nécessite la connexion Cloudflare. |
+| `npm run deploy` | Construit puis déploie sur Cloudflare ; à lancer explicitement après configuration. |
+
+## 2. Créer la base Cloudflare
+
+1. Se connecter au compte avec `npx wrangler login`.
+2. Créer D1 en région UE :
+
+   ```powershell
+   npm run db:create
+   ```
+
+3. Copier l'identifiant affiché dans les deux fichiers :
+   - `cloudflare.config.ts` : remplacer l'`id` de `bindings.d1`.
+   - `wrangler.jsonc` : remplacer `database_id`.
+
+   Ces deux valeurs doivent être identiques. `cloudflare.config.ts` sert au Worker ; `wrangler.jsonc` fournit à Wrangler le chemin des migrations.
+
+4. Appliquer le schéma vide à la base distante :
+
+   ```powershell
+   npm run db:remote
+   ```
+
+Ne pas exécuter `npm run db:seed:local` contre la base distante. Les plats d'exemple et allergènes ne sont pas ceux du snack.
+
+## 3. Protéger l'espace gérant
+
+Dans Cloudflare Zero Trust, créer une application Access auto-hébergée pour l'hôte `workers.dev` du projet et une politique autorisant uniquement l'adresse e-mail du gérant. Protéger ces chemins :
+
+| Chemin | Accès |
+| :--- | :--- |
+| `/admin*` | Gérant autorisé uniquement |
+| `/api/admin/*` | Gérant autorisé uniquement |
+
+Utiliser l'authentification OTP par e-mail si aucun fournisseur d'identité n'est déjà configuré. Puis compléter `cloudflare.config.ts` :
+
+| Variable | Valeur |
+| :--- | :--- |
+| `ACCESS_TEAM_DOMAIN` | URL HTTPS de l'équipe, par exemple `https://mon-equipe.cloudflareaccess.com`. |
+| `ACCESS_AUD` | Audience de l'application Access. |
+| `ADMIN_EMAIL` | Adresse e-mail exacte autorisée pour le gérant. |
+
+Le Worker vérifie la signature et les claims du JWT Access en plus de la règle de chemin. Ne rendez jamais les API `/api/admin/*` accessibles sans cette protection.
+
+## 4. Déployer manuellement
+
+1. Dans les réglages Workers & Pages du compte, activer `workers.dev` pour le sous-domaine gratuit.
+2. Revoir l'identifiant D1 dans les deux configurations et les trois valeurs Access.
+3. Lancer `npm run build`, puis `npm run deploy` depuis la branche voulue.
+4. Ouvrir l'URL `https://snack-ti-payet.<sous-domaine>.workers.dev` et vérifier menu, commande, refus hors horaires et accès gérant.
+5. Ajouter les vraies fiches depuis `/admin/menu`, puis contrôler le flux sur `/admin`.
+
+Le dépôt ne configure pas de déploiement automatique GitHub. Un push Git ne publie donc pas le site ; le déploiement est une commande manuelle. Le sous-domaine `workers.dev` ne nécessite pas d'achat de domaine.
+
+## 5. Contrôles avant ouverture
+
+- Confirmer les plats, prix, photos et allergènes avec le snack ; le menu distant démarre vide.
+- Valider avec le responsable la durée de conservation des coordonnées. La purge automatique à 30 jours est une hypothèse provisoire, pas une décision confirmée.
+- Ajouter une mesure anti-abus au formulaire public et définir une procédure de secours avant d'accepter des commandes réelles.
+- Tester l'accès Access depuis un navigateur connecté et un navigateur non autorisé.
+- Surveiller les quotas gratuits et vérifier régulièrement l'onglet de facturation Cloudflare. Le plan gratuit peut refuser des requêtes une fois ses quotas atteints.
+- Vérifier l'information de confidentialité et les obligations applicables avant la collecte de vrais numéros de téléphone.

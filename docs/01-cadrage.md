@@ -36,7 +36,7 @@
 
 ### Comment ?
 
-- Le client scanne le QR code, arrive sur une page web, consulte le menu, compose sa commande et valide *(hébergement Cloudflare à confirmer)*.
+- Le client scanne le QR code, arrive sur une page web, consulte le menu, compose sa commande et valide *(Cloudflare Workers + D1 retenu, déploiement à configurer)*.
 - Le gérant consulte les commandes en temps réel sur son téléphone.
 - Le gérant administre les fiches repas depuis une interface dédiée.
 
@@ -90,7 +90,7 @@
 > [!IMPORTANT]
 > Mesures identifiées pour sécuriser le fonctionnement en production :
 
-- [ ] Mettre en place une limite anti-abus sur les commandes.
+- [ ] Mettre en place une limite anti-abus sur les commandes avant l'ouverture au public.
 - [ ] Prévoir un mode de secours (second appareil pour consulter les commandes).
 - [ ] Acquérir un nom de domaine dédié à terme.
-- [ ] Collecter le minimum de données personnelles (nom, prénom et téléphone uniquement, sans compte, avec purge à `30` jours).
+- [ ] Collecter le minimum de données personnelles (nom, prénom et téléphone uniquement, sans compte) et valider la durée de conservation avant de confirmer la purge à `30` jours.

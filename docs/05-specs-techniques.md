@@ -1,121 +1,89 @@
 # Spécifications techniques — Snack Ti Payet
 
 > [!NOTE]
-> Ce document décrit l'**architecture cible proposée** pour le MVP, pas une application déjà déployée. Le dépôt contient les maquettes HTML autonomes et les documents de conception ; aucune application de production ni configuration d'hébergement n'est en place. Aucun déploiement n'est demandé à ce stade.
+> L'application React et son API Cloudflare sont codées dans ce dépôt. La base distante, la protection Cloudflare Access et le déploiement restent à configurer ; aucune publication n'a été effectuée.
 
 ## Sommaire
 
-- [1. Objectif et contraintes](#1-objectif-et-contraintes)
-- [2. Serveur et technologies proposées](#2-serveur-et-technologies-proposées)
-- [3. Schéma d'architecture](#3-schéma-darchitecture)
+- [1. Objectif et périmètre](#1-objectif-et-périmètre)
+- [2. Technologies en place](#2-technologies-en-place)
+- [3. Architecture](#3-architecture)
 - [4. Données et échanges](#4-données-et-échanges)
 - [5. Sécurité et données personnelles](#5-sécurité-et-données-personnelles)
-- [6. Hébergement et coût](#6-hébergement-et-coût)
-- [7. Points à valider](#7-points-à-valider)
+- [6. Coût et limites gratuites](#6-coût-et-limites-gratuites)
+- [7. Configuration restante](#7-configuration-restante)
 
 ---
 
-## 1. Objectif et contraintes
+## 1. Objectif et périmètre
 
-La cible est une application web mobile accessible depuis un QR code ou un lien partagé. Le client commande sans compte, renseigne uniquement son nom, son prénom et son téléphone, reçoit une confirmation simple, puis paie en espèces au retrait. Le gérant consulte les commandes et met à jour leur statut interne depuis la page « Commandes du jour ».
+Le client consulte le menu sans compte, choisit parmi tous les plats affichés au même niveau et commande pendant les horaires autorisés. Il fournit uniquement son prénom, son nom et son téléphone ; il paie en espèces au retrait.
 
-Aucune page, référence ou API de suivi client n'est prévue. Le périmètre ne prévoit ni notifications, ni WhatsApp, ni paiement en ligne.
+Le gérant consulte et met à jour les commandes du jour dans une interface protégée. La page se rafraîchit toutes les cinq secondes. Le client reçoit une confirmation à l'écran, sans page de suivi, code, notification, WhatsApp ni paiement en ligne.
 
-## 2. Serveur et technologies proposées
+## 2. Technologies en place
 
-| Élément | Technologie cible | Rôle |
+| Élément | Technologie | Rôle |
 | :--- | :--- | :--- |
-| Hébergement web | **Cloudflare Workers Static Assets** | Sert le site React/Vite et exécute l'API dans le même Worker, sans serveur toujours allumé. |
-| Langage | **TypeScript** | Types partagés et vérification statique pour l'interface et l'API. |
-| Interface | **React + Vite** | Composants communs pour le menu client et l'administration ; Vite fournit le serveur local et construit les fichiers statiques. |
-| API / serveur | **Cloudflare Workers** | API REST JSON légère avec l'API Fetch native ; pas de serveur ni de framework backend supplémentaire. |
-| Base de données | **Cloudflare D1 (SQLite)** | Plats, menus du jour, commandes et lignes de commande. Choisir la juridiction UE à la création. |
-| Photos des plats | **Cloudflare R2 Standard** | Stocke les photos ajoutées depuis l'administration. Réduire les images et surveiller l'usage ; les dépassements gratuits peuvent être facturés. |
-| Accès gérant | **Cloudflare Access**, code à usage unique par e-mail | Réserve `/admin/*` et `/api/admin/*` à l'adresse autorisée du gérant. Le Worker refuse également les opérations d'administration non authentifiées. |
-| Mise à jour des commandes | **Polling HTTPS côté gérant uniquement** | La page « Commandes du jour » relit les commandes à intervalle régulier (cible initiale : 5 secondes). Aucun polling ni accès de statut côté client. |
-| Purge des commandes | **Worker planifié (Cron Trigger), si retenu** | Applique la durée de conservation qui sera validée avec le client ; la durée de 30 jours reste à confirmer. |
-| Versionnement / déploiement | **GitHub + Wrangler** | GitHub versionne le code ; le déploiement Cloudflare sera configuré plus tard. Secrets hors du dépôt. |
+| Interface | **React, Vite et TypeScript** | Site responsive, parcours client et espace gérant. |
+| Hébergement et API | **Cloudflare Workers Static Assets** | Sert le site et les routes API depuis le même Worker. |
+| Base de données | **Cloudflare D1 (SQLite, UE)** | Stocke les plats, commandes et lignes de commande. |
+| Photos | **BLOB dans D1**, JPG/PNG/WebP jusqu'à 1,5 Mo | Évite un service de stockage distinct pour le petit MVP. |
+| Authentification gérant | **Cloudflare Access + vérification JWT dans le Worker** | Restreint l'espace gérant à l'adresse autorisée et protège aussi les API. |
+| Mise à jour des commandes | **Polling HTTPS toutes les 5 secondes**, uniquement côté gérant | Aucun flux temps réel ni consultation client. |
+| Déploiement | **`cf` CLI** ; Wrangler sert aux migrations D1 | Développement, build et déploiement manuel ; aucun déploiement automatique configuré. |
 
-**Pourquoi ce choix :** React rend les écrans client et gérant réutilisables ; Vite garde le développement et la génération du site simples ; TypeScript réduit les erreurs de forme entre formulaires, commandes et API. Workers sert les fichiers statiques et les routes serveur sans machine à maintenir. D1 correspond aux relations entre plats, menus et commandes, tandis que R2 couvre les photos gérées par le gérant. Cette architecture réduit les coûts fixes, mais les quotas gratuits ne garantissent pas un coût nul en cas de dépassement.
+Cloudflare Vite plugin v2 utilise `cf` et `cloudflare.config.ts` pour le développement et le déploiement. Le fichier `wrangler.jsonc` reste présent pour les migrations D1 car il déclare leur dossier. Les identifiants D1 doivent correspondre dans les deux configurations. [Guide Cloudflare React/Vite](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/) · [Migration Wrangler vers `cf`](https://developers.cloudflare.com/cf/wrangler/migrate/).
 
-## 3. Schéma d'architecture
+## 3. Architecture
 
 ```mermaid
 flowchart LR
-    Client["Client mobile<br/>QR code ou lien social"]
-    Gerant["Gérant<br/>navigateur mobile"]
-    Access["Cloudflare Access<br/>chemins d'administration"]
-    Worker["Cloudflare Workers<br/>React + Vite + TypeScript<br/>assets statiques + API REST"]
-    D1[("Cloudflare D1<br/>SQLite · juridiction UE")]
-    R2[("Cloudflare R2<br/>photos des plats")]
-    Purge["Worker planifié<br/>purge des commandes<br/>durée à valider"]
-
-    Client -->|"HTTPS · menu et création de commande"| Worker
-    Gerant -->|"HTTPS · connexion gérant"| Access
-    Access -->|"/admin/* et /api/admin/*"| Worker
-    Worker -->|"requêtes SQL"| D1
-    Worker -->|"lecture et dépôt contrôlés"| R2
-    Purge -.->|"suppression périodique si validée"| D1
+    Client["Client sans compte"] -->|"HTTPS : menu et commande"| Worker["Cloudflare Worker<br/>React + API TypeScript"]
+    Gerant["Gérant"] --> Access["Cloudflare Access<br/>OTP e-mail"]
+    Access -->|"/admin et /api/admin"| Worker
+    Worker --> D1[("Cloudflare D1 · UE<br/>plats, photos, commandes")]
+    Cron["Cron quotidien<br/>06 h, heure de La Réunion"] -->|"purge envisagée à 30 jours"| D1
 ```
 
-Cloudflare Access doit protéger la page d'administration **et** les routes API d'administration. Les routes publiques servent le menu et la création de commande ; il n'existe pas de route publique de lecture d'une commande. Les règles métier sont revalidées dans l'API.
+Les chemins d'administration doivent être protégés par Access. Le Worker vérifie aussi le JWT signé, son émetteur, l'audience et l'adresse e-mail autorisée. Une règle de sécurité à l'edge ne remplace donc pas le contrôle dans l'API.
 
 ## 4. Données et échanges
 
-### Modèle de données cible
-
 | Table | Données principales |
 | :--- | :--- |
-| **plats** | Nom, description, prix en centimes d'euro, allergènes, clé de photo. |
-| **menus_journaliers** | Date, service (midi ou soir) et état d'ouverture. |
-| **menu_plats** | Association menu/plat et disponibilité du plat pour ce service. |
-| **commandes** | Identifiant interne, nom, prénom, téléphone, service, statut interne, date de création. |
-| **lignes_commande** | Plat, quantité, prix et libellé copiés au moment de la commande pour conserver le récapitulatif. |
+| `dishes` | Fiche plat, prix en centimes, allergènes, photo, présence au menu et disponibilité. |
+| `orders` | Date de service, service midi/soir, prénom, nom, téléphone et statut interne. |
+| `order_items` | Libellé, quantité et prix copiés lors de la commande. |
 
-Aucun compte client ni table de profil client n'est prévu. Le montant est stocké en centimes pour éviter les erreurs d'arrondi. L'identifiant de commande est réservé à l'administration et n'est jamais présenté comme code de suivi au client.
+L'API recalcule les prix depuis D1, vérifie la disponibilité et les horaires à l'heure de La Réunion avant d'accepter une commande. Les statuts « reçue », « en préparation », « prête » et « retirée » ne sont visibles que par le gérant. Les photos sont limitées à 1,5 Mo pour rester sous la limite pratique d'une ligne D1 ; elles sont servies publiquement uniquement parce qu'elles illustrent le menu public.
 
-### Échanges principaux
-
-| Échange | Accès | Règles à appliquer côté serveur |
-| :--- | :--- | :--- |
-| Lire le menu du jour | Public | Ne retourner que les informations nécessaires et l'état de disponibilité. |
-| Créer une commande | Public | Valider nom, prénom, téléphone, panier, prix, stock et créneau horaire ; enregistrer sans moyen de paiement. |
-| Lire et modifier les commandes | Gérant authentifié | Protéger toutes les routes admin et limiter les données affichées au besoin du service. Le statut reste interne. |
-| Gérer les plats et photos | Gérant authentifié | Vérifier les champs, le type et la taille des images avant stockage. |
-
-Les créneaux sont contrôlés par l'API dans le fuseau **Indian/Reunion**. Les statuts internes sont « reçue », « en préparation », « prête » et « retirée ».
+Le jeu d'exemple dans `db/seed.sql` est fictif et réservé à la base locale. La base distante doit démarrer sans plats : les prix, allergènes et disponibilités réels sont à fournir par le snack.
 
 ## 5. Sécurité et données personnelles
 
-- Le navigateur client ne crée pas de compte. Les seules données personnelles demandées pour commander sont le nom, le prénom et le téléphone.
-- L'API vérifie chaque entrée et chaque règle de disponibilité ; masquer un bouton dans l'interface ne remplace pas cette vérification.
-- Cloudflare Access limite l'accès aux chemins admin à l'adresse e-mail autorisée. La même protection doit s'appliquer aux appels API admin ; aucun endpoint public ne doit révéler le statut ou les données d'une commande.
-- Les secrets et jetons de déploiement sont enregistrés dans Cloudflare, jamais dans le dépôt.
-- Les journaux applicatifs ne doivent pas contenir le téléphone ou le contenu complet des commandes.
-- La création D1 doit préciser la juridiction **UE** dès le départ. Ce réglage porte sur l'emplacement de la base ; il ne signifie pas que tout traitement réseau est limité à l'UE.
-- La conservation envisagée est de 30 jours, mais cette durée reste à confirmer dans le compte rendu client. Si elle est retenue, automatiser la purge et afficher une information de confidentialité lors de la commande.
+- Entrées validées côté API, requêtes D1 paramétrées, taille des corps limitée pendant leur lecture et type d'image contrôlé par signature binaire.
+- Les opérations d'écriture exigent la même origine ; le Worker protège les routes gérant en vérifiant le JWT Cloudflare Access.
+- Aucun téléphone ni contenu de commande n'est écrit dans les journaux applicatifs.
+- Les formulaires client demandent uniquement le prénom, le nom et le téléphone.
+- La conservation de **30 jours** et la purge quotidienne sont implémentées à titre provisoire ; le snack doit valider la durée et le texte de confidentialité avant l'ouverture au public.
+- Une protection anti-abus des commandes publiques et le parcours de secours en cas de panne restent à prévoir avant un vrai service.
+- La juridiction D1 « UE » définit l'emplacement de la base, pas celui de tous les traitements réseau. [Emplacement D1](https://developers.cloudflare.com/d1/configuration/data-location/).
+- Cloudflare Access transmet un JWT vérifiable dans l'application ; le Worker vérifie ces claims avec les clés publiques Cloudflare. [Validation du JWT Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).
 
-## 6. Hébergement et coût
+## 6. Coût et limites gratuites
 
-Les requêtes de fichiers statiques Workers sont gratuites et illimitées selon la documentation consultée le 16 décembre 2026. Le plan Workers Free documente 100 000 requêtes dynamiques par jour et 10 ms de CPU par invocation. D1 Free inclut 5 millions de lignes lues par jour, 100 000 lignes écrites par jour et 5 Go de stockage total. Les limites peuvent interrompre les requêtes quand elles sont atteintes. [Tarification et limites des assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [limites Workers](https://developers.cloudflare.com/workers/platform/limits/) et [tarifs D1](https://developers.cloudflare.com/d1/platform/pricing/).
+Le déploiement visé utilise un sous-domaine gratuit `workers.dev`, Cloudflare Workers Free et D1 Free. Les limites documentées comprennent 100 000 requêtes Worker dynamiques par jour et, pour D1 Free, 5 millions de lignes lues et 100 000 lignes écrites par jour, avec 5 Go de stockage total. Les requêtes d'assets statiques ne sont pas facturées comme des invocations Worker. Si le quota dynamique est atteint, des requêtes peuvent échouer jusqu'au quota suivant. [Limites Workers](https://developers.cloudflare.com/workers/platform/limits/) · [Limites D1](https://developers.cloudflare.com/d1/platform/limits/) · [Facturation des assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
 
-R2 Standard inclut actuellement 10 Go-mois de stockage, 1 million d'opérations de classe A et 10 millions d'opérations de classe B par mois. Au-delà des quotas gratuits, un compte avec facturation activée peut entraîner des frais. Surveiller l'usage des photos et vérifier la configuration de facturation avant mise en production. [Tarifs R2](https://developers.cloudflare.com/r2/pricing/).
+Cette solution n'ajoute pas d'abonnement ni de service de paiement ou de stockage séparé. Le coût reste à 0 € si le compte demeure dans les offres et quotas gratuits. Les limites et conditions pouvant évoluer, l'usage et la facturation du compte devront être vérifiés avant publication et régulièrement ensuite. Un nom de domaine personnalisé est facultatif et payant ; `workers.dev` suffit pour démarrer.
 
-La cible évite un serveur VPS et un abonnement mensuel fixe tant que les services restent dans leurs quotas gratuits. Cela ne garantit pas un coût nul en cas de dépassement. Aucun passage à une offre payante ni achat de domaine ne doit être fait sans validation du client ; le sous-domaine workers.dev suffit pour le MVP.
+## 7. Configuration restante
 
-## 7. Points à valider
+- Créer le compte Cloudflare du projet et activer le sous-domaine `workers.dev`.
+- Créer la base D1 en juridiction UE, puis reporter son identifiant dans `cloudflare.config.ts` et `wrangler.jsonc`.
+- Créer l'application Cloudflare Access et protéger `/admin*` ainsi que `/api/admin/*` par une règle qui autorise uniquement l'e-mail du gérant.
+- Renseigner le domaine de l'équipe Access, l'audience de l'application et l'adresse gérant dans `cloudflare.config.ts`.
+- Appliquer la migration distante, préparer les vraies fiches et contrôler la configuration avant de lancer `npm run deploy`.
+- Décider de la durée RGPD et mettre en place une mesure anti-abus avant d'ouvrir la prise de commande.
 
-- Confirmer Cloudflare et les technologies proposées avant le développement.
-- Vérifier l'accès gérant par Cloudflare Access sur l'URL de déploiement retenue.
-- Confirmer la purge à 30 jours et le texte d'information RGPD avec le client.
-- Confirmer le besoin d'ajout de photos depuis l'administration et surveiller les quotas R2.
-- Mesurer le volume du polling de la page gérant pour rester dans les quotas gratuits.
-- Confirmer la nécessité et le budget d'un nom de domaine personnalisé.
-
-### Références techniques
-
-- [Emplacement et juridiction des bases D1](https://developers.cloudflare.com/d1/configuration/data-location/)
-- [Chemins protégés par Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/)
-- [Connexion Cloudflare Access par code e-mail](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/)
-- [Workers Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)
-
+La procédure complète et les commandes sont dans [08-déploiement.md](./08-deploiement.md).

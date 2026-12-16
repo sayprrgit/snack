@@ -31,7 +31,7 @@ Le nouveau design évoque la cuisine réunionnaise avec des fonds crème, des ca
 | Miel | `#E9A93B` | Prix, accents et statuts intermédiaires. |
 | Texte secondaire | `#81766D` | Descriptions et métadonnées. |
 
-Ces valeurs sont définies comme variables CSS dans [`prototype/index.html`](../prototype/index.html).
+Ces valeurs sont définies comme variables CSS dans [`src/styles.css`](../src/styles.css) pour l'application. Le prototype HTML autonome conserve ses propres styles pour l'aperçu.
 
 ## 3. Typographies
 
@@ -40,7 +40,7 @@ Ces valeurs sont définies comme variables CSS dans [`prototype/index.html`](../
 | Titres, marque et actions | Nunito | Extra-gras à noir, formes rondes et lisibles. |
 | Texte, formulaires et détails | Nunito | Régulier à gras. |
 
-La police Nunito variable est embarquée localement dans [`prototype/assets/creole/`](../prototype/assets/creole/) pour que l’aperçu conserve la même typographie hors ligne.
+La police Nunito variable est embarquée localement dans [`prototype/assets/creole/`](../prototype/assets/creole/) et utilisée par l'application, sans requête vers un fournisseur de polices externe.
 
 ## 4. Composants
 
@@ -64,5 +64,5 @@ La police Nunito variable est embarquée localement dans [`prototype/assets/creo
 - La commande client demande uniquement le prénom, le nom et le téléphone ; aucun compte client n’est créé.
 - Le paiement est indiqué en espèces au retrait ; aucun paiement en ligne n’est présenté.
 - Les statuts de préparation restent réservés à l'écran gérant « Commandes du jour ». Le client voit une confirmation simple, sans page ni code de suivi ; aucune notification, SMS ou WhatsApp n'est prévu.
-- Les identités, commandes, prix et allergènes affichés sont des données de démonstration ; le snack doit les valider avant la mise en production.
-- La maquette fonctionne localement et simule les interactions en mémoire, sans API ni stockage durable.
+- Le seed local et les prototypes HTML utilisent des plats et prix de démonstration ; le menu distant démarre vide. Le snack doit valider ses fiches, prix et allergènes avant publication.
+- Les prototypes HTML simulent les interactions en mémoire. L'application React utilise l'API Worker et D1 configurée pour l'environnement lancé.

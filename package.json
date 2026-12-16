@@ -1,0 +1,32 @@
+{
+  "name": "snack-ti-payet",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && cf deploy --prebuilt",
+    "db:create": "wrangler d1 create ti-payet-db --jurisdiction=eu",
+    "db:local": "wrangler d1 migrations apply ti-payet-db --local --persist-to .cloudflare/state",
+    "db:seed:local": "wrangler d1 execute ti-payet-db --local --persist-to .cloudflare/state --file=db/seed.sql",
+    "db:remote": "wrangler d1 migrations apply ti-payet-db --remote"
+  },
+  "dependencies": {
+    "jose": "6.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.1.0",
+    "@cloudflare/workers-types": "5.20261214.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "cf": "1.1.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "wrangler": "4.174.0"
+  }
+}
