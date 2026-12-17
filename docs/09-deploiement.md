@@ -1,7 +1,7 @@
 # Déploiement — Snack Ti Payet
 
 > [!NOTE]
-> D1 est créée en juridiction UE et son schéma est appliqué. Le Worker est déployé sur [`snack-ti-payet.snack-ti-payet.workers.dev`](https://snack-ti-payet.snack-ti-payet.workers.dev). Dans le compte utilisé pour le déploiement, les secrets Cloudflare Access sont configurés. Un contrôle sans session a observé une redirection `302` depuis `/admin` et un refus `401` de `/api/admin/dishes`. Le parcours gérant authentifié et la recette fonctionnelle complète restent à valider.
+> D1 est créée en juridiction UE et son schéma est appliqué. Le Worker est déployé sur [`snack-ti-payet.snack-ti-payet.workers.dev`](https://snack-ti-payet.snack-ti-payet.workers.dev). Les secrets Cloudflare Access sont configurés. Sans session, `/admin` et les API gérant redirigent vers Access (`302`). Le gérant confirme sa connexion via Google ; l’accès authentifié aux commandes et au catalogue ainsi que la recette complète restent à valider.
 
 ## Sommaire
 
@@ -71,8 +71,9 @@ La démo utilise des ressources isolées de la production :
 | URL | <https://snack-ti-payet-demo.snack-ti-payet.workers.dev> |
 | Base D1 | `ti-payet-demo-db` (`2d45f223-e48a-4e3e-bc34-035d31ae4142`) |
 | Configuration Wrangler | `deployment/wrangler.demo.jsonc` |
+| QR code client de démo | [PNG à imprimer](./assets/qr-ti-payet-demo.png) · [SVG vectoriel](./assets/qr-ti-payet-demo.svg) |
 
-Le schéma et trois plats fictifs ont été chargés dans la base de démo. Le site affiche un avertissement « Démo ». Les chemins `/admin*` et `/api/admin/*` de cet hôte utilisent la politique e-mail Cloudflare Access existante ; les secrets sont configurés sur le Worker de démo. Les requêtes sans session redirigent vers Access. La connexion Google et la consultation d'une commande après connexion restent à valider. Les commandes de test ne sont acceptées que pendant les créneaux autorisés et ne seront pas préparées par le snack.
+Le schéma et trois plats fictifs ont été chargés dans la base de démo. Le site affiche un avertissement « Démo ». Les chemins `/admin*` et `/api/admin/*` sont protégés par Cloudflare Access ; les requêtes sans session redirigent vers Access (`302`). Le gérant confirme pouvoir se connecter via Google ; la consultation des commandes et du menu après connexion reste à valider. Les commandes de test ne sont acceptées que pendant les créneaux autorisés et ne seront pas préparées par le snack.
 
 Pour réinitialiser les trois fiches démo sans toucher à la production, exécuter `npm run db:seed:demo`. La commande est idempotente et ne supprime pas les commandes passées dans la base démo.
 
