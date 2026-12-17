@@ -89,3 +89,7 @@ npm run dev
 ```
 
 Le seed contient des plats fictifs réservés à l'aperçu local. Pour configurer la base distante, l'authentification du gérant et le déploiement, suivre le [guide de déploiement](./docs/08-deploiement.md).
+
+### Test rapide du site
+
+Le script `npm run test:site` vérifie en lecture seule la page principale, le code JavaScript, les données du menu et la protection de la page admin. Pour tester un serveur local déjà lancé, utiliser `npm run test:site -- --base-url http://127.0.0.1:8787`. Les contrôles Cloudflare Access sont ignorés sur une URL locale, car Vite ne valide pas cette authentification.

@@ -7,6 +7,7 @@
     "dev": "cf dev",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "test:site": "node scripts/test-site.mjs",
     "deploy": "npm run build && wrangler deploy --config deployment/wrangler.jsonc --no-bundle",
     "db:create": "wrangler d1 create ti-payet-db --jurisdiction=eu --config deployment/wrangler.jsonc",
     "db:local": "wrangler d1 migrations apply ti-payet-db --local --persist-to .cloudflare/state --config deployment/wrangler.jsonc",
