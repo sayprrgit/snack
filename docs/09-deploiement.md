@@ -7,6 +7,7 @@
 
 - [1. Préparer en local](#1-préparer-en-local)
 - [2. Créer la base Cloudflare](#2-créer-la-base-cloudflare)
+- [Environnement de démonstration](#environnement-de-démonstration)
 - [3. Protéger l'espace gérant](#3-protéger-lespace-gérant)
 - [4. Déployer manuellement](#4-déployer-manuellement)
 - [5. Contrôles avant ouverture](#5-contrôles-avant-ouverture)
@@ -58,6 +59,26 @@ Commandes utiles :
    ```
 
 Ne pas exécuter `npm run db:seed:local` contre la base distante. Les plats d'exemple et allergènes ne sont pas ceux du snack.
+
+### Environnement de démonstration
+
+La démo utilise des ressources isolées de la production :
+
+| Ressource | Valeur |
+| :--- | :--- |
+| Worker | `snack-ti-payet-demo` |
+| URL | <https://snack-ti-payet-demo.snack-ti-payet.workers.dev> |
+| Base D1 | `ti-payet-demo-db` (`2d45f223-e48a-4e3e-bc34-035d31ae4142`) |
+| Configuration Wrangler | `deployment/wrangler.demo.jsonc` |
+
+Le schéma a été appliqué à la base de démo. Elle ne contient pas encore de plats. L'espace gérant de cette URL n'est pas encore associé à Cloudflare Access ; ses API répondent sans accès gérant configuré. Ne partagez pas cette URL comme démo finalisée avant d'avoir chargé les données fictives, ajouté la mention « Démo » et protégé l'accès gérant.
+
+Déploiement manuel de cet environnement après le build :
+
+```powershell
+npx wrangler d1 migrations apply ti-payet-demo-db --remote --config deployment/wrangler.demo.jsonc
+npx wrangler deploy --config deployment/wrangler.demo.jsonc --no-bundle
+```
 
 ## 3. Protéger l'espace gérant
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "snack-ti-payet-demo",
+  "main": "../.cloudflare/output/v1/workers/default/bundle/index.js",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "../.cloudflare/output/v1/workers/default/assets",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ti-payet-demo-db",
+      "database_id": "2d45f223-e48a-4e3e-bc34-035d31ae4142",
+      "migrations_dir": "../db/migrations",
+      "jurisdiction": "eu"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 2 * * *"]
+  }
+}
