@@ -62,7 +62,7 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 | [02-compte-rendu.md](./docs/02-compte-rendu.md) | Compte rendu de la réunion client du 14 décembre 2026, décisions et plan d'actions |
 | [03-utilisateurs.md](./docs/03-utilisateurs.md) | Rôles, personas, carte d'empathie, parcours client et benchmark (La Réunion) |
 | [04-specs-fonctionnelles.md](./docs/04-specs-fonctionnelles.md) | Diagramme de cas d'utilisation, user stories, critères d'acceptation, story map, backlog MoSCoW et règles de gestion |
-| [05-specs-techniques.md](./docs/05-specs-techniques.md) | Technologies utilisées, hébergement, modèle de données, sécurité et schéma d'architecture |
+| [05-specs-techniques.md](./docs/05-specs-techniques.md) | Technologies retenues et raisons des choix, hébergement, données, sécurité et architecture |
 | [06-maquette.md](./docs/06-maquette.md) | Parcours et écrans du MVP, lien vers l'espace Figma de l'équipe et schéma de navigation |
 | [07-cahier-de-recette.md](./docs/07-cahier-de-recette.md) | Cas de recette complet et [tableau Excel de suivi](./outputs/51527c84-73a4-4fa9-b712-5c4ce9b3b367/cahier-de-recette-ti-payet.xlsx) |
 | [08-charte-graphique.md](./docs/08-charte-graphique.md) | Palette crème, terracotta et turquoise, Nunito et composants du nouveau design |
@@ -78,6 +78,8 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'application React/TypeScript s'appuie sur Cloudflare Workers et D1. Le Worker est en ligne. L'accès gérant redirige vers Cloudflare Access, mais le parcours authentifié complet reste à valider. Les vrais plats, prix, photos et allergènes doivent être configurés avant l'ouverture.
 
 **Application en ligne :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Un contrôle rapide a confirmé une redirection Cloudflare Access depuis `/admin` et un refus `401` de l'API gérant sans jeton. Le parcours du gérant connecté et la recette complète restent à valider. Les vrais plats, prix, photos et allergènes doivent être configurés avant d'annoncer le service aux clients.
+
+**Environnement de démo isolé :** [Ti Payet Food — Démo](https://snack-ti-payet-demo.snack-ti-payet.workers.dev). Il utilise une base D1 distincte, mais le menu est encore vide et l'espace gérant n'est pas configuré ; ce lien n'est pas encore une démo fonctionnelle prête à présenter.
 
 ## 6. Démarrage local
 

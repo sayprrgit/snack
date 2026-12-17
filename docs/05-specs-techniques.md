@@ -1,12 +1,13 @@
 # Spécifications techniques — Snack Ti Payet
 
 > [!NOTE]
-> Le Worker est en ligne sur le sous-domaine gratuit Cloudflare. D1 est créée en juridiction UE et son schéma est appliqué. Cloudflare Access et l'adresse autorisée du gérant restent à configurer ; l'API d'administration reste bloquée jusque-là.
+> La production est en ligne sur le sous-domaine gratuit Cloudflare et sa base D1 en juridiction UE est initialisée. Cloudflare Access protège l'espace gérant de production ; son parcours authentifié reste à valider. Un Worker et une base D1 séparés sont provisionnés pour la démo, encore vide et sans accès gérant configuré.
 
 ## Sommaire
 
 - [1. Objectif et périmètre](#1-objectif-et-périmètre)
 - [2. Technologies en place](#2-technologies-en-place)
+  - [Pourquoi ces choix](#pourquoi-ces-choix)
 - [3. Architecture](#3-architecture)
 - [4. Données et échanges](#4-données-et-échanges)
 - [5. Sécurité et données personnelles](#5-sécurité-et-données-personnelles)
@@ -35,6 +36,21 @@ Le gérant consulte et met à jour les commandes du jour dans une interface prot
 | Déploiement / migrations | **Wrangler** | Déploie le bundle Vite préconstruit et applique les migrations D1 avec la session Cloudflare déjà utilisée. |
 
 Le plugin Cloudflare pour Vite s'appuie sur `cf` pour le développement local et le build. Le déploiement passe par Wrangler (`wrangler deploy --no-bundle`) afin d'utiliser la session OAuth déjà autorisée pour la base D1, sans enregistrer un second jeton. [`deployment/wrangler.jsonc`](../deployment/wrangler.jsonc) indique le bundle et les assets générés par Vite, ainsi que la base et son dossier de migrations. L'identifiant D1 doit correspondre à celui de `cloudflare.config.ts`. [Guide Cloudflare React/Vite](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/) · [CLI D1](https://developers.cloudflare.com/d1/cli-commands/).
+
+### Pourquoi ces choix
+
+| Choix | Pourquoi il convient au projet | Limite acceptée |
+| :--- | :--- | :--- |
+| **React + TypeScript** | React découpe l'interface client et gérant en composants réutilisables. TypeScript signale les incohérences de données et de statuts avant le déploiement. | Il faut compiler l'application ; le navigateur reçoit les fichiers générés, pas du TypeScript brut. |
+| **Vite** | Fournit le serveur de développement et le build rapide, avec l'intégration Cloudflare utilisée par le projet. | Le Worker de production doit être construit avant le déploiement Wrangler. |
+| **Cloudflare Workers Static Assets** | Héberge les fichiers du site et l'API dans le même déploiement et la même origine. Cela évite un serveur permanent et la configuration CORS entre deux hébergeurs. Le sous-domaine `workers.dev` permet de démarrer sans acheter de domaine. | Les requêtes API et D1 restent soumises aux quotas gratuits du compte ; les vérifier avant une ouverture au public. |
+| **Cloudflare D1 (SQLite, UE)** | Stocke les plats, commandes et lignes de commande dans un modèle relationnel simple, directement accessible depuis le Worker, sans serveur de base de données à administrer. La juridiction UE est choisie pour la localisation D1. | Le service doit rester dans ses quotas et limites ; la région UE de D1 ne signifie pas que tous les traitements réseau ont lieu dans l'UE. |
+| **Photos en BLOB dans D1** | Évite d'ajouter un service de stockage distinct et une configuration supplémentaire pour le petit catalogue. | Limite chaque image à 1,5 Mo et augmente la taille de la base ; passer à un stockage objet si le catalogue ou le volume de photos grandit. |
+| **Cloudflare Access + vérification JWT dans le Worker** | Access gère l'OTP e-mail et l'autorisation à l'entrée ; l'API vérifie à nouveau la signature, l'audience et l'e-mail pour empêcher l'accès direct aux routes gérant. | La configuration Access et les secrets doivent exister pour chaque Worker protégé. La démo n'a pas encore cette configuration. |
+| **Polling toutes les 5 secondes** | Une simple requête HTTPS suffit pour actualiser les commandes du gérant ; cela évite WebSockets, notifications et infrastructure temps réel supplémentaires. | L'écran peut afficher un changement avec jusqu'à cinq secondes de délai et effectue des requêtes répétées pendant qu'il est ouvert. |
+| **Wrangler pour déploiement et migrations** | Réutilise la session Cloudflare déjà utilisée et exécute les migrations D1 sans ajouter d'outil ou de jeton d'authentification. | Les déploiements sont manuels ; un push GitHub ne publie pas automatiquement le site. |
+
+La configuration de démo [`deployment/wrangler.demo.jsonc`](../deployment/wrangler.demo.jsonc) pointe vers une base D1 distincte de celle de production afin que les essais ne créent pas de commandes dans les données réelles.
 
 ## 3. Architecture
 
@@ -80,9 +96,9 @@ Cette solution n'ajoute pas d'abonnement ni de service de paiement ou de stockag
 
 ## 7. Configuration restante
 
-- Créer l'application Cloudflare Access et protéger `/admin*` ainsi que `/api/admin/*` par une règle qui autorise uniquement l'e-mail du gérant.
-- Enregistrer le domaine de l'équipe Access, l'audience et l'e-mail du gérant comme secrets Worker (`wrangler secret put`).
-- Ajouter les vraies fiches et contrôler l'application avant d'accepter des commandes réelles.
+- **Production :** valider le parcours OTP complet du gérant et ajouter les fiches réelles avant d'accepter des commandes.
+- **Démo :** associer l'hôte `snack-ti-payet-demo.snack-ti-payet.workers.dev` à une application Access couvrant `/admin*` et `/api/admin/*`, puis configurer les secrets Access sur ce Worker.
+- Décider de la durée RGPD et mettre en place une mesure anti-abus avant d'ouvrir la prise de commande.
 - Décider de la durée RGPD et mettre en place une mesure anti-abus avant d'ouvrir la prise de commande.
 
 La procédure complète et les commandes sont dans [09-déploiement.md](./09-deploiement.md).
