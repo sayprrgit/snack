@@ -81,9 +81,12 @@ Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur
 
 **Environnement de démo isolé :** [Ti Payet Food — Démo](https://snack-ti-payet-demo.snack-ti-payet.workers.dev). Il affiche trois plats fictifs, un avertissement « Démo » et utilise une base D1 distincte. Le gérant confirme pouvoir se connecter avec Google ; l’accès aux commandes et au catalogue après connexion reste à valider.
 
-**QR code client pour la démo :** [PNG à imprimer](./docs/assets/qr-ti-payet-demo.png) · [SVG vectoriel](./docs/assets/qr-ti-payet-demo.svg). Il ouvre la page publique de démo et ne doit pas être distribué comme QR code de production : les plats sont fictifs.
+| QR code de démo — plats fictifs | QR code de l’environnement principal — projet scolaire |
+| :---: | :---: |
+| [![QR code Ti Payet Food — Démo](./docs/assets/qr-ti-payet-demo.png)](https://snack-ti-payet-demo.snack-ti-payet.workers.dev) | [![QR code Ti Payet Food — environnement principal](./docs/assets/qr-ti-payet-production.png)](https://snack-ti-payet.snack-ti-payet.workers.dev) |
+| [PNG à imprimer](./docs/assets/qr-ti-payet-demo.png) · [SVG vectoriel](./docs/assets/qr-ti-payet-demo.svg) | [PNG à imprimer](./docs/assets/qr-ti-payet-production.png) · [SVG vectoriel](./docs/assets/qr-ti-payet-production.svg) |
 
-**QR code de l’environnement principal :** [PNG à imprimer](./docs/assets/qr-ti-payet-production.png) · [SVG vectoriel](./docs/assets/qr-ti-payet-production.svg). Il ouvre [le site public](https://snack-ti-payet.snack-ti-payet.workers.dev) pour la présentation du projet scolaire. Ne pas le présenter comme le QR code d’un vrai snack.
+Ces codes ouvrent des environnements de démonstration ; ne pas les présenter comme ceux d’un commerce réel.
 
 ## 6. Démarrage local
 
