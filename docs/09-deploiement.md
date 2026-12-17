@@ -75,6 +75,8 @@ La démo utilise des ressources isolées de la production :
 
 Le schéma et trois plats fictifs ont été chargés dans la base de démo. Le site affiche un avertissement « Démo ». Les chemins `/admin*` et `/api/admin/*` sont protégés par Cloudflare Access ; les requêtes sans session redirigent vers Access (`302`). Le gérant confirme pouvoir se connecter via Google ; la consultation des commandes et du menu après connexion reste à valider. Les commandes de test ne sont acceptées que pendant les créneaux autorisés et ne seront pas préparées par le snack.
 
+**QR code client de production :** [PNG à imprimer](./assets/qr-ti-payet-production.png) · [SVG vectoriel](./assets/qr-ti-payet-production.svg). Il ouvre le Worker public `snack-ti-payet.snack-ti-payet.workers.dev`. Avant de le distribuer, configurer les vrais plats, prix, photos et allergènes, puis terminer la recette fonctionnelle.
+
 Pour réinitialiser les trois fiches démo sans toucher à la production, exécuter `npm run db:seed:demo`. La commande est idempotente et ne supprime pas les commandes passées dans la base démo.
 
 Déploiement manuel de cet environnement après le build :

@@ -83,6 +83,8 @@ Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur
 
 **QR code client pour la démo :** [PNG à imprimer](./docs/assets/qr-ti-payet-demo.png) · [SVG vectoriel](./docs/assets/qr-ti-payet-demo.svg). Il ouvre la page publique de démo et ne doit pas être distribué comme QR code de production : les plats sont fictifs.
 
+**QR code client pour la production :** [PNG à imprimer](./docs/assets/qr-ti-payet-production.png) · [SVG vectoriel](./docs/assets/qr-ti-payet-production.svg). Il ouvre [le site public](https://snack-ti-payet.snack-ti-payet.workers.dev). Configurer d’abord les vrais plats, prix, photos et allergènes avant de le distribuer.
+
 ## 6. Démarrage local
 
 ```powershell
