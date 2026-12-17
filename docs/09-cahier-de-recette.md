@@ -5,6 +5,8 @@
 
 **Version :** 1.0 · **Rédigé le :** 17 décembre 2026 · **Application cible :** `snack-ti-payet.snack-ti-payet.workers.dev`
 
+**Tableau Excel de suivi :** [Télécharger le classeur de recette](../outputs/51527c84-73a4-4fa9-b712-5c4ce9b3b367/cahier-de-recette-ti-payet.xlsx)
+
 ## Sommaire
 
 - [1. Objet et périmètre](#1-objet-et-périmètre)
@@ -91,6 +93,7 @@ Pour tester les horaires, exécuter les cas aux heures indiquées selon le fusea
 | :--- | :--- |
 | **À tester** | Aucun résultat de recette n’a encore été consigné. |
 | **Conforme** | Le résultat observé correspond au résultat attendu. |
+| **Partiel** | Le résultat observé ne couvre qu’une partie du cas ou des vérifications restent à effectuer. |
 | **Non conforme** | Le résultat observé contredit le résultat attendu. |
 | **Bloqué** | Le cas ne peut pas être exécuté à cause d’un prérequis ou d’un défaut. |
 | **Non applicable** | Le cas ne concerne pas la version ou l’environnement évalué ; justifier ce statut. |
@@ -138,7 +141,7 @@ Les contrôles HTTP rapides déjà réalisés après le déploiement sont rensei
 | **R-23** | US-07 | Ouvrir `/admin` dans une session de navigateur sans authentification. | Cloudflare Access demande une authentification ; les commandes et le catalogue ne sont pas consultables. | Contrôle HTTP rapide : redirection `302` depuis `/admin`. Parcours OTP non vérifié. | **Partiel** |
 | **R-24** | US-07, RG-07 | Se connecter avec l’adresse gérant autorisée, puis ouvrir `/admin` et `/admin/menu`. | Le gérant autorisé accède à la liste des commandes et à la gestion du menu après authentification. | — | **À tester** |
 | **R-25** | US-07, RG-07 | Tenter de se connecter avec une adresse différente de l’adresse gérant autorisée. | L’utilisateur non autorisé est refusé ; les pages et données de gestion restent inaccessibles. | — | **À tester** |
-| **R-26** | US-07, RG-07 | Appeler sans session une route API gérant, par exemple `GET /api/admin/dishes`. | La requête est refusée et aucune donnée privée n’est renvoyée. | Contrôle HTTP rapide : réponse `401` et message « Connexion gérant requise. ». | **Conforme — refus sans session** |
+| **R-26** | US-07, RG-07 | Appeler sans session une route API gérant, par exemple `GET /api/admin/dishes`. | La requête est refusée et aucune donnée privée n’est renvoyée. | Contrôle HTTP rapide : réponse `401` et message « Connexion gérant requise. ». | **Conforme** |
 | **R-27** | US-07, RG-07 | Dans un environnement de recette, présenter un jeton expiré, altéré, signé par une autre équipe ou avec un mauvais AUD ; tester aussi une identité non autorisée. | Le Worker refuse chaque requête ; les fiches et commandes ne sont jamais renvoyées ni modifiées. | — | **À tester** |
 | **R-28** | US-07 | Après authentification, passer de « Commandes » à « Menu », puis revenir à « Commandes ». | Les deux sections sont accessibles et la navigation ne provoque pas de perte de session. | — | **À tester** |
 

@@ -66,7 +66,7 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 | [06-maquette.md](./docs/06-maquette.md) | Parcours et écrans du MVP, lien vers l'espace Figma de l'équipe et schéma de navigation |
 | [07-charte-graphique.md](./docs/07-charte-graphique.md) | Palette crème, terracotta et turquoise, Nunito et composants du nouveau design |
 | [08-deploiement.md](./docs/08-deploiement.md) | Préparation locale, configuration Cloudflare Access/D1 et déploiement manuel |
-| [09-cahier-de-recette.md](./docs/09-cahier-de-recette.md) | Cas de recette client, gérant, sécurité, affichage et critères de mise en service |
+| [09-cahier-de-recette.md](./docs/09-cahier-de-recette.md) | Cas de recette complet et [tableau Excel de suivi](./outputs/51527c84-73a4-4fa9-b712-5c4ce9b3b367/cahier-de-recette-ti-payet.xlsx) |
 | [AGENTS.md](./AGENTS.md) | Règles du dépôt et convention de commits |
 
 ## 5. Maquettes
