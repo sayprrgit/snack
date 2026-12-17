@@ -1,7 +1,7 @@
 # Spécifications techniques — Snack Ti Payet
 
 > [!NOTE]
-> La production est en ligne sur le sous-domaine gratuit Cloudflare et sa base D1 en juridiction UE est initialisée. Cloudflare Access protège l'espace gérant de production ; son parcours authentifié reste à valider. La démo a son propre Worker, sa base D1 et trois plats fictifs ; son espace gérant n'est pas encore associé à Cloudflare Access.
+> La production est en ligne sur le sous-domaine gratuit Cloudflare et sa base D1 en juridiction UE est initialisée. Cloudflare Access protège l'espace gérant de production ; son parcours authentifié reste à valider. La démo a son propre Worker, sa base D1 et trois plats fictifs ; ses routes gérant sont protégées par la même application Access, mais la connexion OTP reste à valider.
 
 ## Sommaire
 
@@ -46,7 +46,7 @@ Le plugin Cloudflare pour Vite s'appuie sur `cf` pour le développement local et
 | **Cloudflare Workers Static Assets** | Héberge les fichiers du site et l'API dans le même déploiement et la même origine. Cela évite un serveur permanent et la configuration CORS entre deux hébergeurs. Le sous-domaine `workers.dev` permet de démarrer sans acheter de domaine. | Les requêtes API et D1 restent soumises aux quotas gratuits du compte ; les vérifier avant une ouverture au public. |
 | **Cloudflare D1 (SQLite, UE)** | Stocke les plats, commandes et lignes de commande dans un modèle relationnel simple, directement accessible depuis le Worker, sans serveur de base de données à administrer. La juridiction UE est choisie pour la localisation D1. | Le service doit rester dans ses quotas et limites ; la région UE de D1 ne signifie pas que tous les traitements réseau ont lieu dans l'UE. |
 | **Photos en BLOB dans D1** | Évite d'ajouter un service de stockage distinct et une configuration supplémentaire pour le petit catalogue. | Limite chaque image à 1,5 Mo et augmente la taille de la base ; passer à un stockage objet si le catalogue ou le volume de photos grandit. |
-| **Cloudflare Access + vérification JWT dans le Worker** | Access gère l'OTP e-mail et l'autorisation à l'entrée ; l'API vérifie à nouveau la signature, l'audience et l'e-mail pour empêcher l'accès direct aux routes gérant. | La configuration Access et les secrets doivent exister pour chaque Worker protégé. La démo n'a pas encore cette configuration. |
+| **Cloudflare Access + vérification JWT dans le Worker** | Access gère l'OTP e-mail et l'autorisation à l'entrée ; l'API vérifie à nouveau la signature, l'audience et l'e-mail pour empêcher l'accès direct aux routes gérant. | Chaque Worker protégé nécessite ses propres secrets. Les connexions gérants doivent être validées sur chaque environnement. |
 | **Polling toutes les 5 secondes** | Une simple requête HTTPS suffit pour actualiser les commandes du gérant ; cela évite WebSockets, notifications et infrastructure temps réel supplémentaires. | L'écran peut afficher un changement avec jusqu'à cinq secondes de délai et effectue des requêtes répétées pendant qu'il est ouvert. |
 | **Wrangler pour déploiement et migrations** | Réutilise la session Cloudflare déjà utilisée et exécute les migrations D1 sans ajouter d'outil ou de jeton d'authentification. | Les déploiements sont manuels ; un push GitHub ne publie pas automatiquement le site. |
 
@@ -97,8 +97,7 @@ Cette solution n'ajoute pas d'abonnement ni de service de paiement ou de stockag
 ## 7. Configuration restante
 
 - **Production :** valider le parcours OTP complet du gérant et ajouter les fiches réelles avant d'accepter des commandes.
-- **Démo :** associer l'hôte `snack-ti-payet-demo.snack-ti-payet.workers.dev` à une application Access couvrant `/admin*` et `/api/admin/*`, puis configurer les secrets Access sur ce Worker.
-- Décider de la durée RGPD et mettre en place une mesure anti-abus avant d'ouvrir la prise de commande.
+- **Démo :** valider la connexion OTP et la consultation des commandes après un essai pendant les horaires autorisés.
 - Décider de la durée RGPD et mettre en place une mesure anti-abus avant d'ouvrir la prise de commande.
 
 La procédure complète et les commandes sont dans [09-déploiement.md](./09-deploiement.md).

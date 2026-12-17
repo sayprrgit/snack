@@ -77,9 +77,9 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 
 Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'application React/TypeScript s'appuie sur Cloudflare Workers et D1. Le Worker est en ligne. L'accès gérant redirige vers Cloudflare Access, mais le parcours authentifié complet reste à valider. Les vrais plats, prix, photos et allergènes doivent être configurés avant l'ouverture.
 
-**Application en ligne :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Un contrôle rapide a confirmé une redirection Cloudflare Access depuis `/admin` et un refus `401` de l'API gérant sans jeton. Le parcours du gérant connecté et la recette complète restent à valider. Les vrais plats, prix, photos et allergènes doivent être configurés avant d'annoncer le service aux clients.
+**Application en ligne :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Le contrôle HTTP confirme une redirection Cloudflare Access depuis `/admin` et les API gérant sans session. Le parcours du gérant connecté et la recette complète restent à valider. Les vrais plats, prix, photos et allergènes doivent être configurés avant d'annoncer le service aux clients.
 
-**Environnement de démo isolé :** [Ti Payet Food — Démo](https://snack-ti-payet-demo.snack-ti-payet.workers.dev). Il affiche trois plats fictifs, un avertissement « Démo » et utilise une base D1 distincte. L'accès gérant n'est pas encore configuré ; les commandes d'essai ne sont donc pas encore consultables par un gérant.
+**Environnement de démo isolé :** [Ti Payet Food — Démo](https://snack-ti-payet-demo.snack-ti-payet.workers.dev). Il affiche trois plats fictifs, un avertissement « Démo » et utilise une base D1 distincte. L'espace gérant est protégé par la même application Cloudflare Access que la production ; sa connexion OTP reste à valider.
 
 ## 6. Démarrage local
 

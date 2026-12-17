@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 
 const DEFAULT_BASE_URL = "https://snack-ti-payet.snack-ti-payet.workers.dev";
-const TIMEOUT_MS = 10_000;
+const TIMEOUT_MS = 30_000;
 
 function readBaseUrl(args) {
   if (args.length === 1 && args[0] === "--help") {

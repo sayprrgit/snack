@@ -72,7 +72,7 @@ La démo utilise des ressources isolées de la production :
 | Base D1 | `ti-payet-demo-db` (`2d45f223-e48a-4e3e-bc34-035d31ae4142`) |
 | Configuration Wrangler | `deployment/wrangler.demo.jsonc` |
 
-Le schéma et trois plats fictifs ont été chargés dans la base de démo. Le site affiche un avertissement « Démo ». L'espace gérant de cette URL n'est pas encore associé à Cloudflare Access ; les API gérant restent bloquées sans configuration. Le parcours client peut être essayé pendant les créneaux de commande, avec des coordonnées de test. Les essais ne seront pas préparés par le snack.
+Le schéma et trois plats fictifs ont été chargés dans la base de démo. Le site affiche un avertissement « Démo ». Les chemins `/admin*` et `/api/admin/*` de cet hôte utilisent la politique e-mail Cloudflare Access existante ; les secrets sont configurés sur le Worker de démo. Les requêtes sans session redirigent vers Access. La connexion OTP et la consultation d'une commande après connexion restent à valider. Les commandes de test ne sont acceptées que pendant les créneaux autorisés et ne seront pas préparées par le snack.
 
 Pour réinitialiser les trois fiches démo sans toucher à la production, exécuter `npm run db:seed:demo`. La commande est idempotente et ne supprime pas les commandes passées dans la base démo.
 
@@ -85,7 +85,7 @@ npx wrangler deploy --config deployment/wrangler.demo.jsonc --no-bundle
 
 ## 3. Protéger l'espace gérant
 
-Dans Cloudflare Zero Trust, l'application Access auto-hébergée de l'hôte `snack-ti-payet.snack-ti-payet.workers.dev` doit être associée à une politique autorisant uniquement l'adresse e-mail du gérant. Protéger ces chemins :
+Dans Cloudflare Zero Trust, l'application Access auto-hébergée doit autoriser uniquement l'adresse e-mail du gérant. Elle protège les chemins suivants sur les hôtes de production et de démo :
 
 | Chemin | Accès |
 | :--- | :--- |
@@ -96,9 +96,9 @@ Utiliser l'authentification OTP par e-mail si aucun fournisseur d'identité n'es
 
 | Variable | Valeur |
 | :--- | :--- |
-| `ACCESS_TEAM_DOMAIN` | URL HTTPS de l'équipe, par exemple `https://mon-equipe.cloudflareaccess.com`. Configurée dans le Worker du compte de déploiement actuel. |
-| `ACCESS_AUD` | Audience de l'application Access. Configurée dans le Worker du compte de déploiement actuel. |
-| `ADMIN_EMAIL` | Adresse e-mail exacte autorisée pour le gérant. Conservée comme secret Worker et non versionnée. |
+| `ACCESS_TEAM_DOMAIN` | URL HTTPS de l'équipe, par exemple `https://mon-equipe.cloudflareaccess.com`. Secret configuré séparément sur les Workers protégés. |
+| `ACCESS_AUD` | Audience de l'application Access. Secret configuré séparément sur les Workers protégés. |
+| `ADMIN_EMAIL` | Adresse e-mail exacte autorisée pour le gérant. Conservée comme secret sur chaque Worker et non versionnée. |
 
 ```powershell
 npx wrangler secret put ACCESS_TEAM_DOMAIN
