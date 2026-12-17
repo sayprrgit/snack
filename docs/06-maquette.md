@@ -99,7 +99,7 @@ flowchart LR
 - Afficher clairement les allergènes, le prix et la disponibilité avant l'ajout au panier.
 - Montrer le paiement en espèces au retrait avant la confirmation.
 - Mettre à jour automatiquement la page gérant « Commandes du jour » ; aucun suivi client, notification, alerte sonore ou WhatsApp.
-- Reprendre la palette, les typographies et les composants de la [charte graphique du nouveau design](./07-charte-graphique.md). Les captures d'écran et wireframes fournis sont dans [`assets/design-final/`](./assets/design-final/).
+- Reprendre la palette, les typographies et les composants de la [charte graphique du nouveau design](./08-charte-graphique.md). Les captures d'écran et wireframes fournis sont dans [`assets/design-final/`](./assets/design-final/).
 - Le schéma technique complet figure dans [05-specs-techniques.md, section 3](./05-specs-techniques.md#3-schéma-darchitecture).
 
 ## 6. Fichiers de maquette
@@ -109,7 +109,7 @@ flowchart LR
 | Maquette finale interactive | [`prototype/index.html`](../prototype/index.html) | Parcours client et gérant ; bascule téléphone `375 × 844` / bureau `16:9`. |
 | Wireframe interactif | [`prototype/wireframe.html`](../prototype/wireframe.html) | Structure et interactions en niveaux de gris, avant habillage graphique. |
 | Captures finales Figma | [`assets/design-final/`](./assets/design-final/) | 11 écrans graphiques mobiles et leurs 11 wireframes d'origine ; l'écran de suivi client est conservé comme référence Figma, hors MVP. |
-| Charte graphique | [`07-charte-graphique.md`](./07-charte-graphique.md) | Palette crème/terracotta/turquoise, Nunito et composants responsive. |
+| Charte graphique | [`08-charte-graphique.md`](./08-charte-graphique.md) | Palette crème/terracotta/turquoise, Nunito et composants responsive. |
 
 Le bureau est prévisualisé au ratio `16:9` ; la bascule téléphone reprend le cadre Figma de `375 × 844`. Les fichiers HTML s'ouvrent directement dans un navigateur. Les actions simulent les écrans en mémoire : aucune commande n'est transmise ni enregistrée.
 

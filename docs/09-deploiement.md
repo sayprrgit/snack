@@ -90,7 +90,7 @@ Le Worker vérifie la signature et les claims du JWT Access en plus de la règle
 
 1. Revoir l'identifiant D1 dans les deux configurations et les valeurs Access.
 2. Lancer `npm run deploy` depuis la branche voulue ; le script construit puis déploie le bundle Wrangler.
-3. Ouvrir l'URL `https://snack-ti-payet.snack-ti-payet.workers.dev` et exécuter le [cahier de recette](./09-cahier-de-recette.md) : menu, commande, refus hors horaires, accès gérant autorisé et refus d'une adresse non autorisée.
+3. Ouvrir l'URL `https://snack-ti-payet.snack-ti-payet.workers.dev` et exécuter le [cahier de recette](./07-cahier-de-recette.md) : menu, commande, refus hors horaires, accès gérant autorisé et refus d'une adresse non autorisée.
 4. Ajouter les vraies fiches depuis `/admin/menu`, puis contrôler le flux sur `/admin`.
 
 Le dépôt ne configure pas de déploiement automatique GitHub. Un push Git ne republie donc pas le site ; le déploiement est une commande manuelle. Le sous-domaine `workers.dev` ne nécessite pas d'achat de domaine.

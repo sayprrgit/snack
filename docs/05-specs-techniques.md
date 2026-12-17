@@ -85,4 +85,4 @@ Cette solution n'ajoute pas d'abonnement ni de service de paiement ou de stockag
 - Ajouter les vraies fiches et contrôler l'application avant d'accepter des commandes réelles.
 - Décider de la durée RGPD et mettre en place une mesure anti-abus avant d'ouvrir la prise de commande.
 
-La procédure complète et les commandes sont dans [08-déploiement.md](./08-deploiement.md).
+La procédure complète et les commandes sont dans [09-déploiement.md](./09-deploiement.md).

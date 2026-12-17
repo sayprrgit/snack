@@ -193,7 +193,7 @@ Les contrôles HTTP rapides déjà réalisés après le déploiement sont rensei
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **R-55** | US-01, US-07 | Tester menu, fiche, panier et interface gérant en largeur mobile `320`, `360` et `390 px`. | Pas de défilement horizontal involontaire ; texte, images, formulaires, commandes et boutons restent lisibles et utilisables au toucher. | — | **À tester** |
 | **R-56** | US-01, US-07 | Tester les mêmes parcours sur bureau `1366 × 768` et `1920 × 1080` (format 16:9). | Le contenu reste centré, les colonnes s’adaptent et aucun élément important n’est masqué ou superposé. | — | **À tester** |
-| **R-56a** | US-01, US-03, US-07 | Comparer menu, fiche plat, panier et interface gérant aux écrans et tokens de la [charte graphique](./07-charte-graphique.md). | Palette, typographie, boutons, cartes, états et espacements correspondent au design final retenu sur mobile et bureau. | — | **À tester** |
+| **R-56a** | US-01, US-03, US-07 | Comparer menu, fiche plat, panier et interface gérant aux écrans et tokens de la [charte graphique](./08-charte-graphique.md). | Palette, typographie, boutons, cartes, états et espacements correspondent au design final retenu sur mobile et bureau. | — | **À tester** |
 | **R-57** | US-01, US-07 | Parcourir les fonctions au clavier : Tab, Maj+Tab, Entrée et Espace. | Les éléments interactifs sont atteignables dans un ordre logique et le focus reste visible. | — | **À tester** |
 | **R-58** | US-03, US-05, US-08 | Vérifier le nom accessible des boutons, les libellés de champs, les textes d’erreur et le texte alternatif des photos. | Chaque action et chaque champ ont un libellé compréhensible ; les messages de confirmation et d’erreur sont perceptibles sans dépendre uniquement de la couleur. | — | **À tester** |
 | **R-59** | US-01, US-07 | Réaliser les parcours principaux sur Chrome Android, Safari iOS et un navigateur bureau (Chrome, Firefox ou Edge). | Menu, commande et administration s’affichent sans erreur bloquante dans les navigateurs retenus. | — | **À tester** |
@@ -255,5 +255,5 @@ La recette est acceptée lorsque :
 
 - [Spécifications fonctionnelles](./04-specs-fonctionnelles.md) — user stories, règles de gestion et critères d’acceptation.
 - [Spécifications techniques](./05-specs-techniques.md) — architecture, base de données et sécurité.
-- [Charte graphique](./07-charte-graphique.md) et [maquettes](./06-maquette.md) — contrôle visuel.
-- [Guide de déploiement](./08-deploiement.md) — configuration Cloudflare, base distante et commandes.
+- [Charte graphique](./08-charte-graphique.md) et [maquettes](./06-maquette.md) — contrôle visuel.
+- [Guide de déploiement](./09-deploiement.md) — configuration Cloudflare, base distante et commandes.
