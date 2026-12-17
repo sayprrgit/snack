@@ -79,7 +79,7 @@ Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur
 
 **Application en ligne :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Le contrôle HTTP confirme une redirection Cloudflare Access depuis `/admin` et les API gérant sans session. Le parcours du gérant connecté et la recette complète restent à valider. Les vrais plats, prix, photos et allergènes doivent être configurés avant d'annoncer le service aux clients.
 
-**Environnement de démo isolé :** [Ti Payet Food — Démo](https://snack-ti-payet-demo.snack-ti-payet.workers.dev). Il affiche trois plats fictifs, un avertissement « Démo » et utilise une base D1 distincte. L'espace gérant est protégé par la même application Cloudflare Access que la production ; sa connexion OTP reste à valider.
+**Environnement de démo isolé :** [Ti Payet Food — Démo](https://snack-ti-payet-demo.snack-ti-payet.workers.dev). Il affiche trois plats fictifs, un avertissement « Démo » et utilise une base D1 distincte. L'espace gérant est protégé par la même application Cloudflare Access que la production ; la connexion avec Google reste à valider.
 
 ## 6. Démarrage local
 

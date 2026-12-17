@@ -72,7 +72,7 @@ La démo utilise des ressources isolées de la production :
 | Base D1 | `ti-payet-demo-db` (`2d45f223-e48a-4e3e-bc34-035d31ae4142`) |
 | Configuration Wrangler | `deployment/wrangler.demo.jsonc` |
 
-Le schéma et trois plats fictifs ont été chargés dans la base de démo. Le site affiche un avertissement « Démo ». Les chemins `/admin*` et `/api/admin/*` de cet hôte utilisent la politique e-mail Cloudflare Access existante ; les secrets sont configurés sur le Worker de démo. Les requêtes sans session redirigent vers Access. La connexion OTP et la consultation d'une commande après connexion restent à valider. Les commandes de test ne sont acceptées que pendant les créneaux autorisés et ne seront pas préparées par le snack.
+Le schéma et trois plats fictifs ont été chargés dans la base de démo. Le site affiche un avertissement « Démo ». Les chemins `/admin*` et `/api/admin/*` de cet hôte utilisent la politique e-mail Cloudflare Access existante ; les secrets sont configurés sur le Worker de démo. Les requêtes sans session redirigent vers Access. La connexion Google et la consultation d'une commande après connexion restent à valider. Les commandes de test ne sont acceptées que pendant les créneaux autorisés et ne seront pas préparées par le snack.
 
 Pour réinitialiser les trois fiches démo sans toucher à la production, exécuter `npm run db:seed:demo`. La commande est idempotente et ne supprime pas les commandes passées dans la base démo.
 
@@ -92,7 +92,7 @@ Dans Cloudflare Zero Trust, l'application Access auto-hébergée doit autoriser 
 | `/admin*` | Gérant autorisé uniquement |
 | `/api/admin/*` | Gérant autorisé uniquement |
 
-Utiliser l'authentification OTP par e-mail si aucun fournisseur d'identité n'est déjà configuré. Enregistrer les valeurs comme secrets du Worker pour ne pas versionner l'adresse du gérant :
+Utiliser le fournisseur Google configuré dans Access et vérifier que l'adresse Google correspond à la règle autorisée. Enregistrer les valeurs comme secrets du Worker pour ne pas versionner l'adresse du gérant :
 
 | Variable | Valeur |
 | :--- | :--- |
