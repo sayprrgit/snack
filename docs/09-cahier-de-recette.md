@@ -1,0 +1,256 @@
+# Cahier de recette — Ti Payet Food
+
+> [!NOTE]
+> Cahier de recette du MVP de commande par QR code. Il reprend le format d’un cas de test par critère d’acceptation : **ID, US liée, étapes, résultat attendu, obtenu et statut**. Les cas non encore exécutés restent marqués **À tester**.
+
+**Version :** 1.0 · **Rédigé le :** 17 décembre 2026 · **Application cible :** `snack-ti-payet.snack-ti-payet.workers.dev`
+
+## Sommaire
+
+- [1. Objet et périmètre](#1-objet-et-périmètre)
+- [2. Environnements et prérequis](#2-environnements-et-prérequis)
+- [3. Règles d’exécution](#3-règles-dexécution)
+- [4. Cas de recette](#4-cas-de-recette)
+  - [4.1 Accès et menu public](#41-accès-et-menu-public)
+  - [4.2 Panier et commandes client](#42-panier-et-commandes-client)
+  - [4.3 Accès gérant](#43-accès-gérant)
+  - [4.4 Gestion du catalogue et du stock](#44-gestion-du-catalogue-et-du-stock)
+  - [4.5 Commandes du jour](#45-commandes-du-jour)
+  - [4.6 Sécurité et données personnelles](#46-sécurité-et-données-personnelles)
+  - [4.7 Affichage, accessibilité et compatibilité](#47-affichage-accessibilité-et-compatibilité)
+- [5. Points de vigilance avant ouverture](#5-points-de-vigilance-avant-ouverture)
+- [6. Fonctions hors périmètre](#6-fonctions-hors-périmètre)
+- [7. Journal des anomalies](#7-journal-des-anomalies)
+- [8. Décision de recette](#8-décision-de-recette)
+
+---
+
+## 1. Objet et périmètre
+
+Ce document permet au gérant et au responsable du projet de vérifier que l’application répond aux besoins décrits dans les [spécifications fonctionnelles](./04-specs-fonctionnelles.md). Il couvre les parcours client et gérant de la version MVP.
+
+| Parcours | Fonctions couvertes |
+| :--- | :--- |
+| **Client, sans compte** | Consulter les plats du jour, les détails et allergènes, composer un panier, fournir prénom, nom et téléphone, passer commande pendant un créneau autorisé et voir une confirmation avec le retrait et le paiement en espèces. |
+| **Gérant, authentifié** | Consulter les commandes du jour, faire avancer leur statut, créer et modifier les fiches repas, publier ou retirer un plat du menu et changer sa disponibilité. |
+| **Technique et sécurité** | Persistance D1, validation des données, contrôle d’accès Cloudflare Access et vérification JWT côté Worker, fonctionnement mobile et bureau, conservation et purge des commandes. |
+
+Les horaires de commande sont évalués à l’heure de **La Réunion** : service du midi de `9 h` à `11 h`, service du soir de `16 h` à `19 h`. Les horaires de retrait annoncés sont `12 h–14 h` le midi et `16 h–21 h` le soir.
+
+## 2. Environnements et prérequis
+
+### Environnements
+
+| Environnement | Usage recommandé | Précaution |
+| :--- | :--- | :--- |
+| **Local** | Vérifier les écrans, le catalogue, les commandes et les validations avec la base locale et les données fictives. | L’espace gérant local contourne Cloudflare Access pour le développement : il ne permet pas de valider l’authentification de production. |
+| **Cloudflare déployé** | Vérifier le Worker, D1 et Cloudflare Access. URL : [snack-ti-payet.snack-ti-payet.workers.dev](https://snack-ti-payet.snack-ti-payet.workers.dev). | La base distante ne doit pas recevoir de données fictives non identifiées. Ne pas effectuer de commande de recette pendant le service avec de vrais clients. |
+| **Recette isolée** | Environnement préférable pour les tests qui créent, modifient ou suppriment des plats et commandes. | Aucun environnement Cloudflare séparé n’est documenté dans le dépôt à la date de rédaction. À défaut, planifier une recette contrôlée et supprimer les données de test. |
+
+Pour préparer le développement local :
+
+```powershell
+npm install
+npm run db:local
+npm run db:seed:local
+npm run dev
+```
+
+Le seed contient des données de démonstration ; il est réservé à la base locale. **Ne pas appliquer ce seed à D1 distante.** Les contrôles d’authentification et de déploiement doivent être réalisés sur Cloudflare avec une session de test autorisée et, si possible, une adresse non autorisée.
+
+### Données nécessaires
+
+Préparer dans l’environnement de recette, sans données personnelles réelles :
+
+- un plat visible et disponible, avec prix, description, allergènes et photo ;
+- un plat visible mais épuisé ;
+- un plat du catalogue non publié au menu ;
+- une image JPG, PNG ou WebP valide de moins de `1,5 Mo`, une image trop volumineuse et un fichier dont l’extension ne correspond pas au contenu ;
+- un compte ou une adresse autorisée pour le gérant, ainsi qu’une adresse non autorisée ;
+- un panier comprenant au moins deux plats et des quantités différentes ;
+- des coordonnées fictives et reconnaissables comme données de recette.
+
+Pour tester les horaires, exécuter les cas aux heures indiquées selon le fuseau **Indian/Reunion** ou dans un environnement de recette où l’horloge peut être contrôlée. La validation serveur fait foi ; modifier l’heure du téléphone ne doit pas contourner les règles.
+
+## 3. Règles d’exécution
+
+1. Exécuter chaque cas dans l’ordre indiqué et conserver une capture ou une référence d’anomalie lorsqu’un résultat diffère.
+2. Renseigner **Obtenu** avec le résultat réellement observé ; ne pas recopier le résultat attendu.
+3. N’utiliser que des données fictives en recette. Repérer toute commande de test puis la supprimer dans l’environnement isolé après validation.
+4. Les cas de commande créent des enregistrements persistants. Ils ne doivent pas être exécutés en production sans créneau convenu, gérant informé et procédure de nettoyage.
+5. Un cas d’authentification exécuté en local ne valide pas Cloudflare Access.
+
+| Campagne | Valeur |
+| :--- | :--- |
+| Date d’exécution | À renseigner |
+| Environnement et URL | À renseigner |
+| Navigateur / appareil | À renseigner |
+| Testeur | À renseigner |
+
+| Statut | Signification |
+| :--- | :--- |
+| **À tester** | Aucun résultat de recette n’a encore été consigné. |
+| **Conforme** | Le résultat observé correspond au résultat attendu. |
+| **Non conforme** | Le résultat observé contredit le résultat attendu. |
+| **Bloqué** | Le cas ne peut pas être exécuté à cause d’un prérequis ou d’un défaut. |
+| **Non applicable** | Le cas ne concerne pas la version ou l’environnement évalué ; justifier ce statut. |
+
+Les contrôles HTTP rapides déjà réalisés après le déploiement sont renseignés dans les cas correspondants. Ils ne remplacent pas la recette fonctionnelle complète.
+
+## 4. Cas de recette
+
+### 4.1 Accès et menu public
+
+| ID | US liée | Étapes | Résultat attendu | Obtenu | Statut |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R-01** | US-01 | Ouvrir l’URL publique ou scanner le QR code depuis un téléphone. | Le site s’ouvre dans le navigateur, sans installation ni création de compte. | Contrôle HTTP rapide : réponse `200`. Affichage et QR code non vérifiés. | **Partiel** |
+| **R-02** | US-01, US-02 | Préparer plusieurs plats : certains publiés, un non publié. Ouvrir ou recharger le menu public. | Seuls les plats activés pour le menu du jour sont présentés ; chaque plat publié affiche ses informations disponibles. | — | **À tester** |
+| **R-03** | US-03 | Ouvrir les détails d’un plat avec photo, description, prix et allergènes renseignés. | La fiche affiche le nom, la photo, la description, le prix en euros et les allergènes de ce plat. | — | **À tester** |
+| **R-04** | US-03 | Ouvrir la fiche d’un plat dont le champ allergènes est vide. | Une indication signale que la composition doit être confirmée auprès du snack ; aucune liste d’allergènes n’est inventée. | — | **À tester** |
+| **R-05** | US-02, US-09 | Ouvrir le menu avec un plat publié mais marqué épuisé. | Le plat reste visible avec un état « Épuisé » ou « Indisponible » et son bouton d’ajout est désactivé. | — | **À tester** |
+| **R-06** | US-01, US-02 | Ouvrir le menu lorsque aucun plat n’est publié. | Un état vide compréhensible s’affiche ; aucun ajout au panier n’est possible. | — | **À tester** |
+| **R-07** | US-02, US-09 | Laisser la page client ouverte. Depuis le compte gérant, marquer un plat épuisé puis observer la page client pendant 5 secondes sans la recharger. | Le statut devient indisponible en moins de 5 secondes, conformément au critère d’acceptation. | — | **À tester** |
+| **R-08** | US-02, US-09 | Après avoir changé la disponibilité, recharger le menu public et tenter d’ajouter le plat épuisé. | Le menu présente la disponibilité courante et empêche l’ajout. | — | **À tester** |
+
+### 4.2 Panier et commandes client
+
+| ID | US liée | Étapes | Résultat attendu | Obtenu | Statut |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R-09** | US-04 | À `9 h`, composer un panier et valider une commande de service midi. | La commande est acceptée ; le service est « midi » et le retrait annoncé est `12 h–14 h`. | — | **À tester** |
+| **R-10** | US-04 | À `16 h`, composer un panier et valider une commande de service soir. | La commande est acceptée ; le service est « soir » et le retrait annoncé est `16 h–21 h`. | — | **À tester** |
+| **R-11** | US-04 | Vérifier les limites aux horaires serveur : `8 h 59`, `9 h`, `10 h 59`, `11 h`, `15 h 59`, `16 h`, `18 h 59` et `19 h`. | Acceptation à `9 h`, `10 h 59`, `16 h` et `18 h 59`. Refus à `8 h 59`, `11 h`, `15 h 59` et `19 h`. | — | **À tester** |
+| **R-12** | US-04 | En dehors des deux créneaux, ouvrir le menu puis le panier. | Les horaires de commande fermée sont visibles et le bouton de validation est désactivé ; l’API refuse également une tentative directe. | — | **À tester** |
+| **R-13** | US-04 | Ajouter deux plats avec plusieurs portions. Vérifier les lignes, modifier les quantités, puis retirer entièrement un plat. | Les quantités, sous-totaux et total sont recalculés correctement ; une quantité ramenée à zéro retire le plat du panier. | — | **À tester** |
+| **R-14** | US-04 | Ajouter plusieurs portions d’un plat jusqu’à `10`, puis tenter d’en ajouter une de plus. | La quantité ne dépasse jamais `10` par plat ; la validation serveur refuse aussi une quantité invalide ou supérieure à la limite. | — | **À tester** |
+| **R-15** | US-04, US-05 | Tenter de valider avec le prénom, le nom, puis le téléphone manquant, un champ à la fois. | Le navigateur empêche la soumission et signale les champs obligatoires. Aucun enregistrement n’est créé. | — | **À tester** |
+| **R-16** | US-05 | Envoyer une commande avec un téléphone contenant moins de 8 ou plus de 15 chiffres (via l’interface et, si besoin, l’API de recette). | Le serveur rejette le numéro invalide avec un message compréhensible ; aucune commande n’est créée. | — | **À tester** |
+| **R-17** | US-05 | Valider un panier valide avec coordonnées fictives dans un créneau ouvert. | Une confirmation indique que la commande a été transmise, récapitule les plats et le total serveur, le service et le retrait. | — | **À tester** |
+| **R-18** | US-05, RG-05 | Examiner le formulaire, le panier et la confirmation de la commande valide. | Le paiement est annoncé en espèces au retrait ; aucun champ ou parcours de paiement en ligne n’est présenté. | — | **À tester** |
+| **R-19** | US-05, US-06 | Après validation, examiner la confirmation et les liens accessibles au client. | Aucun compte, code de suivi, page de suivi ni statut interne de préparation n’est exposé au client. | — | **À tester** |
+| **R-20** | US-04, US-09 | Ajouter un plat au panier, puis le marquer indisponible depuis le gérant avant de valider. | La validation serveur est refusée ; le client reçoit un message clair et le menu peut être rechargé. Aucun ordre incomplet n’est conservé. | — | **À tester** |
+| **R-21** | US-04 | Envoyer une requête de commande dont le service déclaré ne correspond pas au créneau serveur, ou tenter de commander hors créneau. | L’API refuse la demande avec un conflit de commande fermée ; aucun enregistrement n’est créé. | — | **À tester** |
+| **R-22** | US-05 | Comparer le total présenté avant validation au total retourné par le serveur pour les mêmes plats et quantités. | Le montant de confirmation est recalculé avec les prix présents en base ; le client ne peut pas imposer son propre prix. | — | **À tester** |
+
+### 4.3 Accès gérant
+
+| ID | US liée | Étapes | Résultat attendu | Obtenu | Statut |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R-23** | US-07 | Ouvrir `/admin` dans une session de navigateur sans authentification. | Cloudflare Access demande une authentification ; les commandes et le catalogue ne sont pas consultables. | Contrôle HTTP rapide : redirection `302` depuis `/admin`. Parcours OTP non vérifié. | **Partiel** |
+| **R-24** | US-07, RG-07 | Se connecter avec l’adresse gérant autorisée, puis ouvrir `/admin` et `/admin/menu`. | Le gérant autorisé accède à la liste des commandes et à la gestion du menu après authentification. | — | **À tester** |
+| **R-25** | US-07, RG-07 | Tenter de se connecter avec une adresse différente de l’adresse gérant autorisée. | L’utilisateur non autorisé est refusé ; les pages et données de gestion restent inaccessibles. | — | **À tester** |
+| **R-26** | US-07, RG-07 | Appeler sans session une route API gérant, par exemple `GET /api/admin/dishes`. | La requête est refusée et aucune donnée privée n’est renvoyée. | Contrôle HTTP rapide : réponse `401` et message « Connexion gérant requise. ». | **Conforme — refus sans session** |
+| **R-27** | US-07, RG-07 | Dans un environnement de recette, présenter un jeton expiré, altéré, signé par une autre équipe ou avec un mauvais AUD ; tester aussi une identité non autorisée. | Le Worker refuse chaque requête ; les fiches et commandes ne sont jamais renvoyées ni modifiées. | — | **À tester** |
+| **R-28** | US-07 | Après authentification, passer de « Commandes » à « Menu », puis revenir à « Commandes ». | Les deux sections sont accessibles et la navigation ne provoque pas de perte de session. | — | **À tester** |
+
+### 4.4 Gestion du catalogue et du stock
+
+| ID | US liée | Étapes | Résultat attendu | Obtenu | Statut |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R-29** | US-08 | Ouvrir « Menu » alors que le catalogue est vide. | L’état vide indique qu’aucun plat n’est encore enregistré et invite le gérant à en ajouter. | — | **À tester** |
+| **R-30** | US-08 | Créer une fiche valide : nom, prix, description, allergènes, option « visible au menu » et disponibilité. Enregistrer puis recharger. | La fiche est créée et persiste dans le catalogue. Si elle est publiée, elle apparaît au menu public. | — | **À tester** |
+| **R-30a** | US-08, RG-03 | Tenter de publier une fiche sans photo, description ou information explicite sur les allergènes. | La publication est bloquée ou le gérant est guidé pour compléter les informations requises avant de publier le plat. | — | **À tester** |
+| **R-31** | US-08 | Créer une fiche avec nom vide, nom de moins de 2 caractères ou de plus de 80 caractères. | La saisie invalide est bloquée côté interface ou rejetée par le serveur ; aucune fiche invalide n’est créée. | — | **À tester** |
+| **R-32** | US-08 | Saisir un prix inférieur à `0,01 €`, supérieur à `1 000 €`, non numérique ou avec des décimales. | Les montants valides sont enregistrés en centimes ; les montants invalides sont refusés et affichent un message. | — | **À tester** |
+| **R-33** | US-08 | Saisir une description ou une liste d’allergènes dépassant 300 caractères. | La limite est appliquée ; la requête invalide ne modifie pas la fiche. | — | **À tester** |
+| **R-34** | US-08 | Modifier un plat existant : nom, prix, description et allergènes, sans sélectionner de nouvelle photo. Enregistrer puis recharger. | Les champs modifiés persistent ; une photo déjà enregistrée est conservée si aucune nouvelle photo n’est fournie. | — | **À tester** |
+| **R-35** | US-08 | Ajouter successivement une image JPG, PNG puis WebP valide, de moins de `1,5 Mo`. Ouvrir l’image côté client. | Chaque format accepté s’affiche avec le bon type de contenu et sans erreur. | — | **À tester** |
+| **R-36** | US-08 | Envoyer une image vide, de plus de `1,5 Mo`, d’un format non accepté ou dont le contenu ne correspond pas au type déclaré. | Le serveur rejette l’image (`413` pour taille ou contenu vide, `415` pour type ou signature incohérente). La fiche reste utilisable. | — | **À tester** |
+| **R-37** | US-08, US-09 | Décocher « Menu du jour » pour un plat, puis recharger le menu public. | Le plat reste dans le catalogue gérant mais n’apparaît plus sur le menu client. | — | **À tester** |
+| **R-38** | US-09 | Décocher « Disponible » pour un plat encore au menu. Recharger la page publique et ouvrir sa fiche. | Le plat reste visible comme épuisé/indisponible et ne peut pas être ajouté ni commandé. | — | **À tester** |
+| **R-39** | US-08 | Supprimer une fiche et confirmer la boîte de dialogue ; recommencer puis annuler. | La confirmation supprime la fiche du catalogue et du menu ; l’annulation ne supprime rien. Les lignes historiques des commandes conservent le nom et le prix déjà enregistrés. | — | **À tester** |
+
+### 4.5 Commandes du jour
+
+| ID | US liée | Étapes | Résultat attendu | Obtenu | Statut |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R-40** | US-10 | Ouvrir « Commandes » lorsqu’aucune commande n’existe pour la date de service courante. | Un état vide indique qu’aucune commande n’est disponible. | — | **À tester** |
+| **R-41** | US-10 | Sur un environnement de recette, créer une commande client pendant un créneau ouvert tandis que la page gérant est ouverte. | La nouvelle commande apparaît automatiquement au plus tard dans les 5 secondes, avec service, heure, prénom, nom, téléphone, lignes et total. | — | **À tester** |
+| **R-42** | US-10, RG-05 | Vérifier une commande dans la liste gérant et utiliser le lien téléphonique du numéro. | Le montant à régler est indiqué en espèces ; le numéro ouvre l’action d’appel du téléphone. | — | **À tester** |
+| **R-43** | US-10 | Créer une commande de test la veille ou avec une date de recette différente, puis ouvrir la liste du jour. | Seules les commandes de la date métier courante de La Réunion apparaissent, des plus récentes aux plus anciennes. | — | **À tester** |
+| **R-44** | US-11 | Sur une commande « Reçue », cliquer « En préparation », puis « Commande prête », puis « Marquer retirée ». | Les états évoluent dans l’ordre `Reçue → En préparation → Prête → Retirée` et restent cohérents après rechargement. | — | **À tester** |
+| **R-45** | US-11 | Dans une requête de recette, tenter de sauter un statut, fournir une valeur inconnue ou modifier une commande qui n’est plus du jour. | Le serveur rejette la transition invalide ou obsolète ; le statut enregistré n’est pas corrompu. | — | **À tester** |
+| **R-46** | US-10 | Laisser la liste des commandes ouverte pendant l’arrivée d’une commande. Vérifier l’interface et les réglages du téléphone. | L’actualisation se fait automatiquement toutes les 5 secondes, sans alerte sonore, notification push ni envoi WhatsApp. | — | **À tester** |
+| **R-47** | US-10, US-11 | Comparer les commandes reçues aux fiches de commande affichées, y compris une commande avec plusieurs plats. | Chaque commande apparaît une seule fois ; les quantités, prix unitaires et total correspondent aux lignes enregistrées. | — | **À tester** |
+
+### 4.6 Sécurité et données personnelles
+
+| ID | US liée | Étapes | Résultat attendu | Obtenu | Statut |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R-48** | US-05, RG-06 | Examiner le formulaire et les données de commande créées. | Seuls prénom, nom et téléphone sont demandés au client ; aucun compte ni donnée de paiement n’est créé. | — | **À tester** |
+| **R-49** | US-05, RG-06 | Examiner panier et confirmation après commande. | Le client voit l’information de confidentialité et le délai affiché de 30 jours ; aucun statut gérant ni lien privé n’est montré. | — | **À tester** |
+| **R-50** | RG-06 | Dans une base isolée, insérer une commande artificielle de plus de 30 jours, déclencher le traitement planifié, puis vérifier commandes et lignes. | Les commandes expirées et leurs lignes sont supprimées ; les commandes récentes restent présentes. Ne pas déclencher ce cas en production. | — | **À tester** |
+| **R-51** | US-04 | Soumettre une écriture depuis une origine différente de celle du site, puis sans en-tête `Origin`. | Le serveur refuse la requête avec `403` ; aucune commande ou modification n’est enregistrée. | — | **À tester** |
+| **R-52** | US-04, US-08 | Envoyer un mauvais type de contenu, un JSON invalide ou un corps dépassant la limite prévue à une route d’écriture. | La requête est rejetée avec une erreur contrôlée (`400`, `413` ou `415`) ; aucune donnée partielle n’est créée. | — | **À tester** |
+| **R-53** | US-08 | Dans un champ de texte de recette, saisir une chaîne contenant du HTML ou du SQL (`<script>…</script>`, apostrophes, etc.), enregistrer puis afficher la fiche. | Le texte est traité comme une donnée ; aucun script ne s’exécute et aucune requête de données n’est altérée. | — | **À tester** |
+| **R-54** | US-07, RG-07 | Vérifier que les routes `GET`, `POST`, `PATCH` et `DELETE` d’administration sont protégées, pas uniquement la page HTML `/admin`. | Une session absente ou non autorisée ne peut lire ni modifier les plats et commandes par appel direct à l’API. | — | **À tester** |
+
+### 4.7 Affichage, accessibilité et compatibilité
+
+| ID | US liée | Étapes | Résultat attendu | Obtenu | Statut |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R-55** | US-01, US-07 | Tester menu, fiche, panier et interface gérant en largeur mobile `320`, `360` et `390 px`. | Pas de défilement horizontal involontaire ; texte, images, formulaires, commandes et boutons restent lisibles et utilisables au toucher. | — | **À tester** |
+| **R-56** | US-01, US-07 | Tester les mêmes parcours sur bureau `1366 × 768` et `1920 × 1080` (format 16:9). | Le contenu reste centré, les colonnes s’adaptent et aucun élément important n’est masqué ou superposé. | — | **À tester** |
+| **R-56a** | US-01, US-03, US-07 | Comparer menu, fiche plat, panier et interface gérant aux écrans et tokens de la [charte graphique](./07-charte-graphique.md). | Palette, typographie, boutons, cartes, états et espacements correspondent au design final retenu sur mobile et bureau. | — | **À tester** |
+| **R-57** | US-01, US-07 | Parcourir les fonctions au clavier : Tab, Maj+Tab, Entrée et Espace. | Les éléments interactifs sont atteignables dans un ordre logique et le focus reste visible. | — | **À tester** |
+| **R-58** | US-03, US-05, US-08 | Vérifier le nom accessible des boutons, les libellés de champs, les textes d’erreur et le texte alternatif des photos. | Chaque action et chaque champ ont un libellé compréhensible ; les messages de confirmation et d’erreur sont perceptibles sans dépendre uniquement de la couleur. | — | **À tester** |
+| **R-59** | US-01, US-07 | Réaliser les parcours principaux sur Chrome Android, Safari iOS et un navigateur bureau (Chrome, Firefox ou Edge). | Menu, commande et administration s’affichent sans erreur bloquante dans les navigateurs retenus. | — | **À tester** |
+| **R-60** | US-01, US-05 | Simuler l’indisponibilité réseau ou une réponse API en erreur pendant le chargement du menu et la validation. | Un message compréhensible s’affiche ; aucune fausse confirmation de commande n’est présentée. | — | **À tester** |
+
+## 5. Points de vigilance avant ouverture
+
+Ces points doivent être résolus ou explicitement acceptés avant d’annoncer la disponibilité du service aux clients :
+
+- **Fiche complète :** RG-03 demande nom, prix, photo, description et allergènes explicites. Le formulaire rend obligatoires le nom et le prix, mais pas la photo, la description ou les allergènes ; exécuter R-30a et corriger ou faire valider l’écart avant de publier le menu.
+- **Mise à jour du menu côté client :** le critère R-07 demande un changement visible sans rechargement sous 5 secondes. Le code client charge le menu à l’ouverture et ne met pas en place de rafraîchissement périodique de cette page ; exécuter R-07 et décider si le comportement doit être corrigé ou si un rechargement manuel est acceptable.
+- **Anti-abus :** le cadrage demande une limite contre les commandes abusives avant ouverture. Aucun mécanisme de limitation de fréquence n’est documenté dans le Worker ; ce risque doit être traité avant de diffuser le QR code au public.
+- **Environnement de recette :** aucune base ni Worker de staging distinct n’est configuré dans le dépôt. Prévoir un environnement isolé ou une fenêtre contrôlée pour les commandes de test.
+- **Authentification complète :** une requête sans session vers `/admin` a été redirigée vers Access (`302`) et une requête sans jeton vers `/api/admin/dishes` a été refusée (`401`). L’accès du gérant autorisé, le refus d’une autre adresse et la bonne lecture des données par l’interface restent à valider avec des sessions réelles.
+- **Données métier :** confirmer avec le snack les vrais noms, prix, photos, descriptions et allergènes avant toute publication. La base distante a été initialisée sans les plats fictifs du seed.
+- **Conservation des données :** le Worker possède une purge planifiée à 30 jours et le formulaire annonce ce délai. Le propriétaire doit confirmer que cette durée est acceptable et que l’information présentée aux clients est correcte.
+- **Résilience :** vérifier l’appareil de secours, l’accès réseau au snack et la procédure de prise de commande hors ligne.
+- **Hébergement gratuit :** surveiller les quotas Cloudflare ; le plan gratuit peut refuser des requêtes une fois les limites atteintes.
+
+## 6. Fonctions hors périmètre
+
+Ne pas considérer comme anomalies du MVP l’absence des fonctions écartées dans les spécifications :
+
+- compte client et connexion client ;
+- paiement par carte ou autre paiement en ligne ;
+- livraison ;
+- suivi de commande côté client, code ou lien de suivi ;
+- notifications push, SMS, son ou WhatsApp ;
+- gestion multi-établissements, statistiques de ventes ou liste noire des numéros ;
+- statut « non retirée » tant que cette évolution n’est pas spécifiée.
+
+## 7. Journal des anomalies
+
+Créer une ligne par anomalie constatée. Joindre une capture ou une vidéo si elle aide à reproduire le problème, sans données réelles de client.
+
+| ID anomalie | Cas de test | Description / étapes de reproduction | Gravité | Responsable | Statut | Référence de correction |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| — | — | — | — | — | — | — |
+
+Gravité proposée : **Bloquante** (commande ou accès privé compromis), **Majeure** (fonction MVP inutilisable), **Mineure** (contournement possible), **Cosmétique** (présentation sans perte de fonction).
+
+## 8. Décision de recette
+
+La recette est acceptée lorsque :
+
+- tous les cas **Must** applicables sont conformes ;
+- aucune anomalie bloquante ou majeure ne reste ouverte ;
+- les scénarios d’accès gérant autorisé et non autorisé sont validés ;
+- une commande complète est validée en environnement isolé, visible par le gérant et suivie jusqu’au statut « Retirée » ;
+- les vrais plats, prix, allergènes, horaires et informations de confidentialité ont été validés par le snack ;
+- les points de vigilance de la section 5 ont une décision et un responsable.
+
+| Rôle | Nom | Décision | Date | Signature / référence |
+| :--- | :--- | :--- | :--- | :--- |
+| Responsable du projet |  | Acceptée / Refusée / Avec réserves |  |  |
+| Gérant du snack |  | Acceptée / Refusée / Avec réserves |  |  |
+
+### Références
+
+- [Spécifications fonctionnelles](./04-specs-fonctionnelles.md) — user stories, règles de gestion et critères d’acceptation.
+- [Spécifications techniques](./05-specs-techniques.md) — architecture, base de données et sécurité.
+- [Charte graphique](./07-charte-graphique.md) et [maquettes](./06-maquette.md) — contrôle visuel.
+- [Guide de déploiement](./08-deploiement.md) — configuration Cloudflare, base distante et commandes.

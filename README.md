@@ -66,6 +66,7 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 | [06-maquette.md](./docs/06-maquette.md) | Parcours et écrans du MVP, lien vers l'espace Figma de l'équipe et schéma de navigation |
 | [07-charte-graphique.md](./docs/07-charte-graphique.md) | Palette crème, terracotta et turquoise, Nunito et composants du nouveau design |
 | [08-deploiement.md](./docs/08-deploiement.md) | Préparation locale, configuration Cloudflare Access/D1 et déploiement manuel |
+| [09-cahier-de-recette.md](./docs/09-cahier-de-recette.md) | Cas de recette client, gérant, sécurité, affichage et critères de mise en service |
 | [AGENTS.md](./AGENTS.md) | Règles du dépôt et convention de commits |
 
 ## 5. Maquettes
@@ -74,9 +75,9 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 - [Wireframe interactif](./prototype/wireframe.html) — structure fonctionnelle en niveaux de gris.
 - [Captures du nouveau design](./docs/assets/design-final/) — 11 écrans graphiques et 11 wireframes exportés de Figma.
 
-Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'application React/TypeScript s'appuie sur Cloudflare Workers et D1. Le Worker est en ligne ; l'administration et le menu réel restent à configurer.
+Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'application React/TypeScript s'appuie sur Cloudflare Workers et D1. Le Worker est en ligne. L'accès gérant redirige vers Cloudflare Access, mais le parcours authentifié complet reste à valider. Les vrais plats, prix, photos et allergènes doivent être configurés avant l'ouverture.
 
-**Application en ligne :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Le menu distant est vide et l'administration reste bloquée jusqu'à la configuration Cloudflare Access ; ne pas communiquer ce lien aux clients avant la mise en service.
+**Application en ligne :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Un contrôle rapide a confirmé une redirection Cloudflare Access depuis `/admin` et un refus `401` de l'API gérant sans jeton. Le parcours du gérant connecté et la recette complète restent à valider. Les vrais plats, prix, photos et allergènes doivent être configurés avant d'annoncer le service aux clients.
 
 ## 6. Démarrage local
 

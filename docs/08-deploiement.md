@@ -1,7 +1,7 @@
 # Déploiement — Snack Ti Payet
 
 > [!NOTE]
-> Le compte Cloudflare est connecté, D1 est créée en juridiction UE et son schéma est appliqué. Le Worker est déployé sur [`snack-ti-payet.snack-ti-payet.workers.dev`](https://snack-ti-payet.snack-ti-payet.workers.dev). Il reste à protéger l'administration par Cloudflare Access et à configurer l'e-mail du gérant ; l'API admin répond 503 tant que ces valeurs sont absentes.
+> D1 est créée en juridiction UE et son schéma est appliqué. Le Worker est déployé sur [`snack-ti-payet.snack-ti-payet.workers.dev`](https://snack-ti-payet.snack-ti-payet.workers.dev). Dans le compte utilisé pour le déploiement, les secrets Cloudflare Access sont configurés. Un contrôle sans session a observé une redirection `302` depuis `/admin` et un refus `401` de `/api/admin/dishes`. Le parcours gérant authentifié et la recette fonctionnelle complète restent à valider.
 
 ## Sommaire
 
@@ -61,7 +61,7 @@ Ne pas exécuter `npm run db:seed:local` contre la base distante. Les plats d'ex
 
 ## 3. Protéger l'espace gérant
 
-Dans Cloudflare Zero Trust, créer une application Access auto-hébergée pour l'hôte `snack-ti-payet.snack-ti-payet.workers.dev` et une politique autorisant uniquement l'adresse e-mail du gérant. Protéger ces chemins :
+Dans Cloudflare Zero Trust, l'application Access auto-hébergée de l'hôte `snack-ti-payet.snack-ti-payet.workers.dev` doit être associée à une politique autorisant uniquement l'adresse e-mail du gérant. Protéger ces chemins :
 
 | Chemin | Accès |
 | :--- | :--- |
@@ -72,9 +72,9 @@ Utiliser l'authentification OTP par e-mail si aucun fournisseur d'identité n'es
 
 | Variable | Valeur |
 | :--- | :--- |
-| `ACCESS_TEAM_DOMAIN` | URL HTTPS de l'équipe, par exemple `https://mon-equipe.cloudflareaccess.com`. |
-| `ACCESS_AUD` | Audience de l'application Access. |
-| `ADMIN_EMAIL` | Adresse e-mail exacte autorisée pour le gérant. |
+| `ACCESS_TEAM_DOMAIN` | URL HTTPS de l'équipe, par exemple `https://mon-equipe.cloudflareaccess.com`. Configurée dans le Worker du compte de déploiement actuel. |
+| `ACCESS_AUD` | Audience de l'application Access. Configurée dans le Worker du compte de déploiement actuel. |
+| `ADMIN_EMAIL` | Adresse e-mail exacte autorisée pour le gérant. Conservée comme secret Worker et non versionnée. |
 
 ```powershell
 npx wrangler secret put ACCESS_TEAM_DOMAIN
@@ -82,7 +82,7 @@ npx wrangler secret put ACCESS_AUD
 npx wrangler secret put ADMIN_EMAIL
 ```
 
-Chaque commande demande la valeur dans le terminal. Les secrets sont conservés sur Cloudflare et ne sont pas ajoutés à Git.
+Pour un nouveau compte ou un remplacement de secret, chaque commande demande la valeur dans le terminal. Les secrets sont conservés sur Cloudflare et ne sont pas ajoutés à Git.
 
 Le Worker vérifie la signature et les claims du JWT Access en plus de la règle de chemin. Ne rendez jamais les API `/api/admin/*` accessibles sans cette protection.
 
@@ -90,7 +90,7 @@ Le Worker vérifie la signature et les claims du JWT Access en plus de la règle
 
 1. Revoir l'identifiant D1 dans les deux configurations et les valeurs Access.
 2. Lancer `npm run deploy` depuis la branche voulue ; le script construit puis déploie le bundle Wrangler.
-3. Ouvrir l'URL `https://snack-ti-payet.snack-ti-payet.workers.dev` et vérifier menu, commande, refus hors horaires et accès gérant.
+3. Ouvrir l'URL `https://snack-ti-payet.snack-ti-payet.workers.dev` et exécuter le [cahier de recette](./09-cahier-de-recette.md) : menu, commande, refus hors horaires, accès gérant autorisé et refus d'une adresse non autorisée.
 4. Ajouter les vraies fiches depuis `/admin/menu`, puis contrôler le flux sur `/admin`.
 
 Le dépôt ne configure pas de déploiement automatique GitHub. Un push Git ne republie donc pas le site ; le déploiement est une commande manuelle. Le sous-domaine `workers.dev` ne nécessite pas d'achat de domaine.
