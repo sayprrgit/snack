@@ -1,7 +1,7 @@
 # Spécifications techniques — Snack Ti Payet
 
 > [!NOTE]
-> La production est en ligne sur le sous-domaine gratuit Cloudflare et sa base D1 en juridiction UE est initialisée. Cloudflare Access protège l'espace gérant de production ; son parcours authentifié reste à valider. Un Worker et une base D1 séparés sont provisionnés pour la démo, encore vide et sans accès gérant configuré.
+> La production est en ligne sur le sous-domaine gratuit Cloudflare et sa base D1 en juridiction UE est initialisée. Cloudflare Access protège l'espace gérant de production ; son parcours authentifié reste à valider. La démo a son propre Worker, sa base D1 et trois plats fictifs ; son espace gérant n'est pas encore associé à Cloudflare Access.
 
 ## Sommaire
 
@@ -75,7 +75,7 @@ Les chemins d'administration doivent être protégés par Access. Le Worker vér
 
 L'API recalcule les prix depuis D1, vérifie la disponibilité et les horaires à l'heure de La Réunion avant d'accepter une commande. Les statuts « reçue », « en préparation », « prête » et « retirée » ne sont visibles que par le gérant. Les photos sont limitées à 1,5 Mo pour rester sous la limite pratique d'une ligne D1 ; elles sont servies publiquement uniquement parce qu'elles illustrent le menu public.
 
-Le jeu d'exemple dans `db/seed.sql` est fictif et réservé à la base locale. La base distante doit démarrer sans plats : les prix, allergènes et disponibilités réels sont à fournir par le snack.
+Le jeu d'exemple dans `db/seed.sql` est fictif et réservé à l'aperçu local et à la base distante de démo. Ne jamais le charger sur la base de production ; les prix, allergènes et disponibilités réels sont à fournir par le snack.
 
 ## 5. Sécurité et données personnelles
 

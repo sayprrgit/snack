@@ -1,4 +1,4 @@
--- Données fictives réservées à l'aperçu local. Ne pas exécuter sur la base de production.
+-- Données fictives réservées à l'aperçu local et à la base démo dédiée. Ne jamais exécuter en production.
 INSERT INTO dishes (id, name, description, allergens, price_cents, photo_path, is_on_menu, is_available)
 VALUES
   ('cari-poulet', 'Cari poulet', 'Poulet mijoté aux épices, servi avec riz et grains créoles.', 'Composition à confirmer avec le snack.', 850, '/menu/cari-poulet.png', 1, 1),

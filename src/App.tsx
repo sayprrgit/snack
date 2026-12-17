@@ -52,9 +52,11 @@ function Brand({ admin = false }: { admin?: boolean }) {
 }
 
 function Header({ admin = false, children }: { admin?: boolean; children?: React.ReactNode }) {
+  const isDemo = window.location.hostname.startsWith("snack-ti-payet-demo.");
   return (
     <>
       <div className="top-pattern" aria-hidden="true" />
+      {isDemo && <aside className="demo-banner" role="note"><strong>Démo — données fictives.</strong> Utilisez des coordonnées de test ; les commandes d’essai ne seront pas préparées par le snack.</aside>}
       <header className={`app-header${admin ? " app-header-admin" : ""}`}>
         <Brand admin={admin} />
         {children ?? <span className="brand-chip">Snack péi</span>}

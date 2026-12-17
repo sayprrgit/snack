@@ -36,6 +36,8 @@ button:disabled { cursor: not-allowed; }
 
 .app-shell { min-height: 100vh; padding-bottom: 24px; }
 .top-pattern { height: 6px; background: repeating-linear-gradient(45deg, #ead1b9 0 1px, #f8efe5 1px 10px); }
+.demo-banner { padding: 10px max(20px, calc((100vw - 1180px) / 2)); border-bottom: 1px solid #e8cda7; background: #fff2dd; color: #755e3f; font-size: 12px; line-height: 1.45; text-align: center; }
+.demo-banner strong { margin-right: 4px; }
 .app-header { position: relative; z-index: 2; display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 14px; padding: 14px max(20px, calc((100vw - 1180px) / 2)); border-bottom: 1px solid #efe6dc; background: #fff; }
 .brand { display: inline-flex; min-width: 0; align-items: center; gap: 12px; font-size: 21px; font-weight: 1000; letter-spacing: -.035em; }
 .brand-mark { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--terracotta); color: white; box-shadow: 0 5px 12px rgb(43 29 22 / 12%); }
@@ -218,6 +220,7 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--teal); }
 }
 
 @media (max-width: 480px) {
+  .demo-banner { padding: 9px 16px; font-size: 11px; }
   .app-header { min-height: 74px; padding: 10px 20px; }
   .brand { gap: 10px; font-size: 18px; }
   .brand-mark { width: 42px; height: 42px; }

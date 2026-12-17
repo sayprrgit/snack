@@ -34,6 +34,7 @@ Commandes utiles :
 | `npm run build` | Vérifie les types et construit le Worker et les fichiers statiques. |
 | `npm run db:local` | Applique les migrations à la base locale persistée dans `.cloudflare/state`. |
 | `npm run db:seed:local` | Insère les plats de démonstration dans la base locale. |
+| `npm run db:seed:demo` | Insère les plats fictifs dans la base D1 réservée à la démo. |
 | `npm run db:remote` | Applique les migrations à la base distante ; nécessite la connexion Cloudflare. |
 | `npm run deploy` | Construit puis déploie sur Cloudflare ; à lancer explicitement après configuration. |
 
@@ -71,7 +72,9 @@ La démo utilise des ressources isolées de la production :
 | Base D1 | `ti-payet-demo-db` (`2d45f223-e48a-4e3e-bc34-035d31ae4142`) |
 | Configuration Wrangler | `deployment/wrangler.demo.jsonc` |
 
-Le schéma a été appliqué à la base de démo. Elle ne contient pas encore de plats. L'espace gérant de cette URL n'est pas encore associé à Cloudflare Access ; ses API répondent sans accès gérant configuré. Ne partagez pas cette URL comme démo finalisée avant d'avoir chargé les données fictives, ajouté la mention « Démo » et protégé l'accès gérant.
+Le schéma et trois plats fictifs ont été chargés dans la base de démo. Le site affiche un avertissement « Démo ». L'espace gérant de cette URL n'est pas encore associé à Cloudflare Access ; les API gérant restent bloquées sans configuration. Le parcours client peut être essayé pendant les créneaux de commande, avec des coordonnées de test. Les essais ne seront pas préparés par le snack.
+
+Pour réinitialiser les trois fiches démo sans toucher à la production, exécuter `npm run db:seed:demo`. La commande est idempotente et ne supprime pas les commandes passées dans la base démo.
 
 Déploiement manuel de cet environnement après le build :
 
