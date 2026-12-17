@@ -3,7 +3,7 @@
 > [!NOTE]
 > Cahier de recette du MVP de commande par QR code. Il reprend le format d’un cas de test par critère d’acceptation : **ID, US liée, étapes, résultat attendu, obtenu et statut**. Les cas non encore exécutés restent marqués **À tester**.
 
-**Version :** 1.0 · **Rédigé le :** 17 décembre 2026 · **Application cible :** `snack-ti-payet.snack-ti-payet.workers.dev`
+**Version :** 1.1 · **Rédigé le :** 17 décembre 2026 · **Environnement de recette :** [démo Ti Payet Food](https://snack-ti-payet-demo.snack-ti-payet.workers.dev)
 
 **Tableau Excel de suivi :** [Télécharger le classeur de recette](../outputs/51527c84-73a4-4fa9-b712-5c4ce9b3b367/cahier-de-recette-ti-payet.xlsx)
 
@@ -46,8 +46,8 @@ Les horaires de commande sont évalués à l’heure de **La Réunion** : servic
 | Environnement | Usage recommandé | Précaution |
 | :--- | :--- | :--- |
 | **Local** | Vérifier les écrans, le catalogue, les commandes et les validations avec la base locale et les données fictives. | L’espace gérant local contourne Cloudflare Access pour le développement : il ne permet pas de valider l’authentification de production. |
-| **Cloudflare déployé** | Vérifier le Worker, D1 et Cloudflare Access. URL : [snack-ti-payet.snack-ti-payet.workers.dev](https://snack-ti-payet.snack-ti-payet.workers.dev). | La base distante ne doit pas recevoir de données fictives non identifiées. Ne pas effectuer de commande de recette pendant le service avec de vrais clients. |
-| **Recette isolée** | Environnement préférable pour les tests qui créent, modifient ou suppriment des plats et commandes. | Aucun environnement Cloudflare séparé n’est documenté dans le dépôt à la date de rédaction. À défaut, planifier une recette contrôlée et supprimer les données de test. |
+| **Production** | Site public : [snack-ti-payet.snack-ti-payet.workers.dev](https://snack-ti-payet.snack-ti-payet.workers.dev). | Ne pas y exécuter de tests qui créent ou modifient des données. Sa base reste distincte de celle de la démo. |
+| **Démo / recette isolée** | Worker : [snack-ti-payet-demo.snack-ti-payet.workers.dev](https://snack-ti-payet-demo.snack-ti-payet.workers.dev). Base D1 dédiée : `ti-payet-demo-db`. | Utiliser uniquement des coordonnées fictives. Les données de cette base n’affectent pas la production. L’accès gérant est protégé par Cloudflare Access. |
 
 Pour préparer le développement local :
 
@@ -58,7 +58,7 @@ npm run db:seed:local
 npm run dev
 ```
 
-Le seed contient des données de démonstration ; il est réservé à la base locale. **Ne pas appliquer ce seed à D1 distante.** Les contrôles d’authentification et de déploiement doivent être réalisés sur Cloudflare avec une session de test autorisée et, si possible, une adresse non autorisée.
+Le seed local est réservé à la base locale. Pour initialiser les plats fictifs de l’environnement démo, utiliser `npm run db:seed:demo`. **Ne jamais appliquer le seed à la base de production.** Les contrôles d’authentification se font avec une session de test autorisée et, si possible, une identité non autorisée.
 
 ### Données nécessaires
 
@@ -84,10 +84,10 @@ Pour tester les horaires, exécuter les cas aux heures indiquées selon le fusea
 
 | Campagne | Valeur |
 | :--- | :--- |
-| Date d’exécution | À renseigner |
-| Environnement et URL | À renseigner |
-| Navigateur / appareil | À renseigner |
-| Testeur | À renseigner |
+| Date d’exécution | 17 décembre 2026 |
+| Environnement et URL | Démo isolée — `https://snack-ti-payet-demo.snack-ti-payet.workers.dev` |
+| Navigateur / appareil | Chrome via navigateur de test ; vérifications HTTP/API depuis le poste de développement |
+| Testeur | Codex — campagne automatisée et vérification visuelle du menu public |
 
 | Statut | Signification |
 | :--- | :--- |
@@ -98,7 +98,7 @@ Pour tester les horaires, exécuter les cas aux heures indiquées selon le fusea
 | **Bloqué** | Le cas ne peut pas être exécuté à cause d’un prérequis ou d’un défaut. |
 | **Non applicable** | Le cas ne concerne pas la version ou l’environnement évalué ; justifier ce statut. |
 
-Les contrôles HTTP rapides déjà réalisés après le déploiement sont renseignés dans les cas correspondants. Ils ne remplacent pas la recette fonctionnelle complète.
+La campagne du 17 décembre couvre les contrôles HTTP/API en lecture seule ou avec des requêtes invalides sans écriture, ainsi qu’une vérification visuelle du menu public. Le script automatisé de disponibilité a réussi ses **6 contrôles sur 6**. Sur les **62 cas** de ce cahier, **18** ont un résultat consigné : 4 conformes, 11 partiels, 1 non conforme et 2 bloqués ; **44 restent à tester**. Le service était fermé au moment des essais : aucune commande valide n’a été créée. Les parcours complets d’administration, de commande et les vérifications multi-appareils restent à exécuter.
 
 ## 4. Cas de recette
 
@@ -106,13 +106,13 @@ Les contrôles HTTP rapides déjà réalisés après le déploiement sont rensei
 
 | ID | US liée | Étapes | Résultat attendu | Obtenu | Statut |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **R-01** | US-01 | Ouvrir l’URL publique ou scanner le QR code depuis un téléphone. | Le site s’ouvre dans le navigateur, sans installation ni création de compte. | Contrôle HTTP rapide : réponse `200`. Affichage et QR code non vérifiés. | **Partiel** |
-| **R-02** | US-01, US-02 | Préparer plusieurs plats : certains publiés, un non publié. Ouvrir ou recharger le menu public. | Seuls les plats activés pour le menu du jour sont présentés ; chaque plat publié affiche ses informations disponibles. | — | **À tester** |
-| **R-03** | US-03 | Ouvrir les détails d’un plat avec photo, description, prix et allergènes renseignés. | La fiche affiche le nom, la photo, la description, le prix en euros et les allergènes de ce plat. | — | **À tester** |
-| **R-04** | US-03 | Ouvrir la fiche d’un plat dont le champ allergènes est vide. | Une indication signale que la composition doit être confirmée auprès du snack ; aucune liste d’allergènes n’est inventée. | — | **À tester** |
-| **R-05** | US-02, US-09 | Ouvrir le menu avec un plat publié mais marqué épuisé. | Le plat reste visible avec un état « Épuisé » ou « Indisponible » et son bouton d’ajout est désactivé. | — | **À tester** |
-| **R-06** | US-01, US-02 | Ouvrir le menu lorsque aucun plat n’est publié. | Un état vide compréhensible s’affiche ; aucun ajout au panier n’est possible. | — | **À tester** |
-| **R-07** | US-02, US-09 | Laisser la page client ouverte. Depuis le compte gérant, marquer un plat épuisé puis observer la page client pendant 5 secondes sans la recharger. | Le statut devient indisponible en moins de 5 secondes, conformément au critère d’acceptation. | — | **À tester** |
+| **R-01** | US-01 | Ouvrir l’URL publique ou scanner le QR code depuis un téléphone. | Le site s’ouvre dans le navigateur, sans installation ni création de compte. | Page d’accueil de la démo chargée en HTTP `200` et menu public affiché dans le navigateur de test. Scan du QR code sur téléphone non vérifié. | **Partiel** |
+| **R-02** | US-01, US-02 | Préparer plusieurs plats : certains publiés, un non publié. Ouvrir ou recharger le menu public. | Seuls les plats activés pour le menu du jour sont présentés ; chaque plat publié affiche ses informations disponibles. | API et menu public présentent les 3 plats fictifs publiés de la démo. Aucun plat non publié n’est présent dans le jeu de recette ; ce filtre n’est donc pas vérifié. | **Partiel** |
+| **R-03** | US-03 | Ouvrir les détails d’un plat avec photo, description, prix et allergènes renseignés. | La fiche affiche le nom, la photo, la description, le prix en euros et les allergènes de ce plat. | Les 3 fiches de menu et leurs informations sont retournées par l’API ; l’image du Cari poulet répond en HTTP `200`. L’ouverture de la vue détaillée n’a pas été vérifiée. | **Partiel** |
+| **R-04** | US-03 | Ouvrir la fiche d’un plat dont le champ allergènes est vide. | Une indication signale que la composition doit être confirmée auprès du snack ; aucune liste d’allergènes n’est inventée. | Bloqué : aucun plat de démonstration avec champ allergènes vide n’est disponible. | **Bloqué** |
+| **R-05** | US-02, US-09 | Ouvrir le menu avec un plat publié mais marqué épuisé. | Le plat reste visible avec un état « Épuisé » ou « Indisponible » et son bouton d’ajout est désactivé. | Sur le menu public, « Cari cabri » est affiché comme épuisé et son bouton d’ajout est désactivé. | **Conforme** |
+| **R-06** | US-01, US-02 | Ouvrir le menu lorsque aucun plat n’est publié. | Un état vide compréhensible s’affiche ; aucun ajout au panier n’est possible. | Bloqué : la démo contient 3 plats publiés ; le scénario sans plat exige un jeu de données distinct. | **Bloqué** |
+| **R-07** | US-02, US-09 | Laisser la page client ouverte. Depuis le compte gérant, marquer un plat épuisé puis observer la page client pendant 5 secondes sans la recharger. | Le statut devient indisponible en moins de 5 secondes, conformément au critère d’acceptation. | Non conforme à l’inspection du code : le menu client est chargé à l’ouverture, sans rafraîchissement périodique. Il faut recharger la page pour voir un changement de disponibilité. | **Non conforme** |
 | **R-08** | US-02, US-09 | Après avoir changé la disponibilité, recharger le menu public et tenter d’ajouter le plat épuisé. | Le menu présente la disponibilité courante et empêche l’ajout. | — | **À tester** |
 
 ### 4.2 Panier et commandes client
@@ -122,26 +122,26 @@ Les contrôles HTTP rapides déjà réalisés après le déploiement sont rensei
 | **R-09** | US-04 | À `9 h`, composer un panier et valider une commande de service midi. | La commande est acceptée ; le service est « midi » et le retrait annoncé est `12 h–14 h`. | — | **À tester** |
 | **R-10** | US-04 | À `16 h`, composer un panier et valider une commande de service soir. | La commande est acceptée ; le service est « soir » et le retrait annoncé est `16 h–21 h`. | — | **À tester** |
 | **R-11** | US-04 | Vérifier les limites aux horaires serveur : `8 h 59`, `9 h`, `10 h 59`, `11 h`, `15 h 59`, `16 h`, `18 h 59` et `19 h`. | Acceptation à `9 h`, `10 h 59`, `16 h` et `18 h 59`. Refus à `8 h 59`, `11 h`, `15 h 59` et `19 h`. | — | **À tester** |
-| **R-12** | US-04 | En dehors des deux créneaux, ouvrir le menu puis le panier. | Les horaires de commande fermée sont visibles et le bouton de validation est désactivé ; l’API refuse également une tentative directe. | — | **À tester** |
+| **R-12** | US-04 | En dehors des deux créneaux, ouvrir le menu puis le panier. | Les horaires de commande fermée sont visibles et le bouton de validation est désactivé ; l’API refuse également une tentative directe. | Le menu public indique que le service est fermé ; une tentative API de commande valide hors créneau retourne `409`. L’état du bouton dans le panier n’a pas été vérifié. | **Partiel** |
 | **R-13** | US-04 | Ajouter deux plats avec plusieurs portions. Vérifier les lignes, modifier les quantités, puis retirer entièrement un plat. | Les quantités, sous-totaux et total sont recalculés correctement ; une quantité ramenée à zéro retire le plat du panier. | — | **À tester** |
-| **R-14** | US-04 | Ajouter plusieurs portions d’un plat jusqu’à `10`, puis tenter d’en ajouter une de plus. | La quantité ne dépasse jamais `10` par plat ; la validation serveur refuse aussi une quantité invalide ou supérieure à la limite. | — | **À tester** |
+| **R-14** | US-04 | Ajouter plusieurs portions d’un plat jusqu’à `10`, puis tenter d’en ajouter une de plus. | La quantité ne dépasse jamais `10` par plat ; la validation serveur refuse aussi une quantité invalide ou supérieure à la limite. | La validation serveur rejette une quantité de `11` avec HTTP `400`. La limite dans l’interface n’a pas été testée. | **Partiel** |
 | **R-15** | US-04, US-05 | Tenter de valider avec le prénom, le nom, puis le téléphone manquant, un champ à la fois. | Le navigateur empêche la soumission et signale les champs obligatoires. Aucun enregistrement n’est créé. | — | **À tester** |
-| **R-16** | US-05 | Envoyer une commande avec un téléphone contenant moins de 8 ou plus de 15 chiffres (via l’interface et, si besoin, l’API de recette). | Le serveur rejette le numéro invalide avec un message compréhensible ; aucune commande n’est créée. | — | **À tester** |
+| **R-16** | US-05 | Envoyer une commande avec un téléphone contenant moins de 8 ou plus de 15 chiffres (via l’interface et, si besoin, l’API de recette). | Le serveur rejette le numéro invalide avec un message compréhensible ; aucune commande n’est créée. | Un numéro invalide envoyé à l’API est rejeté avec HTTP `400`. Le message affiché dans le formulaire n’a pas été vérifié. | **Partiel** |
 | **R-17** | US-05 | Valider un panier valide avec coordonnées fictives dans un créneau ouvert. | Une confirmation indique que la commande a été transmise, récapitule les plats et le total serveur, le service et le retrait. | — | **À tester** |
-| **R-18** | US-05, RG-05 | Examiner le formulaire, le panier et la confirmation de la commande valide. | Le paiement est annoncé en espèces au retrait ; aucun champ ou parcours de paiement en ligne n’est présenté. | — | **À tester** |
+| **R-18** | US-05, RG-05 | Examiner le formulaire, le panier et la confirmation de la commande valide. | Le paiement est annoncé en espèces au retrait ; aucun champ ou parcours de paiement en ligne n’est présenté. | Le menu public annonce un paiement en espèces au retrait. Le formulaire de commande et sa confirmation n’ont pas été parcourus. | **Partiel** |
 | **R-19** | US-05, US-06 | Après validation, examiner la confirmation et les liens accessibles au client. | Aucun compte, code de suivi, page de suivi ni statut interne de préparation n’est exposé au client. | — | **À tester** |
 | **R-20** | US-04, US-09 | Ajouter un plat au panier, puis le marquer indisponible depuis le gérant avant de valider. | La validation serveur est refusée ; le client reçoit un message clair et le menu peut être rechargé. Aucun ordre incomplet n’est conservé. | — | **À tester** |
-| **R-21** | US-04 | Envoyer une requête de commande dont le service déclaré ne correspond pas au créneau serveur, ou tenter de commander hors créneau. | L’API refuse la demande avec un conflit de commande fermée ; aucun enregistrement n’est créé. | — | **À tester** |
+| **R-21** | US-04 | Envoyer une requête de commande dont le service déclaré ne correspond pas au créneau serveur, ou tenter de commander hors créneau. | L’API refuse la demande avec un conflit de commande fermée ; aucun enregistrement n’est créé. | Tentative API avec données fictives alors que le service était fermé : HTTP `409`. D1 reste à 0 commande et 0 ligne de commande. | **Conforme** |
 | **R-22** | US-05 | Comparer le total présenté avant validation au total retourné par le serveur pour les mêmes plats et quantités. | Le montant de confirmation est recalculé avec les prix présents en base ; le client ne peut pas imposer son propre prix. | — | **À tester** |
 
 ### 4.3 Accès gérant
 
 | ID | US liée | Étapes | Résultat attendu | Obtenu | Statut |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **R-23** | US-07 | Ouvrir `/admin` sans authentification, puis s'authentifier avec Google autorisé. | Cloudflare Access demande une authentification ; après connexion, commandes et catalogue sont accessibles au gérant. | Contrôle HTTP rapide : redirection `302` depuis `/admin`. Connexion Google non vérifiée. | **Partiel** |
+| **R-23** | US-07 | Ouvrir `/admin` sans authentification, puis s'authentifier avec Google autorisé. | Cloudflare Access demande une authentification ; après connexion, commandes et catalogue sont accessibles au gérant. | Sans session, `/admin` redirige vers Cloudflare Access (HTTP `302`). Le gérant confirme qu’il peut se connecter via Google ; l’accès aux commandes et au catalogue après connexion n’a pas été observé dans cette campagne. | **Partiel** |
 | **R-24** | US-07, RG-07 | Se connecter avec l’adresse gérant autorisée, puis ouvrir `/admin` et `/admin/menu`. | Le gérant autorisé accède à la liste des commandes et à la gestion du menu après authentification. | — | **À tester** |
 | **R-25** | US-07, RG-07 | Tenter de se connecter avec une adresse différente de l’adresse gérant autorisée. | L’utilisateur non autorisé est refusé ; les pages et données de gestion restent inaccessibles. | — | **À tester** |
-| **R-26** | US-07, RG-07 | Appeler sans session une route API gérant, par exemple `GET /api/admin/dishes`. | La requête est refusée et aucune donnée privée n’est renvoyée. | Contrôle HTTP rapide : redirection `302` vers Cloudflare Access. | **Conforme** |
+| **R-26** | US-07, RG-07 | Appeler sans session une route API gérant, par exemple `GET /api/admin/dishes`. | La requête est refusée et aucune donnée privée n’est renvoyée. | Sans session, `/api/admin/dishes` et `/api/admin/orders` redirigent vers Cloudflare Access (HTTP `302`) ; aucune donnée privée n’est retournée. | **Conforme** |
 | **R-27** | US-07, RG-07 | Dans un environnement de recette, présenter un jeton expiré, altéré, signé par une autre équipe ou avec un mauvais AUD ; tester aussi une identité non autorisée. | Le Worker refuse chaque requête ; les fiches et commandes ne sont jamais renvoyées ni modifiées. | — | **À tester** |
 | **R-28** | US-07 | Après authentification, passer de « Commandes » à « Menu », puis revenir à « Commandes ». | Les deux sections sont accessibles et la navigation ne provoque pas de perte de session. | — | **À tester** |
 
@@ -166,7 +166,7 @@ Les contrôles HTTP rapides déjà réalisés après le déploiement sont rensei
 
 | ID | US liée | Étapes | Résultat attendu | Obtenu | Statut |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **R-40** | US-10 | Ouvrir « Commandes » lorsqu’aucune commande n’existe pour la date de service courante. | Un état vide indique qu’aucune commande n’est disponible. | — | **À tester** |
+| **R-40** | US-10 | Ouvrir « Commandes » lorsqu’aucune commande n’existe pour la date de service courante. | Un état vide indique qu’aucune commande n’est disponible. | Contrôle D1 en lecture seule : 0 commande et 0 ligne dans la base démo. L’état vide de l’interface gérant n’a pas été vérifié. | **Partiel** |
 | **R-41** | US-10 | Sur un environnement de recette, créer une commande client pendant un créneau ouvert tandis que la page gérant est ouverte. | La nouvelle commande apparaît automatiquement au plus tard dans les 5 secondes, avec service, heure, prénom, nom, téléphone, lignes et total. | — | **À tester** |
 | **R-42** | US-10, RG-05 | Vérifier une commande dans la liste gérant et utiliser le lien téléphonique du numéro. | Le montant à régler est indiqué en espèces ; le numéro ouvre l’action d’appel du téléphone. | — | **À tester** |
 | **R-43** | US-10 | Créer une commande de test la veille ou avec une date de recette différente, puis ouvrir la liste du jour. | Seules les commandes de la date métier courante de La Réunion apparaissent, des plus récentes aux plus anciennes. | — | **À tester** |
@@ -182,10 +182,10 @@ Les contrôles HTTP rapides déjà réalisés après le déploiement sont rensei
 | **R-48** | US-05, RG-06 | Examiner le formulaire et les données de commande créées. | Seuls prénom, nom et téléphone sont demandés au client ; aucun compte ni donnée de paiement n’est créé. | — | **À tester** |
 | **R-49** | US-05, RG-06 | Examiner panier et confirmation après commande. | Le client voit l’information de confidentialité et le délai affiché de 30 jours ; aucun statut gérant ni lien privé n’est montré. | — | **À tester** |
 | **R-50** | RG-06 | Dans une base isolée, insérer une commande artificielle de plus de 30 jours, déclencher le traitement planifié, puis vérifier commandes et lignes. | Les commandes expirées et leurs lignes sont supprimées ; les commandes récentes restent présentes. Ne pas déclencher ce cas en production. | — | **À tester** |
-| **R-51** | US-04 | Soumettre une écriture depuis une origine différente de celle du site, puis sans en-tête `Origin`. | Le serveur refuse la requête avec `403` ; aucune commande ou modification n’est enregistrée. | — | **À tester** |
-| **R-52** | US-04, US-08 | Envoyer un mauvais type de contenu, un JSON invalide ou un corps dépassant la limite prévue à une route d’écriture. | La requête est rejetée avec une erreur contrôlée (`400`, `413` ou `415`) ; aucune donnée partielle n’est créée. | — | **À tester** |
+| **R-51** | US-04 | Soumettre une écriture depuis une origine différente de celle du site, puis sans en-tête `Origin`. | Le serveur refuse la requête avec `403` ; aucune commande ou modification n’est enregistrée. | Une origine incorrecte est rejetée avec HTTP `403`. Le cas sans en-tête `Origin` n’a pas été vérifié. | **Partiel** |
+| **R-52** | US-04, US-08 | Envoyer un mauvais type de contenu, un JSON invalide ou un corps dépassant la limite prévue à une route d’écriture. | La requête est rejetée avec une erreur contrôlée (`400`, `413` ou `415`) ; aucune donnée partielle n’est créée. | Sur la démo : type de contenu incorrect `415`, JSON mal formé `400`, corps trop volumineux `413`. Aucun enregistrement de commande n’a été créé. | **Conforme** |
 | **R-53** | US-08 | Dans un champ de texte de recette, saisir une chaîne contenant du HTML ou du SQL (`<script>…</script>`, apostrophes, etc.), enregistrer puis afficher la fiche. | Le texte est traité comme une donnée ; aucun script ne s’exécute et aucune requête de données n’est altérée. | — | **À tester** |
-| **R-54** | US-07, RG-07 | Vérifier que les routes `GET`, `POST`, `PATCH` et `DELETE` d’administration sont protégées, pas uniquement la page HTML `/admin`. | Une session absente ou non autorisée ne peut lire ni modifier les plats et commandes par appel direct à l’API. | — | **À tester** |
+| **R-54** | US-07, RG-07 | Vérifier que les routes `GET`, `POST`, `PATCH` et `DELETE` d’administration sont protégées, pas uniquement la page HTML `/admin`. | Une session absente ou non autorisée ne peut lire ni modifier les plats et commandes par appel direct à l’API. | Les routes de lecture des plats et commandes gérant redirigent sans session vers Access (HTTP `302`). Les méthodes d’écriture n’ont pas été testées. | **Partiel** |
 
 ### 4.7 Affichage, accessibilité et compatibilité
 
@@ -204,11 +204,11 @@ Les contrôles HTTP rapides déjà réalisés après le déploiement sont rensei
 Ces points doivent être résolus ou explicitement acceptés avant d’annoncer la disponibilité du service aux clients :
 
 - **Fiche complète :** RG-03 demande nom, prix, photo, description et allergènes explicites. Le formulaire rend obligatoires le nom et le prix, mais pas la photo, la description ou les allergènes ; exécuter R-30a et corriger ou faire valider l’écart avant de publier le menu.
-- **Mise à jour du menu côté client :** le critère R-07 demande un changement visible sans rechargement sous 5 secondes. Le code client charge le menu à l’ouverture et ne met pas en place de rafraîchissement périodique de cette page ; exécuter R-07 et décider si le comportement doit être corrigé ou si un rechargement manuel est acceptable.
+- **Mise à jour du menu côté client — anomalie R-07 :** la campagne a confirmé par inspection du code que le menu client n’est chargé qu’à l’ouverture et n’est pas rafraîchi périodiquement. Le critère de mise à jour sous 5 secondes n’est pas satisfait ; le serveur revalide toutefois le stock lors d’une commande. Corriger le rafraîchissement ou faire évoluer le critère avant l’ouverture.
 - **Anti-abus :** le cadrage demande une limite contre les commandes abusives avant ouverture. Aucun mécanisme de limitation de fréquence n’est documenté dans le Worker ; ce risque doit être traité avant de diffuser le QR code au public.
-- **Environnement de recette :** aucune base ni Worker de staging distinct n’est configuré dans le dépôt. Prévoir un environnement isolé ou une fenêtre contrôlée pour les commandes de test.
-- **Authentification complète :** une requête sans session vers `/admin` a été redirigée vers Access (`302`) et une requête sans jeton vers `/api/admin/dishes` a été refusée (`401`). L’accès du gérant autorisé, le refus d’une autre adresse et la bonne lecture des données par l’interface restent à valider avec des sessions réelles.
-- **Données métier :** confirmer avec le snack les vrais noms, prix, photos, descriptions et allergènes avant toute publication. La base distante a été initialisée sans les plats fictifs du seed.
+- **Environnement de recette :** la démo dispose d’un Worker et d’une base D1 isolés de la production. Utiliser uniquement cet environnement pour les essais persistants et vérifier la cible avant toute commande.
+- **Authentification complète :** les pages et API gérant redirigent sans session vers Cloudflare Access (`302`). Le gérant confirme la connexion Google. L’accès authentifié aux commandes et au catalogue, ainsi que le refus d’une identité non autorisée, restent à vérifier dans une session gérant.
+- **Données métier :** confirmer avec le snack les vrais noms, prix, photos, descriptions et allergènes avant toute publication. Les plats fictifs se trouvent uniquement dans la base de démo ; la production reste sans ces données.
 - **Conservation des données :** le Worker possède une purge planifiée à 30 jours et le formulaire annonce ce délai. Le propriétaire doit confirmer que cette durée est acceptable et que l’information présentée aux clients est correcte.
 - **Résilience :** vérifier l’appareil de secours, l’accès réseau au snack et la procédure de prise de commande hors ligne.
 - **Hébergement gratuit :** surveiller les quotas Cloudflare ; le plan gratuit peut refuser des requêtes une fois les limites atteintes.
@@ -231,7 +231,7 @@ Créer une ligne par anomalie constatée. Joindre une capture ou une vidéo si e
 
 | ID anomalie | Cas de test | Description / étapes de reproduction | Gravité | Responsable | Statut | Référence de correction |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | — | — | — |
+| **A-01** | R-07 | Le menu public est chargé à l’ouverture, sans actualisation périodique. Un changement de disponibilité fait dans l’administration n’apparaît donc pas au client avant rechargement de la page. | Mineure — rechargement manuel possible ; l’API revalide le stock à la commande. | À désigner | Ouverte | À corriger ou à faire accepter explicitement |
 
 Gravité proposée : **Bloquante** (commande ou accès privé compromis), **Majeure** (fonction MVP inutilisable), **Mineure** (contournement possible), **Cosmétique** (présentation sans perte de fonction).
 
@@ -250,6 +250,8 @@ La recette est acceptée lorsque :
 | :--- | :--- | :--- | :--- | :--- |
 | Responsable du projet |  | Acceptée / Refusée / Avec réserves |  |  |
 | Gérant du snack |  | Acceptée / Refusée / Avec réserves |  |  |
+
+**État après la campagne du 17 décembre 2026 :** recette **non acceptée à ce stade**. Une anomalie R-07 reste ouverte ; les parcours complets de commande en créneau ouvert, d’administration authentifiée et de suivi gérant n’ont pas encore été exécutés.
 
 ### Références
 
