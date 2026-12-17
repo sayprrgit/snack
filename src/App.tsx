@@ -56,7 +56,7 @@ function Header({ admin = false, children }: { admin?: boolean; children?: React
   return (
     <>
       <div className="top-pattern" aria-hidden="true" />
-      {isDemo && <aside className="demo-banner" role="note"><strong>Démo — données fictives.</strong> Utilisez des coordonnées de test ; les commandes d’essai ne seront pas préparées par le snack.</aside>}
+      <aside className="demo-banner" role="note"><strong>Projet scolaire — Ti Payet Food est fictif.</strong> Commandes simulées : utilisez exclusivement des coordonnées fictives.{isDemo && " Base de démonstration isolée."}</aside>
       <header className={`app-header${admin ? " app-header-admin" : ""}`}>
         <Brand admin={admin} />
         {children ?? <span className="brand-chip">Snack péi</span>}
@@ -404,7 +404,7 @@ function App() {
               ))}
             </section>
           ) : <div className="empty-state"><h2>Le menu du jour arrive bientôt</h2><p>Les plats seront affichés ici dès que le snack les aura ajoutés.</p></div>}
-          <p className="menu-footnote"><span aria-hidden="true">ℹ</span> Paiement en espèces uniquement au retrait. Les allergènes sont indiqués sur chaque fiche.</p>
+          <p className="menu-footnote"><span aria-hidden="true">ℹ</span> Projet scolaire : plats et commandes fictifs. Aucun paiement ni retrait réel.</p>
           {cartCount > 0 && <div className="bottom-bar"><button className="button primary cart-button" type="button" onClick={() => setClientPage("cart")}><span>Voir le panier · {cartCount} {cartCount === 1 ? "plat" : "plats"}</span><strong>{money(cartTotal)}</strong></button></div>}
         </main>
       )}
@@ -445,7 +445,7 @@ function App() {
               ))}
               {!cartItems.length && <p className="muted">Votre panier est vide.</p>}
               <div className="total-row"><span>Total</span><strong>{money(cartTotal)}</strong></div>
-              <div className="pickup-callout"><span aria-hidden="true">▣</span><div><strong>Espèces uniquement au retrait</strong><p>{menu.service ? pickupTime(menu.service) : "Les commandes sont fermées pour le moment."}</p></div></div>
+              <div className="pickup-callout"><span aria-hidden="true">▣</span><div><strong>Scénario de retrait fictif</strong><p>{menu.service ? pickupTime(menu.service) : "Les commandes sont fermées pour le moment."} · Aucun paiement réel.</p></div></div>
             </section>
             <form className="panel checkout-form" onSubmit={submitOrder}>
               <h2>Vos coordonnées</h2>
@@ -455,7 +455,7 @@ function App() {
                 <label className="field">Nom<input required autoComplete="family-name" maxLength={60} value={customer.lastName} onChange={(event) => setCustomer({ ...customer, lastName: event.target.value })} /></label>
               </div>
               <label className="field">Téléphone<input required type="tel" autoComplete="tel" inputMode="tel" maxLength={20} placeholder="0692 XX XX XX" value={customer.phone} onChange={(event) => setCustomer({ ...customer, phone: event.target.value })} /></label>
-              <p className="privacy-note">Ces informations servent uniquement à traiter votre commande et sont supprimées après 30 jours.</p>
+              <p className="privacy-note">Démo scolaire : n’utilisez pas de vraies coordonnées. Prénom, nom, téléphone et commande sont stockés sur Cloudflare D1 pour tester le site, visibles dans l’espace gérant, puis supprimés après 30 jours.</p>
               <button className="button primary submit-order" type="submit" disabled={busy || !menu.service || !cartItems.length}>{busy ? "Transmission…" : `Valider la commande · ${money(cartTotal)}`}</button>
             </form>
           </div>
@@ -466,18 +466,42 @@ function App() {
         <main className="main confirmation-main">
           <section className="confirmation-card">
             <div className="confirmation-check" aria-hidden="true">✓</div>
-            <p className="eyebrow">Commande reçue</p>
+            <p className="eyebrow">Commande d’essai reçue</p>
             <h1>Merci, {customer.firstName} !</h1>
-            <p>Votre commande a bien été transmise au snack.</p>
+            <p>Votre commande de test a été enregistrée pour la démonstration. Elle ne sera pas préparée.</p>
             <div className="confirmation-items">
               {confirmation.items.map((item, index) => <div className="summary-item" key={`${item.name}-${index}`}><span>{item.quantity} × {item.name}</span><strong>{money(item.quantity * item.priceCents)}</strong></div>)}
               <div className="total-row"><span>Total à régler</span><strong>{money(confirmation.totalCents)}</strong></div>
             </div>
-            <div className="pickup-callout"><span aria-hidden="true">▣</span><div><strong>Retrait au snack · paiement en espèces</strong><p>{pickupTime(confirmation.service)}</p></div></div>
+            <div className="pickup-callout"><span aria-hidden="true">▣</span><div><strong>Scénario de retrait fictif</strong><p>{pickupTime(confirmation.service)} · Aucun paiement ni retrait réel.</p></div></div>
             <button className="button secondary" type="button" onClick={() => { setClientPage("menu"); setConfirmation(null); setCustomer({ firstName: "", lastName: "", phone: "" }); void loadMenu(); }}>Revenir au menu</button>
           </section>
         </main>
       )}
+      <footer className={`site-footer${clientPage === "menu" && cartCount > 0 ? " site-footer-with-cart" : ""}`}>
+        <div className="site-footer-inner">
+          <p className="site-footer-note"><strong>Projet scolaire.</strong> Ti Payet Food est une enseigne fictive ; aucune vente ni commande réelle n’est effectuée.</p>
+          <details className="legal-details">
+            <summary>Mentions légales et données personnelles</summary>
+            <div className="legal-content">
+              <section>
+                <h2>À propos de ce site</h2>
+                <p>Ti Payet Food, ses plats, ses prix, ses horaires et son point de retrait sont fictifs. Ce site est un prototype pédagogique de classe ; il n’existe pas d’entreprise, de restaurant ni de vendeur réel associé. L’éditeur est l’équipe du projet scolaire.</p>
+                <p><strong>Hébergement :</strong> Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. <a href="https://www.cloudflare.com/policies/terms/" target="_blank" rel="noreferrer">Coordonnées de l’hébergeur</a>.</p>
+              </section>
+              <section>
+                <h2>Données des commandes de test</h2>
+                <p>Le formulaire collecte le prénom, le nom, le téléphone et le contenu de la commande afin de tester le parcours. Ces données sont stockées dans la base Cloudflare D1 de l’environnement utilisé, accessibles depuis l’espace gérant protégé, puis supprimées automatiquement après 30 jours.</p>
+                <p>N’entrez aucune coordonnée réelle : utilisez uniquement des données fictives. Les informations ne servent pas à une vente, à un retrait ou à une communication commerciale. Cloudflare fournit l’hébergement et sa <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">politique de confidentialité</a> décrit ses propres traitements.</p>
+              </section>
+              <section>
+                <h2>Conditions de démonstration</h2>
+                <p>Les prix, moyens de paiement et créneaux de retrait affichés illustrent un scénario de classe. Aucune commande ne sera préparée, aucun paiement ne sera demandé et aucun retrait réel n’est possible.</p>
+              </section>
+            </div>
+          </details>
+        </div>
+      </footer>
     </div>
   );
 }

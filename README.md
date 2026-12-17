@@ -75,15 +75,15 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 - [Wireframe interactif](./prototype/wireframe.html) — structure fonctionnelle en niveaux de gris.
 - [Captures du nouveau design](./docs/assets/design-final/) — 11 écrans graphiques et 11 wireframes exportés de Figma.
 
-Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'application React/TypeScript s'appuie sur Cloudflare Workers et D1. Le Worker est en ligne. L'accès gérant redirige vers Cloudflare Access, mais le parcours authentifié complet reste à valider. Les vrais plats, prix, photos et allergènes doivent être configurés avant l'ouverture.
+Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'application React/TypeScript s'appuie sur Cloudflare Workers et D1. Ti Payet Food est une enseigne fictive créée pour un projet de classe : les commandes des environnements en ligne sont des essais, les coordonnées doivent être fictives et elles sont supprimées après 30 jours.
 
-**Application en ligne :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Le contrôle HTTP confirme une redirection Cloudflare Access depuis `/admin` et les API gérant sans session. Le parcours du gérant connecté et la recette complète restent à valider. Les vrais plats, prix, photos et allergènes doivent être configurés avant d'annoncer le service aux clients.
+**Environnement technique principal :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Le contrôle HTTP confirme une redirection Cloudflare Access depuis `/admin` et les API gérant sans session. Le parcours du gérant connecté et la recette complète restent à valider. Cet environnement appartient au prototype scolaire et ne constitue pas un service commercial.
 
 **Environnement de démo isolé :** [Ti Payet Food — Démo](https://snack-ti-payet-demo.snack-ti-payet.workers.dev). Il affiche trois plats fictifs, un avertissement « Démo » et utilise une base D1 distincte. Le gérant confirme pouvoir se connecter avec Google ; l’accès aux commandes et au catalogue après connexion reste à valider.
 
 **QR code client pour la démo :** [PNG à imprimer](./docs/assets/qr-ti-payet-demo.png) · [SVG vectoriel](./docs/assets/qr-ti-payet-demo.svg). Il ouvre la page publique de démo et ne doit pas être distribué comme QR code de production : les plats sont fictifs.
 
-**QR code client pour la production :** [PNG à imprimer](./docs/assets/qr-ti-payet-production.png) · [SVG vectoriel](./docs/assets/qr-ti-payet-production.svg). Il ouvre [le site public](https://snack-ti-payet.snack-ti-payet.workers.dev). Configurer d’abord les vrais plats, prix, photos et allergènes avant de le distribuer.
+**QR code de l’environnement principal :** [PNG à imprimer](./docs/assets/qr-ti-payet-production.png) · [SVG vectoriel](./docs/assets/qr-ti-payet-production.svg). Il ouvre [le site public](https://snack-ti-payet.snack-ti-payet.workers.dev) pour la présentation du projet scolaire. Ne pas le présenter comme le QR code d’un vrai snack.
 
 ## 6. Démarrage local
 

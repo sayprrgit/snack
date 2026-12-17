@@ -64,5 +64,5 @@ La police Nunito variable est embarquée localement dans [`prototype/assets/creo
 - La commande client demande uniquement le prénom, le nom et le téléphone ; aucun compte client n’est créé.
 - Le paiement est indiqué en espèces au retrait ; aucun paiement en ligne n’est présenté.
 - Les statuts de préparation restent réservés à l'écran gérant « Commandes du jour ». Le client voit une confirmation simple, sans page ni code de suivi ; aucune notification, SMS ou WhatsApp n'est prévu.
-- Le seed local et les prototypes HTML utilisent des plats et prix de démonstration ; le menu distant démarre vide. Le snack doit valider ses fiches, prix et allergènes avant publication.
+- Le seed local et les prototypes HTML utilisent des plats et prix fictifs ; le menu distant principal démarre vide. Toute transformation ultérieure en vrai service nécessitera des fiches métier et allergènes vérifiés par un exploitant réel.
 - Les prototypes HTML simulent les interactions en mémoire. L'application React utilise l'API Worker et D1 configurée pour l'environnement lancé.

@@ -1,7 +1,7 @@
 # Spécifications techniques — Snack Ti Payet
 
 > [!NOTE]
-> La production est en ligne sur le sous-domaine gratuit Cloudflare et sa base D1 en juridiction UE est initialisée. Cloudflare Access protège l'espace gérant de production ; la connexion Google reste à valider. La démo a son propre Worker, sa base D1 et trois plats fictifs ; ses routes gérant sont protégées par la même application Access, mais la connexion Google reste à valider.
+> L'environnement technique principal est en ligne sur le sous-domaine gratuit Cloudflare et sa base D1 en juridiction UE est initialisée. Il s'agit d'un projet scolaire fictif, sans activité de vente réelle. La démo possède un Worker et une base D1 distincts. Cloudflare Access protège les espaces gérant ; l'accès authentifié aux commandes et au catalogue reste à valider.
 
 ## Sommaire
 
@@ -50,7 +50,7 @@ Le plugin Cloudflare pour Vite s'appuie sur `cf` pour le développement local et
 | **Polling toutes les 5 secondes** | Une simple requête HTTPS suffit pour actualiser les commandes du gérant ; cela évite WebSockets, notifications et infrastructure temps réel supplémentaires. | L'écran peut afficher un changement avec jusqu'à cinq secondes de délai et effectue des requêtes répétées pendant qu'il est ouvert. |
 | **Wrangler pour déploiement et migrations** | Réutilise la session Cloudflare déjà utilisée et exécute les migrations D1 sans ajouter d'outil ou de jeton d'authentification. | Les déploiements sont manuels ; un push GitHub ne publie pas automatiquement le site. |
 
-La configuration de démo [`deployment/wrangler.demo.jsonc`](../deployment/wrangler.demo.jsonc) pointe vers une base D1 distincte de celle de production afin que les essais ne créent pas de commandes dans les données réelles.
+La configuration de démo [`deployment/wrangler.demo.jsonc`](../deployment/wrangler.demo.jsonc) pointe vers une base D1 distincte de l'environnement technique principal. Les deux bases ne contiennent que des données de projet et de test ; aucune donnée de commande réelle ne doit y être saisie.
 
 ## 3. Architecture
 
@@ -60,7 +60,7 @@ flowchart LR
     Gerant["Gérant"] --> Access["Cloudflare Access<br/>Google"]
     Access -->|"/admin et /api/admin"| Worker
     Worker --> D1[("Cloudflare D1 · UE<br/>plats, photos, commandes")]
-    Cron["Cron quotidien<br/>06 h, heure de La Réunion"] -->|"purge envisagée à 30 jours"| D1
+    Cron["Cron quotidien<br/>06 h, heure de La Réunion"] -->|"purge après 30 jours"| D1
 ```
 
 Les chemins d'administration doivent être protégés par Access. Le Worker vérifie aussi le JWT signé, son émetteur, l'audience et l'adresse e-mail autorisée. Une règle de sécurité à l'edge ne remplace donc pas le contrôle dans l'API.
@@ -75,7 +75,7 @@ Les chemins d'administration doivent être protégés par Access. Le Worker vér
 
 L'API recalcule les prix depuis D1, vérifie la disponibilité et les horaires à l'heure de La Réunion avant d'accepter une commande. Les statuts « reçue », « en préparation », « prête » et « retirée » ne sont visibles que par le gérant. Les photos sont limitées à 1,5 Mo pour rester sous la limite pratique d'une ligne D1 ; elles sont servies publiquement uniquement parce qu'elles illustrent le menu public.
 
-Le jeu d'exemple dans `db/seed.sql` est fictif et réservé à l'aperçu local et à la base distante de démo. Ne jamais le charger sur la base de production ; les prix, allergènes et disponibilités réels sont à fournir par le snack.
+Le jeu d'exemple dans `db/seed.sql` contient des données fictives destinées au développement et à la démonstration. Ne jamais charger des données concernant un vrai commerce ou des clients dans l'environnement principal du projet.
 
 ## 5. Sécurité et données personnelles
 
@@ -83,7 +83,7 @@ Le jeu d'exemple dans `db/seed.sql` est fictif et réservé à l'aperçu local e
 - Les opérations d'écriture exigent la même origine ; le Worker protège les routes gérant en vérifiant le JWT Cloudflare Access.
 - Aucun téléphone ni contenu de commande n'est écrit dans les journaux applicatifs.
 - Les formulaires client demandent uniquement le prénom, le nom et le téléphone.
-- La conservation de **30 jours** et la purge quotidienne sont implémentées à titre provisoire ; le snack doit valider la durée et le texte de confidentialité avant l'ouverture au public.
+- La conservation de **30 jours** est confirmée pour le projet scolaire ; la purge quotidienne est implémentée. N'utiliser que des coordonnées fictives dans les deux environnements.
 - Une protection anti-abus des commandes publiques et le parcours de secours en cas de panne restent à prévoir avant un vrai service.
 - La juridiction D1 « UE » définit l'emplacement de la base, pas celui de tous les traitements réseau. [Emplacement D1](https://developers.cloudflare.com/d1/configuration/data-location/).
 - Cloudflare Access transmet un JWT vérifiable dans l'application ; le Worker vérifie ces claims avec les clés publiques Cloudflare. [Validation du JWT Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).

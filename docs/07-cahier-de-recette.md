@@ -208,8 +208,8 @@ Ces points doivent être résolus ou explicitement acceptés avant d’annoncer 
 - **Anti-abus :** le cadrage demande une limite contre les commandes abusives avant ouverture. Aucun mécanisme de limitation de fréquence n’est documenté dans le Worker ; ce risque doit être traité avant de diffuser le QR code au public.
 - **Environnement de recette :** la démo dispose d’un Worker et d’une base D1 isolés de la production. Utiliser uniquement cet environnement pour les essais persistants et vérifier la cible avant toute commande.
 - **Authentification complète :** les pages et API gérant redirigent sans session vers Cloudflare Access (`302`). Le gérant confirme la connexion Google. L’accès authentifié aux commandes et au catalogue, ainsi que le refus d’une identité non autorisée, restent à vérifier dans une session gérant.
-- **Données métier :** confirmer avec le snack les vrais noms, prix, photos, descriptions et allergènes avant toute publication. Les plats fictifs se trouvent uniquement dans la base de démo ; la production reste sans ces données.
-- **Conservation des données :** le Worker possède une purge planifiée à 30 jours et le formulaire annonce ce délai. Le propriétaire doit confirmer que cette durée est acceptable et que l’information présentée aux clients est correcte.
+- **Données métier :** Ti Payet Food est un projet scolaire fictif ; garder les noms, prix, photos, descriptions, allergènes et commandes fictifs dans les deux environnements.
+- **Conservation des données :** la durée de 30 jours est confirmée pour les commandes d’essai. La purge planifiée et l’information affichée restent à vérifier à la recette finale.
 - **Résilience :** vérifier l’appareil de secours, l’accès réseau au snack et la procédure de prise de commande hors ligne.
 - **Hébergement gratuit :** surveiller les quotas Cloudflare ; le plan gratuit peut refuser des requêtes une fois les limites atteintes.
 
@@ -243,7 +243,7 @@ La recette est acceptée lorsque :
 - aucune anomalie bloquante ou majeure ne reste ouverte ;
 - les scénarios d’accès gérant autorisé et non autorisé sont validés ;
 - une commande complète est validée en environnement isolé, visible par le gérant et suivie jusqu’au statut « Retirée » ;
-- les vrais plats, prix, allergènes, horaires et informations de confidentialité ont été validés par le snack ;
+- les contenus et commandes restent fictifs dans ce projet scolaire ; une éventuelle transformation en vrai service exigera des données métier, un responsable identifié et une information de confidentialité validés ;
 - les points de vigilance de la section 5 ont une décision et un responsable.
 
 | Rôle | Nom | Décision | Date | Signature / référence |

@@ -3,6 +3,8 @@
 > [!NOTE]
 > D1 est créée en juridiction UE et son schéma est appliqué. Le Worker est déployé sur [`snack-ti-payet.snack-ti-payet.workers.dev`](https://snack-ti-payet.snack-ti-payet.workers.dev). Les secrets Cloudflare Access sont configurés. Sans session, `/admin` et les API gérant redirigent vers Access (`302`). Le gérant confirme sa connexion via Google ; l’accès authentifié aux commandes et au catalogue ainsi que la recette complète restent à valider.
 
+Ti Payet Food est un projet scolaire fictif. « Production » désigne ici l'environnement technique principal ; ce site n'est pas le site d'un vrai snack. Les commandes servent uniquement à la démonstration et doivent utiliser des coordonnées fictives.
+
 ## Sommaire
 
 - [1. Préparer en local](#1-préparer-en-local)
@@ -75,7 +77,7 @@ La démo utilise des ressources isolées de la production :
 
 Le schéma et trois plats fictifs ont été chargés dans la base de démo. Le site affiche un avertissement « Démo ». Les chemins `/admin*` et `/api/admin/*` sont protégés par Cloudflare Access ; les requêtes sans session redirigent vers Access (`302`). Le gérant confirme pouvoir se connecter via Google ; la consultation des commandes et du menu après connexion reste à valider. Les commandes de test ne sont acceptées que pendant les créneaux autorisés et ne seront pas préparées par le snack.
 
-**QR code client de production :** [PNG à imprimer](./assets/qr-ti-payet-production.png) · [SVG vectoriel](./assets/qr-ti-payet-production.svg). Il ouvre le Worker public `snack-ti-payet.snack-ti-payet.workers.dev`. Avant de le distribuer, configurer les vrais plats, prix, photos et allergènes, puis terminer la recette fonctionnelle.
+**QR code de l'environnement technique principal :** [PNG à imprimer](./assets/qr-ti-payet-production.png) · [SVG vectoriel](./assets/qr-ti-payet-production.svg). Il ouvre le Worker public `snack-ti-payet.snack-ti-payet.workers.dev` pour la présentation du projet. Ne pas le distribuer comme QR code d'un commerce réel.
 
 Pour réinitialiser les trois fiches démo sans toucher à la production, exécuter `npm run db:seed:demo`. La commande est idempotente et ne supprime pas les commandes passées dans la base démo.
 
@@ -118,15 +120,15 @@ Le Worker vérifie la signature et les claims du JWT Access en plus de la règle
 1. Revoir l'identifiant D1 dans les deux configurations et les valeurs Access.
 2. Lancer `npm run deploy` depuis la branche voulue ; le script construit puis déploie le bundle Wrangler.
 3. Ouvrir l'URL `https://snack-ti-payet.snack-ti-payet.workers.dev` et exécuter le [cahier de recette](./07-cahier-de-recette.md) : menu, commande, refus hors horaires, accès gérant autorisé et refus d'une adresse non autorisée.
-4. Ajouter les vraies fiches depuis `/admin/menu`, puis contrôler le flux sur `/admin`.
+4. Ajouter des fiches fictives depuis `/admin/menu`, puis contrôler le flux sur `/admin`.
 
 Le dépôt ne configure pas de déploiement automatique GitHub. Un push Git ne republie donc pas le site ; le déploiement est une commande manuelle. Le sous-domaine `workers.dev` ne nécessite pas d'achat de domaine.
 
 ## 5. Contrôles avant ouverture
 
-- Confirmer les plats, prix, photos et allergènes avec le snack ; le menu distant démarre vide.
-- Valider avec le responsable la durée de conservation des coordonnées. La purge automatique à 30 jours est une hypothèse provisoire, pas une décision confirmée.
-- Ajouter une mesure anti-abus au formulaire public et définir une procédure de secours avant d'accepter des commandes réelles.
+- Garder les menus, prix, photos, allergènes et coordonnées fictifs dans ce projet scolaire.
+- La durée de conservation des données de test est fixée à 30 jours ; la recette de la purge automatique reste à exécuter.
+- Ajouter une mesure anti-abus et définir une procédure de secours avant toute éventuelle transformation en vrai service.
 - Tester l'accès Access depuis un navigateur connecté et un navigateur non autorisé.
 - Surveiller les quotas gratuits et vérifier régulièrement l'onglet de facturation Cloudflare. Le plan gratuit peut refuser des requêtes une fois ses quotas atteints.
-- Vérifier l'information de confidentialité et les obligations applicables avant la collecte de vrais numéros de téléphone.
+- Ne jamais collecter de vrais numéros de téléphone dans cette version de classe.

@@ -38,6 +38,16 @@ button:disabled { cursor: not-allowed; }
 .top-pattern { height: 6px; background: repeating-linear-gradient(45deg, #ead1b9 0 1px, #f8efe5 1px 10px); }
 .demo-banner { padding: 10px max(20px, calc((100vw - 1180px) / 2)); border-bottom: 1px solid #e8cda7; background: #fff2dd; color: #755e3f; font-size: 12px; line-height: 1.45; text-align: center; }
 .demo-banner strong { margin-right: 4px; }
+.site-footer { margin-top: 24px; border-top: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.site-footer-inner { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 17px 0 24px; }
+.site-footer-note { margin: 0 0 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.legal-details { border-top: 1px solid var(--line); padding-top: 9px; }
+.legal-details summary { color: var(--teal); cursor: pointer; font-size: 12px; font-weight: 1000; }
+.legal-content { display: grid; max-width: 860px; gap: 14px; padding: 14px 0 2px; color: #74675f; }
+.legal-content h2 { margin-bottom: 5px; color: var(--ink); font-size: 14px; }
+.legal-content p { margin: 5px 0 0; font-size: 12px; line-height: 1.55; }
+.legal-content a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
+.site-footer-with-cart .site-footer-inner { padding-bottom: 110px; }
 .app-header { position: relative; z-index: 2; display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 14px; padding: 14px max(20px, calc((100vw - 1180px) / 2)); border-bottom: 1px solid #efe6dc; background: #fff; }
 .brand { display: inline-flex; min-width: 0; align-items: center; gap: 12px; font-size: 21px; font-weight: 1000; letter-spacing: -.035em; }
 .brand-mark { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--terracotta); color: white; box-shadow: 0 5px 12px rgb(43 29 22 / 12%); }
