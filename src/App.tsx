@@ -56,7 +56,7 @@ function Header({ admin = false, children }: { admin?: boolean; children?: React
   return (
     <>
       <div className="top-pattern" aria-hidden="true" />
-      <aside className="demo-banner" role="note"><strong>Projet scolaire — Ti Payet Food est fictif.</strong> Commandes simulées : utilisez exclusivement des coordonnées fictives.{isDemo && " Base de démonstration isolée."}</aside>
+      {isDemo && <aside className="demo-banner" role="note"><strong>Démo — menu fictif.</strong> Utilisez des coordonnées de test ; les commandes ne seront pas préparées.</aside>}
       <header className={`app-header${admin ? " app-header-admin" : ""}`}>
         <Brand admin={admin} />
         {children ?? <span className="brand-chip">Snack péi</span>}
@@ -404,7 +404,7 @@ function App() {
               ))}
             </section>
           ) : <div className="empty-state"><h2>Le menu du jour arrive bientôt</h2><p>Les plats seront affichés ici dès que le snack les aura ajoutés.</p></div>}
-          <p className="menu-footnote"><span aria-hidden="true">ℹ</span> Projet scolaire : plats et commandes fictifs. Aucun paiement ni retrait réel.</p>
+          <p className="menu-footnote"><span aria-hidden="true">ℹ</span> Plats et commandes de démonstration. Aucun paiement ni retrait réel.</p>
           {cartCount > 0 && <div className="bottom-bar"><button className="button primary cart-button" type="button" onClick={() => setClientPage("cart")}><span>Voir le panier · {cartCount} {cartCount === 1 ? "plat" : "plats"}</span><strong>{money(cartTotal)}</strong></button></div>}
         </main>
       )}
@@ -455,7 +455,7 @@ function App() {
                 <label className="field">Nom<input required autoComplete="family-name" maxLength={60} value={customer.lastName} onChange={(event) => setCustomer({ ...customer, lastName: event.target.value })} /></label>
               </div>
               <label className="field">Téléphone<input required type="tel" autoComplete="tel" inputMode="tel" maxLength={20} placeholder="0692 XX XX XX" value={customer.phone} onChange={(event) => setCustomer({ ...customer, phone: event.target.value })} /></label>
-              <p className="privacy-note">Démo scolaire : n’utilisez pas de vraies coordonnées. Prénom, nom, téléphone et commande sont stockés sur Cloudflare D1 pour tester le site, visibles dans l’espace gérant, puis supprimés après 30 jours.</p>
+              <p className="privacy-note">N’utilisez pas de vraies coordonnées. Prénom, nom, téléphone et commande sont stockés sur Cloudflare D1 pour tester le site, visibles dans l’espace gérant, puis supprimés après 30 jours.</p>
               <button className="button primary submit-order" type="submit" disabled={busy || !menu.service || !cartItems.length}>{busy ? "Transmission…" : `Valider la commande · ${money(cartTotal)}`}</button>
             </form>
           </div>
@@ -480,13 +480,13 @@ function App() {
       )}
       <footer className={`site-footer${clientPage === "menu" && cartCount > 0 ? " site-footer-with-cart" : ""}`}>
         <div className="site-footer-inner">
-          <p className="site-footer-note"><strong>Projet scolaire.</strong> Ti Payet Food est une enseigne fictive ; aucune vente ni commande réelle n’est effectuée.</p>
+          <p className="site-footer-note"><strong>Informations de démonstration.</strong> Ti Payet Food est une enseigne fictive ; aucune vente ni commande réelle n’est effectuée.</p>
           <details className="legal-details">
             <summary>Mentions légales et données personnelles</summary>
             <div className="legal-content">
               <section>
                 <h2>À propos de ce site</h2>
-                <p>Ti Payet Food, ses plats, ses prix, ses horaires et son point de retrait sont fictifs. Ce site est un prototype pédagogique de classe ; il n’existe pas d’entreprise, de restaurant ni de vendeur réel associé. L’éditeur est l’équipe du projet scolaire.</p>
+                <p>Ti Payet Food, ses plats, ses prix, ses horaires et son point de retrait sont fictifs. Ce site démontre un parcours de commande ; il n’existe pas d’entreprise, de restaurant ni de vendeur réel associé. L’éditeur du site de démonstration est Ti Payet Food, nom fictif sans entité commerciale associée.</p>
                 <p><strong>Hébergement :</strong> Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. <a href="https://www.cloudflare.com/policies/terms/" target="_blank" rel="noreferrer">Coordonnées de l’hébergeur</a>.</p>
               </section>
               <section>
@@ -496,7 +496,7 @@ function App() {
               </section>
               <section>
                 <h2>Conditions de démonstration</h2>
-                <p>Les prix, moyens de paiement et créneaux de retrait affichés illustrent un scénario de classe. Aucune commande ne sera préparée, aucun paiement ne sera demandé et aucun retrait réel n’est possible.</p>
+                <p>Les prix, moyens de paiement et créneaux de retrait affichés illustrent un scénario de démonstration. Aucune commande ne sera préparée, aucun paiement ne sera demandé et aucun retrait réel n’est possible.</p>
               </section>
             </div>
           </details>
