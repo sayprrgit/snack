@@ -189,62 +189,6 @@ async function getMenu(env: Env): Promise<Response> {
   });
 }
 
-async function createOrder(request: Request, env: Env): Promise<Response> {
-  requireSameOrigin(request);
-  const body = await readJson(request);
-  const firstName = requiredText(body.firstName, "Le prénom", 60);
-  const lastName = requiredText(body.lastName, "Le nom", 60);
-  const phone = requiredText(body.phone, "Le téléphone", 20);
-  const phoneDigits = phone.replace(/\D/g, "");
-  if (phoneDigits.length < 8 || phoneDigits.length > 15) throw new ApiError(400, "Le numéro de téléphone est invalide.");
-  if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 8) {
-    throw new ApiError(400, "Le panier est vide ou invalide.");
-  }
-  const counts = new Map<string, number>();
-  for (const item of body.items) {
-    if (!item || typeof item !== "object" || Array.isArray(item)) throw new ApiError(400, "Le panier est invalide.");
-    const entry = item as Record<string, unknown>;
-    const id = requiredText(entry.dishId, "Le plat", 64);
-    const quantity = Number(entry.quantity);
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) throw new ApiError(400, "La quantité est invalide.");
-    counts.set(id, (counts.get(id) ?? 0) + quantity);
-    if ((counts.get(id) ?? 0) > 10) throw new ApiError(400, "La quantité maximale par plat est de 10.");
-  }
-  const { date, minuteOfDay } = businessClock();
-  const service = activeService(minuteOfDay);
-  if (!service || body.service !== service) throw new ApiError(409, "Les commandes sont fermées pour le moment.");
-
-  const ids = [...counts.keys()];
-  const placeholders = ids.map(() => "?").join(",");
-  const available = await env.DB.prepare(
-    `SELECT id FROM dishes WHERE is_on_menu = 1 AND is_available = 1 AND id IN (${placeholders})`,
-  ).bind(...ids).all<{ id: string }>();
-  if (available.results.length !== ids.length) throw new ApiError(409, "Un plat du panier n'est plus disponible.");
-
-  const orderId = crypto.randomUUID();
-  const statements = [
-    env.DB.prepare(
-      `INSERT INTO orders (id, business_date, service, customer_first_name, customer_last_name, customer_phone)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-    ).bind(orderId, date, service, firstName, lastName, phone),
-    ...[...counts].map(([dishId, quantity]) => env.DB.prepare(
-      `INSERT INTO order_items (order_id, dish_id, dish_name, quantity, unit_price_cents)
-       SELECT ?, id, name, ?, price_cents FROM dishes WHERE id = ?`,
-    ).bind(orderId, quantity, dishId)),
-  ];
-  try {
-    await env.DB.batch(statements);
-  } catch (error) {
-    if (String(error).includes("dish_unavailable")) throw new ApiError(409, "Un plat du panier n'est plus disponible.");
-    throw error;
-  }
-  const saved = await env.DB.prepare(
-    "SELECT dish_name AS name, quantity, unit_price_cents AS priceCents FROM order_items WHERE order_id = ?",
-  ).bind(orderId).all<{ name: string; quantity: number; priceCents: number }>();
-  const totalCents = saved.results.reduce((sum, item) => sum + item.quantity * item.priceCents, 0);
-  return json({ accepted: true, items: saved.results, totalCents, service }, 201);
-}
-
 async function getPhoto(id: string, env: Env): Promise<Response> {
   const photo = await env.DB.prepare("SELECT photo, photo_type FROM dishes WHERE id = ? AND photo IS NOT NULL")
     .bind(id).first<{ photo: number[]; photo_type: string }>();
@@ -425,7 +369,9 @@ async function fetchHandler(request: Request, env: Env): Promise<Response> {
   const { pathname } = new URL(request.url);
   try {
     if (pathname === "/api/menu" && request.method === "GET") return await getMenu(env);
-    if (pathname === "/api/orders" && request.method === "POST") return await createOrder(request, env);
+    if (pathname === "/api/orders" && request.method === "POST") {
+      throw new ApiError(410, "Les commandes en ligne ne sont pas disponibles.");
+    }
     const photo = pathname.match(/^\/api\/photos\/([^/]+)$/);
     if (photo && request.method === "GET") return await getPhoto(decodeURIComponent(photo[1]), env);
     if (pathname.startsWith("/api/admin/")) {

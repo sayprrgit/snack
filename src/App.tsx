@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "./api";
-import type { AdminDish, Dish, MenuResponse, Order, OrderConfirmation, OrderStatus, Service } from "./types";
+import type { AdminDish, Dish, MenuResponse, Order, OrderStatus, Service } from "./types";
 
-type ClientPage = "menu" | "dish" | "cart" | "confirmation";
-type Customer = { firstName: string; lastName: string; phone: string };
+type ClientPage = "menu" | "dish";
 type DraftDish = {
   name: string;
   description: string;
@@ -23,10 +22,6 @@ function money(cents: number): string {
 
 function serviceName(service: Service): string {
   return service === "MIDDAY" ? "Service du midi" : "Service du soir";
-}
-
-function pickupTime(service: Service): string {
-  return service === "MIDDAY" ? "Retrait de 12 h à 14 h" : "Retrait de 16 h à 21 h";
 }
 
 function statusName(status: OrderStatus): string {
@@ -52,11 +47,9 @@ function Brand({ admin = false }: { admin?: boolean }) {
 }
 
 function Header({ admin = false, children }: { admin?: boolean; children?: React.ReactNode }) {
-  const isDemo = window.location.hostname.startsWith("snack-ti-payet-demo.");
   return (
     <>
       <div className="top-pattern" aria-hidden="true" />
-      {isDemo && <aside className="demo-banner" role="note"><strong>Démo — menu fictif.</strong> Utilisez des coordonnées de test ; les commandes ne seront pas préparées.</aside>}
       <header className={`app-header${admin ? " app-header-admin" : ""}`}>
         <Brand admin={admin} />
         {children ?? <span className="brand-chip">Snack péi</span>}
@@ -65,11 +58,9 @@ function Header({ admin = false, children }: { admin?: boolean; children?: React
   );
 }
 
-function DishCard({ dish, count, onDetails, onAdd }: {
+function DishCard({ dish, onDetails }: {
   dish: Dish;
-  count: number;
   onDetails: () => void;
-  onAdd: () => void;
 }) {
   return (
     <article className={`dish-card${dish.isAvailable ? "" : " dish-card-unavailable"}`}>
@@ -85,15 +76,6 @@ function DishCard({ dish, count, onDetails, onAdd }: {
             <span className="status-dot" aria-hidden="true" />{dish.isAvailable ? "Disponible" : "Épuisé"}
           </button>
           <button className="text-button" type="button" onClick={onDetails}>Détails et allergènes</button>
-          <button
-            className="add-button"
-            type="button"
-            disabled={!dish.isAvailable}
-            onClick={onAdd}
-            aria-label={`Ajouter ${dish.name}${count ? `, ${count} au panier` : " au panier"}`}
-          >
-            {dish.isAvailable ? <>{count > 0 && <span className="add-count">{count}</span>}<span aria-hidden="true">+</span></> : <span aria-hidden="true">⌑</span>}
-          </button>
         </div>
       </div>
     </article>
@@ -105,10 +87,7 @@ function App() {
   const [clientPage, setClientPage] = useState<ClientPage>("menu");
   const [menu, setMenu] = useState<MenuResponse>({ dishes: [], service: null, businessDate: "" });
   const [loadingMenu, setLoadingMenu] = useState(true);
-  const [cart, setCart] = useState<Record<string, number>>({});
   const [selectedDishId, setSelectedDishId] = useState<string | null>(null);
-  const [customer, setCustomer] = useState<Customer>({ firstName: "", lastName: "", phone: "" });
-  const [confirmation, setConfirmation] = useState<OrderConfirmation | null>(null);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -120,9 +99,6 @@ function App() {
   const isAdmin = path.startsWith("/admin");
   const isAdminMenu = path.startsWith("/admin/menu");
   const selectedDish = menu.dishes.find((dish) => dish.id === selectedDishId) ?? null;
-  const cartCount = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
-  const cartTotal = useMemo(() => menu.dishes.reduce((sum, dish) => sum + dish.priceCents * (cart[dish.id] ?? 0), 0), [cart, menu.dishes]);
-  const cartItems = menu.dishes.filter((dish) => cart[dish.id]);
 
   async function loadMenu() {
     try {
@@ -171,41 +147,6 @@ function App() {
     window.history.pushState({}, "", destination);
     setPath(destination);
     setNotice("");
-  }
-
-  function changeQuantity(id: string, amount: number) {
-    setCart((current) => {
-      const next = { ...current };
-      const quantity = (next[id] ?? 0) + amount;
-      if (quantity <= 0) delete next[id];
-      else next[id] = Math.min(quantity, 10);
-      return next;
-    });
-  }
-
-  async function submitOrder(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!menu.service || !cartItems.length || busy) return;
-    setBusy(true);
-    setNotice("");
-    try {
-      const result = await api<OrderConfirmation>("/api/orders", {
-        method: "POST",
-        body: JSON.stringify({
-          ...customer,
-          service: menu.service,
-          items: cartItems.map((dish) => ({ dishId: dish.id, quantity: cart[dish.id] })),
-        }),
-      });
-      setConfirmation(result);
-      setCart({});
-      setClientPage("confirmation");
-    } catch (error) {
-      setNotice(error instanceof Error ? error.message : "La commande n'a pas pu être transmise.");
-      void loadMenu();
-    } finally {
-      setBusy(false);
-    }
   }
 
   async function refreshAdminMenu() {
@@ -322,7 +263,7 @@ function App() {
                 </div>
                 <div className="editor-toggles">
                   <label><input type="checkbox" checked={draft.isOnMenu} onChange={(event) => setDraft({ ...draft, isOnMenu: event.target.checked })} /> Visible au menu du jour</label>
-                  <label><input type="checkbox" checked={draft.isAvailable} onChange={(event) => setDraft({ ...draft, isAvailable: event.target.checked })} /> Disponible à la commande</label>
+                  <label><input type="checkbox" checked={draft.isAvailable} onChange={(event) => setDraft({ ...draft, isAvailable: event.target.checked })} /> Disponible</label>
                 </div>
                 <button className="button primary" type="submit" disabled={busy}>{busy ? "Enregistrement…" : "Enregistrer le plat"}</button>
               </form>
@@ -375,7 +316,7 @@ function App() {
                   </div>
                 </article>
               ))}
-              {!orders.length && <div className="empty-state"><h2>Aucune commande pour le moment</h2><p>Les nouvelles commandes apparaîtront ici automatiquement.</p></div>}
+              {!orders.length && <div className="empty-state"><h2>Aucune commande enregistrée</h2><p>La création de commandes depuis le site client est désactivée.</p></div>}
             </section>
           )}
         </main>
@@ -390,22 +331,17 @@ function App() {
       {clientPage === "menu" && (
         <main className="main client-main">
           <div className="menu-heading">
-            <p className="eyebrow">Menu du jour / {menu.service === "EVENING" ? "soir" : "midi"}</p>
+            <p className="eyebrow">Menu du jour</p>
             <h1>Les caris du jour</h1>
-            <p className="service-hours"><span aria-hidden="true">◷</span>{menu.service === "EVENING" ? "Commandes 16 h–19 h · Retrait 16 h–21 h" : "Commandes 9 h–11 h · Retrait 12 h–14 h"}</p>
           </div>
-          {!menu.service && <div className="closed-note"><strong>Les commandes sont fermées pour le moment.</strong><span>Midi : 9 h–11 h · Soir : 16 h–19 h</span></div>}
           {loadingMenu ? <p className="loading">Chargement du menu…</p> : menu.dishes.length ? (
             <section className="dish-grid" aria-label="Plats du jour">
               {menu.dishes.map((dish) => (
-                <DishCard key={dish.id} dish={dish} count={cart[dish.id] ?? 0}
-                  onDetails={() => { setSelectedDishId(dish.id); setClientPage("dish"); }}
-                  onAdd={() => changeQuantity(dish.id, 1)} />
+                <DishCard key={dish.id} dish={dish}
+                  onDetails={() => { setSelectedDishId(dish.id); setClientPage("dish"); }} />
               ))}
             </section>
           ) : <div className="empty-state"><h2>Le menu du jour arrive bientôt</h2><p>Les plats seront affichés ici dès que le snack les aura ajoutés.</p></div>}
-          <p className="menu-footnote"><span aria-hidden="true">ℹ</span> Plats et commandes de démonstration. Aucun paiement ni retrait réel.</p>
-          {cartCount > 0 && <div className="bottom-bar"><button className="button primary cart-button" type="button" onClick={() => setClientPage("cart")}><span>Voir le panier · {cartCount} {cartCount === 1 ? "plat" : "plats"}</span><strong>{money(cartTotal)}</strong></button></div>}
         </main>
       )}
 
@@ -420,83 +356,22 @@ function App() {
               <p className="detail-description">{selectedDish.description}</p>
               <div className="allergen-box"><span aria-hidden="true">⚠</span><div><strong>Allergènes</strong><p>{selectedDish.allergens || "La composition est à confirmer avec le snack."}</p></div></div>
               <span className={`status detail-status${selectedDish.isAvailable ? "" : " unavailable"}`}><span className="status-dot" aria-hidden="true" />{selectedDish.isAvailable ? "Disponible" : "Épuisé"}</span>
-              {selectedDish.isAvailable && <button className="button primary detail-add" type="button" onClick={() => { changeQuantity(selectedDish.id, 1); setClientPage("menu"); }}>Ajouter au panier · {money(selectedDish.priceCents)}</button>}
             </div>
           </section>
         </main>
       )}
-
-      {clientPage === "cart" && (
-        <main className="main checkout-main">
-          <button className="back-button" type="button" onClick={() => setClientPage("menu")}>‹ <span>Le menu</span></button>
-          <div className="checkout-title"><p className="eyebrow">Service du {menu.service === "EVENING" ? "soir" : "midi"}</p><h1>Votre panier</h1><p className="muted">Commandes ouvertes de 9 h à 11 h et de 16 h à 19 h.</p></div>
-          <div className="checkout-grid">
-            <section className="panel cart-panel">
-              <h2>Votre commande</h2>
-              {cartItems.map((dish) => (
-                <div className="cart-line" key={dish.id}>
-                  <div><strong>{cart[dish.id]} × {dish.name}</strong><span>{money(dish.priceCents * cart[dish.id])}</span></div>
-                  <div className="quantity-control">
-                    <button type="button" aria-label={`Retirer une portion de ${dish.name}`} onClick={() => changeQuantity(dish.id, -1)}>−</button>
-                    <span>{cart[dish.id]}</span>
-                    <button type="button" aria-label={`Ajouter une portion de ${dish.name}`} onClick={() => changeQuantity(dish.id, 1)} disabled={cart[dish.id] >= 10}>+</button>
-                  </div>
-                </div>
-              ))}
-              {!cartItems.length && <p className="muted">Votre panier est vide.</p>}
-              <div className="total-row"><span>Total</span><strong>{money(cartTotal)}</strong></div>
-              <div className="pickup-callout"><span aria-hidden="true">▣</span><div><strong>Scénario de retrait fictif</strong><p>{menu.service ? pickupTime(menu.service) : "Les commandes sont fermées pour le moment."} · Aucun paiement réel.</p></div></div>
-            </section>
-            <form className="panel checkout-form" onSubmit={submitOrder}>
-              <h2>Vos coordonnées</h2>
-              <p className="muted">Aucun compte à créer. Tous les champs sont requis.</p>
-              <div className="form-two">
-                <label className="field">Prénom<input required autoComplete="given-name" maxLength={60} value={customer.firstName} onChange={(event) => setCustomer({ ...customer, firstName: event.target.value })} /></label>
-                <label className="field">Nom<input required autoComplete="family-name" maxLength={60} value={customer.lastName} onChange={(event) => setCustomer({ ...customer, lastName: event.target.value })} /></label>
-              </div>
-              <label className="field">Téléphone<input required type="tel" autoComplete="tel" inputMode="tel" maxLength={20} placeholder="0692 XX XX XX" value={customer.phone} onChange={(event) => setCustomer({ ...customer, phone: event.target.value })} /></label>
-              <p className="privacy-note">N’utilisez pas de vraies coordonnées. Prénom, nom, téléphone et commande sont stockés sur Cloudflare D1 pour tester le site, visibles dans l’espace gérant, puis supprimés après 30 jours.</p>
-              <button className="button primary submit-order" type="submit" disabled={busy || !menu.service || !cartItems.length}>{busy ? "Transmission…" : `Valider la commande · ${money(cartTotal)}`}</button>
-            </form>
-          </div>
-        </main>
-      )}
-
-      {clientPage === "confirmation" && confirmation && (
-        <main className="main confirmation-main">
-          <section className="confirmation-card">
-            <div className="confirmation-check" aria-hidden="true">✓</div>
-            <p className="eyebrow">Commande d’essai reçue</p>
-            <h1>Merci, {customer.firstName} !</h1>
-            <p>Votre commande de test a été enregistrée pour la démonstration. Elle ne sera pas préparée.</p>
-            <div className="confirmation-items">
-              {confirmation.items.map((item, index) => <div className="summary-item" key={`${item.name}-${index}`}><span>{item.quantity} × {item.name}</span><strong>{money(item.quantity * item.priceCents)}</strong></div>)}
-              <div className="total-row"><span>Total à régler</span><strong>{money(confirmation.totalCents)}</strong></div>
-            </div>
-            <div className="pickup-callout"><span aria-hidden="true">▣</span><div><strong>Scénario de retrait fictif</strong><p>{pickupTime(confirmation.service)} · Aucun paiement ni retrait réel.</p></div></div>
-            <button className="button secondary" type="button" onClick={() => { setClientPage("menu"); setConfirmation(null); setCustomer({ firstName: "", lastName: "", phone: "" }); void loadMenu(); }}>Revenir au menu</button>
-          </section>
-        </main>
-      )}
-      <footer className={`site-footer${clientPage === "menu" && cartCount > 0 ? " site-footer-with-cart" : ""}`}>
+      <footer className="site-footer">
         <div className="site-footer-inner">
-          <p className="site-footer-note"><strong>Informations de démonstration.</strong> Ti Payet Food est une enseigne fictive ; aucune vente ni commande réelle n’est effectuée.</p>
           <details className="legal-details">
             <summary>Mentions légales et données personnelles</summary>
             <div className="legal-content">
               <section>
-                <h2>À propos de ce site</h2>
-                <p>Ti Payet Food, ses plats, ses prix, ses horaires et son point de retrait sont fictifs. Ce site démontre un parcours de commande ; il n’existe pas d’entreprise, de restaurant ni de vendeur réel associé. L’éditeur du site de démonstration est Ti Payet Food, nom fictif sans entité commerciale associée.</p>
+                <h2>Hébergement</h2>
                 <p><strong>Hébergement :</strong> Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. <a href="https://www.cloudflare.com/policies/terms/" target="_blank" rel="noreferrer">Coordonnées de l’hébergeur</a>.</p>
               </section>
               <section>
-                <h2>Données des commandes de test</h2>
-                <p>Le formulaire collecte le prénom, le nom, le téléphone et le contenu de la commande afin de tester le parcours. Ces données sont stockées dans la base Cloudflare D1 de l’environnement utilisé, accessibles depuis l’espace gérant protégé, puis supprimées automatiquement après 30 jours.</p>
-                <p>N’entrez aucune coordonnée réelle : utilisez uniquement des données fictives. Les informations ne servent pas à une vente, à un retrait ou à une communication commerciale. Cloudflare fournit l’hébergement et sa <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">politique de confidentialité</a> décrit ses propres traitements.</p>
-              </section>
-              <section>
-                <h2>Conditions de démonstration</h2>
-                <p>Les prix, moyens de paiement et créneaux de retrait affichés illustrent un scénario de démonstration. Aucune commande ne sera préparée, aucun paiement ne sera demandé et aucun retrait réel n’est possible.</p>
+                <h2>Données personnelles</h2>
+                <p>Le site client ne propose pas de formulaire de commande et ne collecte pas de coordonnées client. L’hébergeur peut traiter des données techniques de connexion selon sa <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">politique de confidentialité</a>.</p>
               </section>
             </div>
           </details>

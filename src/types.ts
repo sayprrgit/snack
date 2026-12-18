@@ -30,10 +30,3 @@ export type Order = {
   items: { name: string; quantity: number; priceCents: number }[];
   totalCents: number;
 };
-
-export type OrderConfirmation = {
-  accepted: true;
-  items: { name: string; quantity: number; priceCents: number }[];
-  totalCents: number;
-  service: Service;
-};

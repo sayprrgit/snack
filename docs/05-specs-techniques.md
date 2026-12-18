@@ -2,6 +2,8 @@
 
 > [!NOTE]
 > L'environnement technique principal est en ligne sur le sous-domaine gratuit Cloudflare et sa base D1 en juridiction UE est initialisée. Il s'agit d'un projet scolaire fictif, sans activité de vente réelle. La démo possède un Worker et une base D1 distincts. Cloudflare Access protège les espaces gérant ; l'accès authentifié aux commandes et au catalogue reste à valider.
+>
+> Dans les deux environnements, la version publique est en lecture seule : les formulaires et commandes client sont retirés, et `POST /api/orders` renvoie `410` avant de lire ou stocker le corps de la requête.
 
 ## Sommaire
 
@@ -56,10 +58,10 @@ La configuration de démo [`deployment/wrangler.demo.jsonc`](../deployment/wrang
 
 ```mermaid
 flowchart LR
-    Client["Client sans compte"] -->|"HTTPS : menu et commande"| Worker["Cloudflare Worker<br/>React + API TypeScript"]
+    Client["Visiteur"] -->|"HTTPS : menu et fiches"| Worker["Cloudflare Worker<br/>React + API TypeScript"]
     Gerant["Gérant"] --> Access["Cloudflare Access<br/>Google"]
     Access -->|"/admin et /api/admin"| Worker
-    Worker --> D1[("Cloudflare D1 · UE<br/>plats, photos, commandes")]
+    Worker --> D1[("Cloudflare D1 · UE<br/>plats, photos, historique éventuel")]
     Cron["Cron quotidien<br/>06 h, heure de La Réunion"] -->|"purge après 30 jours"| D1
 ```
 
@@ -73,7 +75,7 @@ Les chemins d'administration doivent être protégés par Access. Le Worker vér
 | `orders` | Date de service, service midi/soir, prénom, nom, téléphone et statut interne. |
 | `order_items` | Libellé, quantité et prix copiés lors de la commande. |
 
-L'API recalcule les prix depuis D1, vérifie la disponibilité et les horaires à l'heure de La Réunion avant d'accepter une commande. Les statuts « reçue », « en préparation », « prête » et « retirée » ne sont visibles que par le gérant. Les photos sont limitées à 1,5 Mo pour rester sous la limite pratique d'une ligne D1 ; elles sont servies publiquement uniquement parce qu'elles illustrent le menu public.
+Le menu et les fiches sont accessibles en lecture seule. La route `POST /api/orders` répond `410` sans lire ni enregistrer les coordonnées envoyées. Les tables de commandes et l'espace gérant sont conservés pour l'historique déjà présent ; sa purge est planifiée après 30 jours. Les photos sont limitées à 1,5 Mo pour rester sous la limite pratique d'une ligne D1 ; elles sont servies publiquement uniquement parce qu'elles illustrent le menu public.
 
 Le jeu d'exemple dans `db/seed.sql` contient des données fictives destinées au développement et à la démonstration. Ne jamais charger des données concernant un vrai commerce ou des clients dans l'environnement principal du projet.
 
@@ -82,9 +84,8 @@ Le jeu d'exemple dans `db/seed.sql` contient des données fictives destinées au
 - Entrées validées côté API, requêtes D1 paramétrées, taille des corps limitée pendant leur lecture et type d'image contrôlé par signature binaire.
 - Les opérations d'écriture exigent la même origine ; le Worker protège les routes gérant en vérifiant le JWT Cloudflare Access.
 - Aucun téléphone ni contenu de commande n'est écrit dans les journaux applicatifs.
-- Les formulaires client demandent uniquement le prénom, le nom et le téléphone.
-- La conservation de **30 jours** est confirmée pour le projet scolaire ; la purge quotidienne est implémentée. N'utiliser que des coordonnées fictives dans les deux environnements.
-- Une protection anti-abus des commandes publiques et le parcours de secours en cas de panne restent à prévoir avant un vrai service.
+- Le site public ne comporte plus de formulaire client ; l'API refuse la création d'une commande avant de lire son contenu. Les anciennes commandes, s'il en existe, restent soumises à la purge quotidienne après **30 jours**.
+- Si la prise de commande est réactivée, ajouter une protection anti-abus et définir le parcours de secours en cas de panne avant l'ouverture du service.
 - La juridiction D1 « UE » définit l'emplacement de la base, pas celui de tous les traitements réseau. [Emplacement D1](https://developers.cloudflare.com/d1/configuration/data-location/).
 - Cloudflare Access transmet un JWT vérifiable dans l'application ; le Worker vérifie ces claims avec les clés publiques Cloudflare. [Validation du JWT Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).
 
@@ -96,8 +97,8 @@ Cette solution n'ajoute pas d'abonnement ni de service de paiement ou de stockag
 
 ## 7. Configuration restante
 
-- **Production :** valider la connexion Google du gérant et ajouter les fiches réelles avant d'accepter des commandes.
-- **Démo :** valider la connexion Google et la consultation des commandes après un essai pendant les horaires autorisés.
-- Décider de la durée RGPD et mettre en place une mesure anti-abus avant d'ouvrir la prise de commande.
+- **Production :** valider la connexion Google du gérant et la gestion du menu ; les commandes publiques restent désactivées.
+- **Démo :** valider la connexion Google et la gestion du catalogue. Les commandes publiques restent désactivées dans cet environnement aussi.
+- Si la prise de commande est réactivée, confirmer la durée de conservation et mettre en place une mesure anti-abus avant son ouverture.
 
 La procédure complète et les commandes sont dans [09-déploiement.md](./09-deploiement.md).

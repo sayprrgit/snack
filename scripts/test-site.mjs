@@ -65,7 +65,7 @@ function expectAccessRedirect(response, path) {
   assert.ok(new URL(location, baseUrl).hostname.endsWith(".cloudflareaccess.com"), path + " ne redirige pas vers Cloudflare Access.");
 }
 
-console.log("Test HTTP en lecture seule — " + baseUrl);
+console.log("Test HTTP — commandes attendues désactivées — " + baseUrl);
 
 await check("Accueil public", async () => {
   const response = await request("/");
@@ -110,6 +110,20 @@ await check("API du menu public", async () => {
     console.warn("[AVERTISSEMENT] Aucun plat publié pour le service en cours; le menu client sera vide.");
   }
   return menu.dishes.length + " plat(s), service " + (menu.service ?? "fermé");
+});
+
+await check("Création de commande désactivée", async () => {
+  const response = await fetch(new URL("/api/orders", baseUrl), {
+    method: "POST",
+    redirect: "manual",
+    headers: { "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({ firstName: "Test", lastName: "Recette", phone: "0600000000", items: [] }),
+    signal: timeoutSignal(),
+  });
+  assert.equal(response.status, 410, "L’API de commande doit rester désactivée et ne pas créer d’enregistrement.");
+  const body = await expectJson(response, "/api/orders");
+  assert.ok(typeof body.error === "string" && body.error.length > 0, "L’API désactivée doit renvoyer une erreur contrôlée.");
+  return "HTTP 410, aucune commande acceptée";
 });
 
 if (isLocal) {

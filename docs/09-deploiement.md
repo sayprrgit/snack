@@ -3,7 +3,9 @@
 > [!NOTE]
 > D1 est créée en juridiction UE et son schéma est appliqué. Le Worker est déployé sur [`snack-ti-payet.snack-ti-payet.workers.dev`](https://snack-ti-payet.snack-ti-payet.workers.dev). Les secrets Cloudflare Access sont configurés. Sans session, `/admin` et les API gérant redirigent vers Access (`302`). Le gérant confirme sa connexion via Google ; l’accès authentifié aux commandes et au catalogue ainsi que la recette complète restent à valider.
 
-Ti Payet Food est un projet scolaire fictif. « Production » désigne ici l'environnement technique principal ; ce site n'est pas le site d'un vrai snack. Les commandes servent uniquement à la démonstration et doivent utiliser des coordonnées fictives.
+Ti Payet Food est un projet fictif. « Production » désigne ici l'environnement technique principal. La consultation du menu reste publique ; le panier, les commandes et la collecte de coordonnées client sont désactivés dans les deux environnements.
+
+Depuis la version du 18 décembre 2026, les deux environnements publics n'affichent que le menu et les fiches repas. Aucun panier ni formulaire client n'est fourni ; le Worker refuse `POST /api/orders` avec HTTP `410` sans lire les coordonnées.
 
 ## Sommaire
 
@@ -75,7 +77,7 @@ La démo utilise des ressources isolées de la production :
 | Configuration Wrangler | `deployment/wrangler.demo.jsonc` |
 | QR code client de démo | [PNG à imprimer](./assets/qr-ti-payet-demo.png) · [SVG vectoriel](./assets/qr-ti-payet-demo.svg) |
 
-Le schéma et trois plats fictifs ont été chargés dans la base de démo. Le site affiche un avertissement « Démo ». Les chemins `/admin*` et `/api/admin/*` sont protégés par Cloudflare Access ; les requêtes sans session redirigent vers Access (`302`). Le gérant confirme pouvoir se connecter via Google ; la consultation des commandes et du menu après connexion reste à valider. Les commandes de test ne sont acceptées que pendant les créneaux autorisés et ne seront pas préparées par le snack.
+Le schéma et trois plats fictifs ont été chargés dans la base de démo. Les chemins `/admin*` et `/api/admin/*` sont protégés par Cloudflare Access ; les requêtes sans session redirigent vers Access (`302`). Le gérant confirme pouvoir se connecter via Google ; la consultation du catalogue après connexion reste à valider. Les deux environnements publics n'ont pas de panier ni de formulaire client ; toute requête `POST /api/orders` est refusée (`410`) sans créer d'enregistrement.
 
 **QR code de l'environnement technique principal :** [PNG à imprimer](./assets/qr-ti-payet-production.png) · [SVG vectoriel](./assets/qr-ti-payet-production.svg). Il ouvre le Worker public `snack-ti-payet.snack-ti-payet.workers.dev` pour la présentation du projet. Ne pas le distribuer comme QR code d'un commerce réel.
 
@@ -124,11 +126,11 @@ Le Worker vérifie la signature et les claims du JWT Access en plus de la règle
 
 Le dépôt ne configure pas de déploiement automatique GitHub. Un push Git ne republie donc pas le site ; le déploiement est une commande manuelle. Le sous-domaine `workers.dev` ne nécessite pas d'achat de domaine.
 
-## 5. Contrôles avant ouverture
+## 5. Contrôles avant réactivation des commandes
 
-- Garder les menus, prix, photos, allergènes et coordonnées fictifs dans ce projet scolaire.
+- Garder les menus, prix, photos et allergènes fictifs dans ces environnements. La version actuelle ne demande ni ne stocke de coordonnées client.
 - La durée de conservation des données de test est fixée à 30 jours ; la recette de la purge automatique reste à exécuter.
 - Ajouter une mesure anti-abus et définir une procédure de secours avant toute éventuelle transformation en vrai service.
 - Tester l'accès Access depuis un navigateur connecté et un navigateur non autorisé.
 - Surveiller les quotas gratuits et vérifier régulièrement l'onglet de facturation Cloudflare. Le plan gratuit peut refuser des requêtes une fois ses quotas atteints.
-- Ne jamais collecter de vrais numéros de téléphone dans cette version de classe.
+- Si les commandes sont réactivées, vérifier la collecte, la durée de conservation et l'information des clients avant l'ouverture.

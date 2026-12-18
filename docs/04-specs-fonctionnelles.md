@@ -3,6 +3,9 @@
 > [!NOTE]
 > Document fonctionnel complet issu du [cadrage](./01-cadrage.md), du [compte rendu de réunion](./02-compte-rendu.md) et de l'analyse des [utilisateurs](./03-utilisateurs.md). Il regroupe le diagramme de cas d'utilisation, les user stories, leurs critères d'acceptation, la story map, le backlog priorisé (MoSCoW) et les règles de gestion.
 
+> [!NOTE]
+> État de la version actuellement déployée : consultation du menu et des fiches uniquement. Panier, saisie des coordonnées et création de commandes sont désactivés ; `POST /api/orders` répond `410`. Les US-04 et US-05 décrivent le besoin initial et ne sont pas actives dans cette version.
+
 ## Sommaire
 
 - [1. Diagramme de cas d'utilisation](#1-diagramme-de-cas-dutilisation)

@@ -75,11 +75,11 @@ L'ensemble des documents d'analyse et de conception est disponible dans le dossi
 - [Wireframe interactif](./prototype/wireframe.html) — structure fonctionnelle en niveaux de gris.
 - [Captures du nouveau design](./docs/assets/design-final/) — 11 écrans graphiques et 11 wireframes exportés de Figma.
 
-Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'application React/TypeScript s'appuie sur Cloudflare Workers et D1. Ti Payet Food est une enseigne fictive créée pour un projet de classe : les commandes des environnements en ligne sont des essais, les coordonnées doivent être fictives et elles sont supprimées après 30 jours.
+Les deux prototypes sont autonomes : ouvrir leur fichier HTML dans un navigateur. Les données sont fictives et restent dans la page ; aucune commande n'est transmise. L'application React/TypeScript s'appuie sur Cloudflare Workers et D1. Les sites publics affichent le menu et les fiches repas ; panier, commande et collecte de coordonnées client sont désactivés. L'API répond `410` à toute tentative de création de commande.
 
-**Environnement technique principal :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Le contrôle HTTP confirme une redirection Cloudflare Access depuis `/admin` et les API gérant sans session. Le parcours du gérant connecté et la recette complète restent à valider. Cet environnement appartient au prototype scolaire et ne constitue pas un service commercial.
+**Environnement technique principal :** [Ti Payet Food](https://snack-ti-payet.snack-ti-payet.workers.dev). Le contrôle HTTP confirme une redirection Cloudflare Access depuis `/admin` et les API gérant sans session. Le parcours du gérant connecté et la recette complète restent à valider. Les commandes en ligne sont désactivées dans cet environnement.
 
-**Environnement de démo isolé :** [Ti Payet Food — Démo](https://snack-ti-payet-demo.snack-ti-payet.workers.dev). Il affiche trois plats fictifs, un avertissement « Démo » et utilise une base D1 distincte. Le gérant confirme pouvoir se connecter avec Google ; l’accès aux commandes et au catalogue après connexion reste à valider.
+**Environnement isolé :** [Ti Payet Food — Démo](https://snack-ti-payet-demo.snack-ti-payet.workers.dev). Il affiche trois plats fictifs et utilise une base D1 distincte. Le gérant confirme pouvoir se connecter avec Google ; l’accès au catalogue après connexion reste à valider. Les commandes en ligne sont désactivées dans les deux environnements.
 
 | QR code de démo — plats fictifs | QR code de l’environnement principal — projet scolaire |
 | :---: | :---: |
@@ -101,4 +101,4 @@ Le seed contient des plats fictifs réservés à l'aperçu local. Pour configure
 
 ### Test rapide du site
 
-Le script `npm run test:site` vérifie en lecture seule la page principale, le code JavaScript, les données du menu et la protection de la page admin. Pour tester un serveur local déjà lancé, utiliser `npm run test:site -- --base-url http://127.0.0.1:8787`. Les contrôles Cloudflare Access sont ignorés sur une URL locale, car Vite ne valide pas cette authentification.
+Le script `npm run test:site` vérifie la page principale, le code JavaScript, les données du menu, le refus de création de commande (`410`) et la protection de la page admin. La requête de commande utilise des valeurs fictives et doit être rejetée sans écriture. Pour tester un serveur local déjà lancé, utiliser `npm run test:site -- --base-url http://127.0.0.1:8787`. Les contrôles Cloudflare Access sont ignorés sur une URL locale, car Vite ne valide pas cette authentification.
